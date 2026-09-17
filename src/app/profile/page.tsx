@@ -5,11 +5,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "プロフィール",
   description:
-    "裁判所勤務約22年と家業（不動産・森林管理）の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+    "約22年の法務事務の経験と家業（不動産・森林管理）の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
   openGraph: {
     title: "プロフィール | Lab_2",
     description:
-      "裁判所勤務約22年と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+      "約22年の法務事務の経験と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
     type: "website",
     locale: "ja_JP",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "プロフィール | Lab_2",
     description:
-      "裁判所勤務約22年と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+      "約22年の法務事務の経験と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
   },
 };
 
@@ -97,7 +97,7 @@ export default function ProfilePage() {
             </h1>
           </div>
           <p className="text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-            裁判所職員として約22年間勤務した後、現在は青森県弘前市を拠点に、岩手県（岩泉・葛巻）にある家業の不動産・森林管理に携わっています。
+            約22年にわたり法務事務に携わった後、現在は青森県弘前市を拠点に、岩手県（岩泉・葛巻）にある家業の不動産・森林管理に携わっています。
             実務上の課題と新しい技術への関心から、生成AI・Web・データ処理を使った個人開発を続けており、COTENデータベース事業のボランティア活動にも参加しています。
           </p>
         </section>
@@ -110,7 +110,7 @@ export default function ProfilePage() {
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                裁判所職員として約22年間勤務し、民事・刑事・家事事件、庶務・会計等の実務を経験しました。
+                約22年にわたり法務事務に携わり、文書・資料管理、庶務・会計などの実務を経験しました。
                 法令や各種資料を読み込み、事実関係、手続、関係者の主張を客観的・構造的に整理する業務に長く携わってきました。
               </p>
               <p>
