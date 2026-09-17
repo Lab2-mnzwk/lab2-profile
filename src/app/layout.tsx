@@ -8,32 +8,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Lab_2 Profile — 自己紹介・活動紹介",
+  title: {
+    default: "Lab_2",
+    template: "%s | Lab_2",
+  },
   description:
-    "裁判所勤務約22年と家業（不動産・森林管理）の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
-  keywords: [
-    "自己紹介",
-    "プロフィール",
-    "個人開発",
-    "データ処理",
-    "AI協働開発",
-    "実務改善",
-    "Lab_2",
-  ],
-  authors: [{ name: "Lab_2" }],
-  openGraph: {
-    title: "Lab_2 Profile — 自己紹介・活動紹介",
-    description:
-      "裁判所勤務約22年と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
-    type: "website",
-    locale: "ja_JP",
-  },
-  twitter: {
-    card: "summary",
-    title: "Lab_2 Profile — 自己紹介・活動紹介",
-    description:
-      "裁判所勤務約22年と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
-  },
+    "Lab_2（南澤 健一）の個人開発サイト。実務の課題から作った小さなツールを公開しています。",
   robots: {
     index: true,
     follow: true,
