@@ -97,10 +97,6 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                      {work.summary}
-                    </p>
-
                     <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                       {work.description}
                     </p>
