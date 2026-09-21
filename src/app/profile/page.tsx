@@ -65,14 +65,14 @@ export default function ProfilePage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
-        {/* 自己紹介 */}
+        {/* プロフィール */}
         <section id="hero" className="space-y-6 pt-4">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            南澤 健一
+            プロフィール
           </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
             <p>
-              山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の不動産・森林を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
+              南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の不動産・森林を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
             </p>
             <p>
               また、理念に共感した株式会社COTENのデータベース事業にボランティアとして参加し、作業支援ツールの作成などに取り組ませていただいています。
