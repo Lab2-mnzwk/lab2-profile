@@ -53,7 +53,7 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-            南澤 健一の個人開発の屋号です。長く携わった法務事務と、家業の不動産・森林管理の実務で出会った課題を題材に、小さなツールを作って公開しています。
+            南澤健一の屋号です。
           </p>
           <div>
             <Link
