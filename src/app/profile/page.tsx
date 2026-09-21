@@ -40,7 +40,7 @@ export default function ProfilePage() {
                   href="#development"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  開発について
+                  これまでの開発
                 </a>
               </li>
               <li>
@@ -48,7 +48,7 @@ export default function ProfilePage() {
                   href="#focus"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  今試していること
+                  現在の試み
                 </a>
               </li>
               <li>
@@ -67,19 +67,9 @@ export default function ProfilePage() {
       <main className="max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* 自己紹介 */}
         <section id="hero" className="space-y-6 pt-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-              <span>Public Profile</span>
-              <span className="text-zinc-400 dark:text-zinc-600">|</span>
-              <span>Lab_2</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              <span className="text-zinc-400 dark:text-zinc-500 text-lg sm:text-xl font-normal block mb-1">
-                南澤 健一
-              </span>
-              自己紹介
-            </h1>
-          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            南澤 健一
+          </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
             <p>
               山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の不動産・森林を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
@@ -93,11 +83,11 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* 開発について */}
+        {/* これまでの開発 */}
         <section id="development" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              開発について
+              これまでの開発
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
@@ -116,11 +106,11 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* 今試していること */}
+        {/* 現在の試み */}
         <section id="focus" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              今試していること
+              現在の試み
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
