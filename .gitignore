@@ -35,5 +35,7 @@ next-env.d.ts
 
 # internal notes
 PROFILE_CONTEXT.md
-# @lp-preview-editor-bridge
-.lp-preview-editor/
+
+# Next.js Page Text Editor (local only)
+/src/instrumentation-client.ts
+/src/.lp-preview-editor/
