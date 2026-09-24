@@ -74,6 +74,7 @@ export const works: Work[] = [
     tier: "apps",
     description:
       "授乳（母乳・ミルク）、吐き戻し、排泄を片手で記録し、夫婦で共有する育児記録アプリです。自分たちの子育てのために作り、自宅で実際に使っています。当面は一般公開せず、紹介のみとしています。",
-    status: "自宅で運用中",
+    status: "デモ公開",
+    url: "https://babylog-demo.lab-2.jp",
   },
 ];
