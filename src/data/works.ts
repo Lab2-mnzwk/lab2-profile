@@ -7,6 +7,8 @@ export type Work = {
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
   status: "公開中" | "デモ公開" | "法務確認中" | "自宅で運用中" | "準備中";
   url?: string; // 公開URL。無い場合はリンクを出さない
+  demoPassword?: string; // デモ版の合言葉。ある場合のみカードに表示
+  demoNote?: string; // デモ版についての補足。ある場合のみカードに表示
 };
 
 export const tiers: { id: WorkTier; label: string; caption: string }[] = [
@@ -73,8 +75,11 @@ export const works: Work[] = [
     name: "育児きろく",
     tier: "apps",
     description:
-      "授乳（母乳・ミルク）、吐き戻し、排泄を片手で記録し、夫婦で共有する育児記録アプリです。自分たちの子育てのために作り、自宅で実際に使っています。当面は一般公開せず、紹介のみとしています。",
+      "授乳・おむつ・沐浴を夫婦で共有し、片手で残して、受診のときにそのまま見せるための記録アプリです。項目を絞り、二人のスマホで「次は左か右か」がずれないことと、日ごとの合計や24時間のリズムを期間を切って印刷できることに寄せています。自分たちの子育てのために作り、自宅で使っています。",
     status: "デモ公開",
     url: "https://babylog-demo.lab-2.jp",
+    demoPassword: "demo",
+    demoNote:
+      "デモの記録は見に来た方全員で共有され、毎日0時（日本時間）にサンプルの状態へ戻ります。",
   },
 ];

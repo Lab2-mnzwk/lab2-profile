@@ -34,14 +34,6 @@ export default function Home() {
                 </a>
               </li>
               <li>
-                <a
-                  href="#about"
-                  className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                >
-                  このサイトについて
-                </a>
-              </li>
-              <li>
                 <Link
                   href="/profile"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
@@ -126,6 +118,20 @@ export default function Home() {
                             {work.description}
                           </p>
 
+                          {(work.demoPassword || work.demoNote) && (
+                            <div className="rounded-md bg-zinc-100/70 dark:bg-zinc-800/60 px-3 py-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 space-y-1">
+                              {work.demoPassword && (
+                                <p>
+                                  デモの合言葉：
+                                  <span className="font-mono text-zinc-900 dark:text-zinc-100">
+                                    {work.demoPassword}
+                                  </span>
+                                </p>
+                              )}
+                              {work.demoNote && <p>{work.demoNote}</p>}
+                            </div>
+                          )}
+
                           {work.url && (
                             <div className="pt-1">
                               <a
@@ -143,23 +149,6 @@ export default function Home() {
                     })}
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* このサイトについて */}
-        <section id="about" className="space-y-6 scroll-mt-20">
-          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              このサイトについて
-            </h2>
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-              <p>
-                Lab_2 は、南澤健一が個人で開発を行うときの屋号です。
-              </p>
-              <p>
-                ここに置いているのは、公開できるものに限っています。ほかに、株式会社COTENのデータベース事業向けの作業支援ツールなども作っています。
-              </p>
             </div>
           </div>
         </section>
