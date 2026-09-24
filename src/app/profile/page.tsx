@@ -48,7 +48,7 @@ export default function ProfilePage() {
                   href="#focus"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  伴走
+                  相談
                 </a>
               </li>
               <li>
@@ -78,7 +78,7 @@ export default function ProfilePage() {
               また、理念に共感した株式会社COTENのデータベース事業にボランティアとして参加し、作業支援ツールの作成などに取り組ませていただいています。
             </p>
             <p>
-              そこで資料を目的に沿った形に構造化する経験を得て、同じやり方が家業の情報整理にも使えるのではと考えたのが、個人開発を始めたきっかけです。いまは実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービスやツールを作ってみています。
+              今は、実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを作ってみています。
             </p>
           </div>
         </section>
@@ -117,6 +117,12 @@ export default function ProfilePage() {
                 </li>
                 <li>
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    AI API導入時の要件整理：
+                  </span>
+                  外部AIへのデータ送信、送信先での保存・削除、利用規約・プライバシーポリシーの記載など、法務・個人情報に関わる論点を整理し、専門家への確認を進めています。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     PDF・Excel処理：
                   </span>
                   PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の厳密計算にも取り組んでいます。
@@ -129,13 +135,10 @@ export default function ProfilePage() {
                 </li>
               </ul>
               <p>
-                主な技術：Next.js / React / TypeScript / Python（pandas・openpyxl・Streamlit）/ PostgreSQL・Supabase / Google Sheets API / Claude API・Gemini API / pdf.js・pdf-lib / Vercel
+                主な技術：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
               </p>
               <p>
                 開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
-              </p>
-              <p>
-                Excel・PDFの手作業、共有の表への入力、外に出したくない書類の処理など、似た課題があれば、下の伴走でご相談ください。
               </p>
             </div>
           </div>
@@ -145,14 +148,14 @@ export default function ProfilePage() {
         <section id="focus" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              個人開発の伴走（無料）
+              AIを用いた仕事や暮らしのツールづくりを、一緒に試しませんか（無料）
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                生成AIと一緒に、自分の仕事や暮らしの道具を作ってみたい方の伴走を、無料でしています。実際の困りごとを題材に一緒に作ってみて、その後ご自身でAIと直していけるところまでお付き合いします。話してみて「今回はAIを使わないほうがいい」となることもあります。
+                表への入力、資料の整理、繰り返しの確認作業など。「少し楽にできないかな」と思っていることを聞き、ツールにできるか一緒に考えます。また、AIを活用して一緒に作り、ご自身での修正・保守の仕方も確認します。途中でやめたり、AIを使わない方がよいという結論でもかまいません。
               </p>
               <p>
-                いまは、どんな相談があり、自分にどこまで担えるかを確かめている段階なので、無料にしています。
+                いまは、どんな相談があり、私がどのように担えるかを確かめている段階です。相談する方にとっても、AIを実際に試して役に立つのか、判断をする機会になればと考え、無料で試行しています。
               </p>
               <p>
                 弘前市内でしたら伺います。それ以外の地域はオンラインで。気軽にご連絡ください。{" "}
