@@ -5,11 +5,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "プロフィール",
   description:
-    "約22年の法務事務の経験と家業（不動産・森林管理）の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+    "COTENのデータベース事業で資料の構造化に関わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。個人開発の伴走も無料で行っています。",
   openGraph: {
     title: "プロフィール | Lab_2",
     description:
-      "約22年の法務事務の経験と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+      "COTENのデータベース事業で資料の構造化に関わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。個人開発の伴走も無料で行っています。",
     type: "website",
     locale: "ja_JP",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "プロフィール | Lab_2",
     description:
-      "約22年の法務事務の経験と家業の実務課題を背景に、生成AI・Web・データ処理を活用した個人開発やツールの試作を行っています。",
+      "COTENのデータベース事業で資料の構造化に関わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。個人開発の伴走も無料で行っています。",
   },
 };
 
@@ -40,7 +40,7 @@ export default function ProfilePage() {
                   href="#development"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  これまでの開発
+                  取り組んできた課題
                 </a>
               </li>
               <li>
@@ -48,7 +48,7 @@ export default function ProfilePage() {
                   href="#focus"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  現在の試み
+                  伴走
                 </a>
               </li>
               <li>
@@ -83,41 +83,105 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* これまでの開発 */}
+        {/* 取り組んできた課題 */}
         <section id="development" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              これまでの開発
+              取り組んできた課題
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                家業では、約2,000haの山林、約230件の不動産、賃貸・林業に関する各種契約を管理しています。登記、固定資産、森林簿、契約書など、形式や管理主体の異なる資料を照合・整理する必要から、PDFのデータ化やデータの正規化・照合、管理用Webサービスの開発を始めました。
+                出発点は、COTENのデータベース事業です。歴史資料をAIで読み取り、目的に沿った形に構造化して出力する作業に関わるなかで、同じやり方が家業の情報整理にも使えるのではと考えました。家業では約2,000haの山林、約230件の不動産、賃貸・林業の契約を管理しており、登記・固定資産・森林簿・契約書と、形式も管理元も違う資料を突き合わせる必要があったためです。そこから管理アプリを作り始めました。家庭での必要から作ったものも含め、扱ってきた課題はおおむね次の型に分かれます。
+              </p>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  形の違う資料を読み取って、目的に沿った形にそろえる
+                </h3>
+                <p>
+                  資料をAIで項目ごとに読み取り、使う目的に合わせた形に構造化します。COTENでは歴史資料を、家業では登記や森林関係のPDF・画像を扱ってきました。家業の資料は、表記揺れをプログラムでそろえ、所在などを手掛かりに同じ土地・建物へ紐付けています。整えたデータは Python で Excel にも出力します（Lif、regsort）。
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  → 紙やPDFからの転記、書式の違う書類の集約に。
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  AIに任せるところと、人が確かめるところを分ける
+                </h3>
+                <p>
+                  原文にない推測をさせない出力の設計、プロンプトの調整、モデルの比較、結果の検証を重ねています。法的な判断が要るものはAIに決めさせず、利用者の確認に戻します。AIの出力と原文の違いを文字単位で示す確認画面や、確からしさに応じてExcelのセルを色分けする仕組みも作りました。
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  → AIの出力をそのまま使うのは不安だが、手作業は減らしたい場面に。
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  共有の表を、作業しやすい画面にする
+                </h3>
+                <p>
+                  Googleスプレッドシートやデータベースを裏側に置いたまま、一覧・検索・編集・集計・出力ができる作業画面を作っています。利用者の認証、権限ごとのアクセス制御、行単位でデータを分ける設定（PostgreSQL RLS）も組み込んでいます。
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  → 表の形は変えたくないが、入力が重い・間違えやすい、人によって見せる範囲を変えたい場面に。
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  手元のファイルを外に出さずに処理する
+                </h3>
+                <p>
+                  PDFの結合・分割・書き込みや、共有持分の検算を、ブラウザの中だけで完結させています（PDF Tools、持分の検算）。
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  → 外部のサービスに上げたくない書類の処理に。
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  既製品で合わないところだけ、自分用に作る
+                </h3>
+                <p>
+                  市販の育児アプリから項目を絞り、夫婦の端末で授乳の左右がずれないことと、受診時に見せる印刷に寄せて作りました（育児きろく）。
+                </p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  → 市販のアプリが一部だけ合わない場面に。
+                </p>
+              </div>
+              <p>
+                主な技術：Next.js / TypeScript / Python（pandas・openpyxl）/ PostgreSQL・Supabase / Google Sheets API / Vercel / Claude API・Gemini API ほか
               </p>
               <p>
-                これまで、PDF・画像資料のAI解析と構造化、形式の異なるデータの統合、データベースやGoogleスプレッドシートと連携したWebツールなどを作成しています。
-              </p>
-              <p>
-                主に使用している技術は、Next.js、TypeScript、Python、Supabase、PostgreSQL、Gemini API、Claude APIなどです。
-              </p>
-              <p>
-                開発は生成AIとの協働を前提とし、課題の整理、仕様検討、実装の採否判断、動作検証、公開・運用を自身で行っています。ソフトウェアエンジニアとしての職務経験や、チーム開発の経験はありません。
+                開発は生成AI（ChatGPT、Claude、Gemini、Cursor など）との協働が前提で、ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。課題の整理、仕様検討、AIへの指示、動作の検証、実装の採否、公開・運用は自分で担っています。
               </p>
             </div>
           </div>
         </section>
 
-        {/* 現在の試み */}
+        {/* 個人開発の伴走 */}
         <section id="focus" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              現在の試み
+              個人開発の伴走（無料）
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                最近は、自分がAIと一緒に開発してきた経験を、他の人の実際の業務課題にも生かせないか試しています。
+                生成AIと一緒に、自分の仕事や暮らしの道具を作ってみたい方の伴走を、無料でしています。実際の困りごとを題材に一緒に作ってみて、その後ご自身でAIと直していけるところまでお付き合いします。話してみて「今回はAIを使わないほうがいい」となることもあります。
               </p>
               <p>
-                AIを使うこと自体を目的とせず、既存のExcelを直す、簡単なツールを試作する、今回はAIを使わないと判断することも含め、実際に役立つ形を一緒に探るものです。まずは少人数で、需要と自分に担える範囲を確かめています。
+                いまは、どんな相談があり、自分にどこまで担えるかを確かめている段階なので、無料にしています。
+              </p>
+              <p>
+                弘前市内でしたら伺います。それ以外の地域はオンラインで。気軽にご連絡ください。{" "}
+                <a
+                  href="mailto:contact@lab-2.jp"
+                  className="font-mono underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                >
+                  contact@lab-2.jp
+                </a>
+              </p>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
             </div>
           </div>
