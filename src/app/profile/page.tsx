@@ -48,7 +48,7 @@ export default function ProfilePage() {
                   href="#focus"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  相談
+                  一緒に試す
                 </a>
               </li>
               <li>
