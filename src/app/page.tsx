@@ -61,7 +61,7 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-            南澤健一の個人開発サイトです。実務や生活の中で感じた課題から作った小さなツールを公開しています。
+            南澤健一の個人開発等の屋号です。実務や生活の実感を元に制作したものを公開しています。
           </p>
           <div>
             <Link
@@ -80,7 +80,7 @@ export default function Home() {
               作ったもの
             </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-              ここに載せているのは、公開できるものです。
+              公開できるものを載せています。
             </p>
 
             <div className="space-y-10">
