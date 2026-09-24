@@ -95,7 +95,7 @@ export default function ProfilePage() {
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     AIによる資料の構造化：
                   </span>
-                  PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示を実装。
+                  PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示。
                 </li>
                 <li>
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
@@ -125,13 +125,13 @@ export default function ProfilePage() {
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     PDF・Excel処理：
                   </span>
-                  PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の厳密計算にも取り組んでいます。
+                  PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の計算。
                 </li>
                 <li>
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     開発支援ツール：
                   </span>
-                  画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張を開発。
+                  画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張。
                 </li>
               </ul>
               <p>
@@ -148,11 +148,11 @@ export default function ProfilePage() {
         <section id="focus" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              AIを用いた仕事や暮らしのツールづくりを、一緒に試しませんか（無料）
+              AIを用いた仕事や暮らしのツールづくり、一緒に試しませんか（無料）
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                表への入力、資料の整理、繰り返しの確認作業など。「少し楽にできないかな」と思っていることを聞き、ツールにできるか一緒に考えます。また、AIを活用して一緒に作り、ご自身での修正・保守の仕方も確認します。途中でやめたり、AIを使わない方がよいという結論でもかまいません。
+                表への入力、資料の整理、繰り返しの確認作業など。「少し楽にできないかな」と思っていることを聞き、ツールにできるか一緒に考えます。また、AIを利用して一緒に作り、ご自身での修正・保守の仕方も確認します。途中でやめたり、AIを使わない方がよいという結論でもかまいません。
               </p>
               <p>
                 いまは、どんな相談があり、私がどのように担えるかを確かめている段階です。相談する方にとっても、AIを実際に試して役に立つのか、判断をする機会になればと考え、無料で試行しています。
