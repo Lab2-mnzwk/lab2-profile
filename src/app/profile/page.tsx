@@ -235,10 +235,10 @@ export default function ProfilePage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 gap-2">
                 <div>
                   <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                    作ったもの
+                    ツールとアプリ
                   </span>
                   <span className="ml-2 text-xs text-zinc-500">
-                    公開しているツールの一覧
+                    トップページの一覧
                   </span>
                 </div>
                 <Link

@@ -30,7 +30,7 @@ export default function Home() {
                   href="#works"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  作ったもの
+                  ツールとアプリ
                 </a>
               </li>
               <li>
@@ -65,11 +65,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 作ったもの */}
+        {/* ツールとアプリ */}
         <section id="works" className="space-y-6 scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-2">
-              作ったもの
+              ツールとアプリ
             </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
               公開できるものを載せています。
