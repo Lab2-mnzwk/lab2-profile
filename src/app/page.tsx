@@ -91,7 +91,6 @@ export default function Home() {
                     .filter((work) => work.tier === tier.id)
                     .map((work) => {
                       const isPublished = work.status === "公開中";
-                      const linkLabel = isPublished ? "使ってみる →" : "サイトを見る →";
 
                       return (
                         <article
@@ -100,7 +99,25 @@ export default function Home() {
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <h4 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                              {work.name}
+                              {work.url ? (
+                                <a
+                                  href={work.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline-offset-4 decoration-zinc-400 hover:underline dark:decoration-zinc-500"
+                                >
+                                  {work.name}
+                                  <span
+                                    aria-hidden="true"
+                                    className="ml-1 text-sm font-normal text-zinc-400 dark:text-zinc-500"
+                                  >
+                                    ↗
+                                  </span>
+                                  <span className="sr-only">（新しいタブで開きます）</span>
+                                </a>
+                              ) : (
+                                work.name
+                              )}
                             </h4>
                             <span
                               className={[
@@ -129,19 +146,6 @@ export default function Home() {
                                 </p>
                               )}
                               {work.demoNote && <p>{work.demoNote}</p>}
-                            </div>
-                          )}
-
-                          {work.url && (
-                            <div className="pt-1">
-                              <a
-                                href={work.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center text-xs sm:text-sm font-mono text-zinc-900 dark:text-zinc-100 hover:text-zinc-600 dark:hover:text-zinc-300 underline-offset-4 hover:underline transition-colors"
-                              >
-                                {linkLabel}
-                              </a>
                             </div>
                           )}
                         </article>
