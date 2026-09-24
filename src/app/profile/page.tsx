@@ -40,7 +40,7 @@ export default function ProfilePage() {
                   href="#development"
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
-                  取り組んできた課題
+                  取り組んできた機能・技術
                 </a>
               </li>
               <li>
@@ -72,87 +72,70 @@ export default function ProfilePage() {
           </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
             <p>
-              南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の不動産・森林を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
+              南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林約2,000ha・不動産約230件を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
             </p>
             <p>
               また、理念に共感した株式会社COTENのデータベース事業にボランティアとして参加し、作業支援ツールの作成などに取り組ませていただいています。
             </p>
             <p>
-              実務や生活の中で感じた課題や関心をきっかけに、生成AIやWeb技術を使ったサービスやツールを作ってみています。
+              そこで資料を目的に沿った形に構造化する経験を得て、同じやり方が家業の情報整理にも使えるのではと考えたのが、個人開発を始めたきっかけです。いまは実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービスやツールを作ってみています。
             </p>
           </div>
         </section>
 
-        {/* 取り組んできた課題 */}
+        {/* 取り組んできた機能・技術 */}
         <section id="development" className="scroll-mt-20">
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
-              取り組んできた課題
+              取り組んできた機能・技術
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <ul className="list-disc pl-5 space-y-2 marker:text-zinc-400 dark:marker:text-zinc-600">
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    AIによる資料の構造化：
+                  </span>
+                  PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示を実装。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    データの正規化・照合：
+                  </span>
+                  表記揺れや列構成の違いを吸収し、複数の資料にある情報を照合・関連付け。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    Web作業ツール：
+                  </span>
+                  一覧・検索・入力・レビュー画面を作成。Google Sheets APIとの連携では、先読みやキャッシュ、背景保存を用いて操作時の待ち時間とAPI呼び出しを抑制。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    認証・データ保護：
+                  </span>
+                  OAuth認証、権限別のアクセス制御、PostgreSQL RLS、非公開ストレージ、一時ファイルの削除処理を実装。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    PDF・Excel処理：
+                  </span>
+                  PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の厳密計算にも取り組んでいます。
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    開発支援ツール：
+                  </span>
+                  画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張を開発。
+                </li>
+              </ul>
               <p>
-                出発点は、COTENのデータベース事業です。歴史資料をAIで読み取り、目的に沿った形に構造化して出力する作業に関わるなかで、同じやり方が家業の情報整理にも使えるのではと考えました。家業では約2,000haの山林、約230件の不動産、賃貸・林業の契約を管理しており、登記・固定資産・森林簿・契約書と、形式も管理元も違う資料を突き合わせる必要があったためです。そこから管理アプリを作り始めました。家庭での必要から作ったものも含め、扱ってきた課題はおおむね次の型に分かれます。
-              </p>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  形の違う資料を読み取って、目的に沿った形にそろえる
-                </h3>
-                <p>
-                  資料をAIで項目ごとに読み取り、使う目的に合わせた形に構造化します。COTENでは歴史資料を、家業では登記や森林関係のPDF・画像を扱ってきました。家業の資料は、表記揺れをプログラムでそろえ、所在などを手掛かりに同じ土地・建物へ紐付けています。整えたデータは Python で Excel にも出力します（Lif、regsort）。
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  → 紙やPDFからの転記、書式の違う書類の集約に。
-                </p>
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  AIに任せるところと、人が確かめるところを分ける
-                </h3>
-                <p>
-                  原文にない推測をさせない出力の設計、プロンプトの調整、モデルの比較、結果の検証を重ねています。法的な判断が要るものはAIに決めさせず、利用者の確認に戻します。AIの出力と原文の違いを文字単位で示す確認画面や、確からしさに応じてExcelのセルを色分けする仕組みも作りました。
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  → AIの出力をそのまま使うのは不安だが、手作業は減らしたい場面に。
-                </p>
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  共有の表を、作業しやすい画面にする
-                </h3>
-                <p>
-                  Googleスプレッドシートやデータベースを裏側に置いたまま、一覧・検索・編集・集計・出力ができる作業画面を作っています。利用者の認証、権限ごとのアクセス制御、行単位でデータを分ける設定（PostgreSQL RLS）も組み込んでいます。
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  → 表の形は変えたくないが、入力が重い・間違えやすい、人によって見せる範囲を変えたい場面に。
-                </p>
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  手元のファイルを外に出さずに処理する
-                </h3>
-                <p>
-                  PDFの結合・分割・書き込みや、共有持分の検算を、ブラウザの中だけで完結させています（PDF Tools、持分の検算）。
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  → 外部のサービスに上げたくない書類の処理に。
-                </p>
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  既製品で合わないところだけ、自分用に作る
-                </h3>
-                <p>
-                  市販の育児アプリから項目を絞り、夫婦の端末で授乳の左右がずれないことと、受診時に見せる印刷に寄せて作りました（育児きろく）。
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  → 市販のアプリが一部だけ合わない場面に。
-                </p>
-              </div>
-              <p>
-                主な技術：Next.js / TypeScript / Python（pandas・openpyxl）/ PostgreSQL・Supabase / Google Sheets API / Vercel / Claude API・Gemini API ほか
+                主な技術：Next.js / React / TypeScript / Python（pandas・openpyxl・Streamlit）/ PostgreSQL・Supabase / Google Sheets API / Claude API・Gemini API / pdf.js・pdf-lib / Vercel
               </p>
               <p>
-                開発は生成AI（ChatGPT、Claude、Gemini、Cursor など）との協働が前提で、ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。課題の整理、仕様検討、AIへの指示、動作の検証、実装の採否、公開・運用は自分で担っています。
+                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
+              </p>
+              <p>
+                Excel・PDFの手作業、共有の表への入力、外に出したくない書類の処理など、似た課題があれば、下の伴走でご相談ください。
               </p>
             </div>
           </div>
