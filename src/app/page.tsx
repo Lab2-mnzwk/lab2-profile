@@ -41,6 +41,14 @@ export default function Home() {
                   プロフィール
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/profile#focus"
+                  className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                >
+                  一緒に試す
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>
@@ -53,16 +61,14 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-            南澤健一の個人開発等の屋号です。実務や生活の実感を元に制作したものを公開しています。
-          </p>
-          <div>
             <Link
               href="/profile"
-              className="inline-flex items-center text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors underline-offset-4 hover:underline"
+              className="underline underline-offset-4 decoration-zinc-400 hover:text-zinc-900 dark:decoration-zinc-500 dark:hover:text-zinc-100 transition-colors"
             >
-              プロフィールを見る →
+              南澤健一
             </Link>
-          </div>
+            の個人開発等の屋号です。実務や生活の実感を元に制作したものを公開しています。
+          </p>
         </section>
 
         {/* ツールとアプリ */}
