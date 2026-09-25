@@ -5,10 +5,20 @@ import { tiers, works } from "@/data/works";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Lab_2",
+    absolute: "Lab_2｜弘前の個人開発（生成AI・Webツール）",
   },
   description:
-    "Lab_2（南澤 健一）の個人開発サイト。",
+    "青森県弘前市の南澤健一による個人開発サイト。PDF加工や共有持分の検算など、ブラウザで完結するツールと、不動産・森林の管理アプリを公開しています。生成AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Lab_2｜弘前の個人開発（生成AI・Webツール）",
+    description:
+      "青森県弘前市の南澤健一による個人開発サイト。PDF加工や共有持分の検算など、ブラウザで完結するツールと、不動産・森林の管理アプリを公開しています。生成AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+    url: "/",
+    siteName: "Lab_2",
+    type: "website",
+    locale: "ja_JP",
+  },
 };
 
 export default function Home() {
@@ -61,7 +71,7 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-ink-body">
-            <Link
+            弘前を拠点にした<Link
               href="/profile"
               className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
             >

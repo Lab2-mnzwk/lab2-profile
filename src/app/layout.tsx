@@ -8,12 +8,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lab-2.jp"),
   title: {
-    default: "Lab_2",
+    default: "Lab_2｜弘前の個人開発（生成AI・Webツール）",
     template: "%s | Lab_2",
   },
   description:
-    "Lab_2（南澤 健一）の個人開発サイト。実務の課題から作った小さなツールを公開しています。",
+    "青森県弘前市の南澤健一による個人開発サイト。PDF加工や共有持分の検算など、ブラウザで完結するツールと、不動産・森林の管理アプリを公開しています。生成AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
   robots: {
     index: true,
     follow: true,
