@@ -45,7 +45,8 @@ export default function ThemeSwitcher() {
 
   useEffect(() => {
     const storedTheme = document.documentElement.dataset.theme;
-    setTheme(storedTheme === "enji" ? "enji" : "plain");
+    const knownTheme = themes.find((item) => item.id === storedTheme);
+    setTheme(knownTheme ? knownTheme.id : "plain");
     const storedMode = document.documentElement.dataset.mode;
     setMode(storedMode === "light" || storedMode === "dark" ? storedMode : "system");
   }, []);
