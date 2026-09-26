@@ -45,7 +45,7 @@ export default function ProfilePage() {
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-ink hover:text-ink-muted transition-colors"
+            className="text-sm font-semibold tracking-tight text-accent hover:text-ink-muted transition-colors"
           >
             Lab_2
           </Link>
@@ -83,7 +83,7 @@ export default function ProfilePage() {
       <main className="max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* プロフィール */}
         <section id="hero" className="space-y-6 pt-4">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-accent">
             プロフィール
           </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body flow-root">
@@ -102,7 +102,7 @@ export default function ProfilePage() {
         {/* これまでの試み */}
         <section id="development" className="scroll-mt-20">
           <div className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-ink mb-4">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               これまでの試み
             </h2>
             <p className="-mt-3 mb-4 text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
@@ -164,7 +164,7 @@ export default function ProfilePage() {
         {/* 個人開発の伴走 */}
         <section id="focus" className="scroll-mt-20">
           <div className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-ink mb-4">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               AIを用いた仕事や暮らしのツールづくり、一緒に試しませんか（無料）
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
@@ -193,7 +193,7 @@ export default function ProfilePage() {
         {/* リンク */}
         <section id="links" className="scroll-mt-20">
           <div className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-ink mb-4">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               リンク
             </h2>
             <div className="space-y-3 text-sm">

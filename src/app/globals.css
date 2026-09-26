@@ -15,6 +15,7 @@
   --c-badge-bg: 209 250 229;    /* emerald-100 */
   --c-badge-ink: 6 95 70;       /* emerald-800 */
   --c-badge-line: 209 250 229;  /* 背景と同色（ライトでは枠を見せない） */
+  --c-accent: 24 24 27;
   color-scheme: light;
 }
 
@@ -32,6 +33,7 @@
     --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
     --c-badge-ink: 110 231 183;   /* emerald-300 */
     --c-badge-line: 6 95 70;      /* emerald-800 */
+    --c-accent: 244 244 245;
     color-scheme: dark;
   }
 }
@@ -50,108 +52,115 @@
   --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
   --c-badge-ink: 110 231 183;   /* emerald-300 */
   --c-badge-line: 6 95 70;      /* emerald-800 */
+  --c-accent: 244 244 245;
   color-scheme: dark;
 }
 
 html:root[data-theme="enji"] {
-  --c-canvas: 246 241 234;
-  --c-surface: 251 248 244;
-  --c-surface-muted: 238 229 222;
-  --c-ink: 43 37 35;
-  --c-ink-body: 66 56 53;
-  --c-ink-muted: 99 84 80;
-  --c-ink-subtle: 115 98 94;
-  --c-ink-faint: 166 146 141;
-  --c-line: 217 195 192;
-  --c-badge-bg: 241 228 225;
+  --c-canvas: 243 232 226;
+  --c-surface: 250 243 239;
+  --c-surface-muted: 235 218 211;
+  --c-ink: 46 33 32;
+  --c-ink-body: 74 52 50;
+  --c-ink-muted: 110 79 76;
+  --c-ink-subtle: 122 86 82;
+  --c-ink-faint: 179 143 138;
+  --c-line: 217 184 177;
+  --c-accent: 158 61 63;
+  --c-badge-bg: 239 214 211;
   --c-badge-ink: 158 61 63;
-  --c-badge-line: 217 195 192;
+  --c-badge-line: 217 184 177;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   html:root[data-theme="enji"]:not([data-mode="light"]) {
-    --c-canvas: 28 20 21;
-    --c-surface: 38 27 28;
-    --c-surface-muted: 52 36 38;
-    --c-ink: 234 223 220;
-    --c-ink-body: 214 199 195;
-    --c-ink-muted: 176 158 154;
-    --c-ink-subtle: 150 132 128;
-    --c-ink-faint: 110 94 91;
-    --c-line: 74 46 48;
-    --c-badge-bg: 58 32 34;
-    --c-badge-ink: 201 103 106;
-    --c-badge-line: 74 46 48;
+    --c-canvas: 31 18 19;
+    --c-surface: 42 24 25;
+    --c-surface-muted: 58 33 34;
+    --c-ink: 241 226 223;
+    --c-ink-body: 220 196 192;
+    --c-ink-muted: 191 158 153;
+    --c-ink-subtle: 166 129 124;
+    --c-ink-faint: 122 89 85;
+    --c-line: 90 46 48;
+    --c-accent: 217 120 123;
+    --c-badge-bg: 74 34 36;
+    --c-badge-ink: 217 120 123;
+    --c-badge-line: 90 46 48;
     color-scheme: dark;
   }
 }
 
 /* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
 html:root[data-theme="enji"][data-mode="dark"] {
-  --c-canvas: 28 20 21;
-  --c-surface: 38 27 28;
-  --c-surface-muted: 52 36 38;
-  --c-ink: 234 223 220;
-  --c-ink-body: 214 199 195;
-  --c-ink-muted: 176 158 154;
-  --c-ink-subtle: 150 132 128;
-  --c-ink-faint: 110 94 91;
-  --c-line: 74 46 48;
-  --c-badge-bg: 58 32 34;
-  --c-badge-ink: 201 103 106;
-  --c-badge-line: 74 46 48;
+  --c-canvas: 31 18 19;
+  --c-surface: 42 24 25;
+  --c-surface-muted: 58 33 34;
+  --c-ink: 241 226 223;
+  --c-ink-body: 220 196 192;
+  --c-ink-muted: 191 158 153;
+  --c-ink-subtle: 166 129 124;
+  --c-ink-faint: 122 89 85;
+  --c-line: 90 46 48;
+  --c-accent: 217 120 123;
+  --c-badge-bg: 74 34 36;
+  --c-badge-ink: 217 120 123;
+  --c-badge-line: 90 46 48;
   color-scheme: dark;
 }
 
 html:root[data-theme="ao"] {
-  --c-canvas: 238 242 240;
-  --c-surface: 246 249 248;
-  --c-surface-muted: 226 233 230;
-  --c-ink: 31 42 42;
-  --c-ink-body: 52 66 65;
-  --c-ink-muted: 80 96 94;
-  --c-ink-subtle: 90 106 104;
-  --c-ink-faint: 150 166 163;
-  --c-line: 200 214 210;
-  --c-badge-bg: 219 232 228;
-  --c-badge-ink: 46 94 90;
-  --c-badge-line: 200 214 210;
+  --c-canvas: 230 239 234;
+  --c-surface: 242 247 244;
+  --c-surface-muted: 215 230 222;
+  --c-ink: 22 48 42;
+  --c-ink-body: 44 74 66;
+  --c-ink-muted: 72 106 96;
+  --c-ink-subtle: 79 113 102;
+  --c-ink-faint: 143 174 163;
+  --c-line: 181 207 196;
+  --c-accent: 47 107 79;
+  --c-badge-bg: 210 230 218;
+  --c-badge-ink: 47 107 79;
+  --c-badge-line: 181 207 196;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   html:root[data-theme="ao"]:not([data-mode="light"]) {
-    --c-canvas: 15 23 22;
-    --c-surface: 23 33 32;
-    --c-surface-muted: 33 46 45;
-    --c-ink: 220 230 227;
-    --c-ink-body: 196 210 206;
-    --c-ink-muted: 150 168 164;
-    --c-ink-subtle: 130 148 144;
-    --c-ink-faint: 95 112 109;
-    --c-line: 45 62 60;
-    --c-badge-bg: 30 52 49;
-    --c-badge-ink: 127 179 168;
-    --c-badge-line: 45 62 60;
+    --c-canvas: 12 26 21;
+    --c-surface: 19 36 30;
+    --c-surface-muted: 28 49 41;
+    --c-ink: 221 238 230;
+    --c-ink-body: 191 216 204;
+    --c-ink-muted: 146 179 165;
+    --c-ink-subtle: 127 161 147;
+    --c-ink-faint: 85 117 102;
+    --c-line: 38 74 60;
+    --c-accent: 124 196 160;
+    --c-badge-bg: 30 61 49;
+    --c-badge-ink: 124 196 160;
+    --c-badge-line: 38 74 60;
     color-scheme: dark;
   }
 }
 
 /* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
 html:root[data-theme="ao"][data-mode="dark"] {
-  --c-canvas: 15 23 22;
-  --c-surface: 23 33 32;
-  --c-surface-muted: 33 46 45;
-  --c-ink: 220 230 227;
-  --c-ink-body: 196 210 206;
-  --c-ink-muted: 150 168 164;
-  --c-ink-subtle: 130 148 144;
-  --c-ink-faint: 95 112 109;
-  --c-line: 45 62 60;
-  --c-badge-bg: 30 52 49;
-  --c-badge-ink: 127 179 168;
-  --c-badge-line: 45 62 60;
+  --c-canvas: 12 26 21;
+  --c-surface: 19 36 30;
+  --c-surface-muted: 28 49 41;
+  --c-ink: 221 238 230;
+  --c-ink-body: 191 216 204;
+  --c-ink-muted: 146 179 165;
+  --c-ink-subtle: 127 161 147;
+  --c-ink-faint: 85 117 102;
+  --c-line: 38 74 60;
+  --c-accent: 124 196 160;
+  --c-badge-bg: 30 61 49;
+  --c-badge-ink: 124 196 160;
+  --c-badge-line: 38 74 60;
   color-scheme: dark;
 }
 

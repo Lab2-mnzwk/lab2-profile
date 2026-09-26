@@ -22,6 +22,7 @@ const config: Config = {
           faint: "rgb(var(--c-ink-faint) / <alpha-value>)",
         },
         line: "rgb(var(--c-line) / <alpha-value>)",
+        accent: "rgb(var(--c-accent) / <alpha-value>)",
         badge: {
           bg: "rgb(var(--c-badge-bg) / <alpha-value>)",
           ink: "rgb(var(--c-badge-ink) / <alpha-value>)",

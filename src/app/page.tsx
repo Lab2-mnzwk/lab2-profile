@@ -30,7 +30,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-ink hover:text-ink-muted transition-colors"
+            className="text-sm font-semibold tracking-tight text-accent hover:text-ink-muted transition-colors"
           >
             Lab_2
           </Link>
@@ -68,7 +68,7 @@ export default function Home() {
       <main className="max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* Hero */}
         <section id="hero" className="space-y-6 pt-4">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-accent">
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-ink-body">
@@ -85,7 +85,7 @@ export default function Home() {
         {/* ツールとアプリ */}
         <section id="works" className="space-y-6 scroll-mt-20">
           <div className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-ink mb-2">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-2">
               ツールとアプリ
             </h2>
             <p className="text-sm text-ink-muted mb-6">
@@ -115,7 +115,7 @@ export default function Home() {
                           className="p-5 sm:p-6 rounded-lg border border-line bg-surface/70 space-y-3"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="text-base sm:text-lg font-semibold text-ink">
+                            <h4 className="text-base sm:text-lg font-semibold text-accent">
                               {work.url ? (
                                 <a
                                   href={work.url}

@@ -5,8 +5,8 @@ export const THEME_STORAGE_KEY = "lab2-theme";
 
 export const themes: { id: ThemeId; label: string; note: string; swatch: [string, string] }[] = [
   { id: "plain", label: "際", note: "罫線と余白だけの見た目", swatch: ["#FAFAFA", "#18181B"] },
-  { id: "enji", label: "臙脂", note: "はじめてのテキストサイトの名前から", swatch: ["#F6F1EA", "#9E3D3F"] },
-  { id: "ao", label: "蒼", note: "岩手の山の色から", swatch: ["#EEF2F0", "#2E5E5A"] },
+  { id: "enji", label: "臙脂", note: "はじめてのテキストサイトの名前から", swatch: ["#F3E8E2", "#9E3D3F"] },
+  { id: "ao", label: "蒼", note: "岩手の山の色から", swatch: ["#E6EFEA", "#2F6B4F"] },
 ];
 
 export type ModeId = "system" | "light" | "dark";
