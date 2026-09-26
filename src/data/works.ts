@@ -58,7 +58,7 @@ export const works: Work[] = [
     tier: "apps",
     description:
       "登記、固定資産、森林簿、契約書など形式の異なる資料をAIで項目ごとに構造化し、土地・建物ごとに紐付けて一覧・検索・出力できる不動産・森林資産の管理アプリです。家業の不動産・森林管理の実務から作りました。現在、AI API の利用に伴う法務面の確認を進めており、一般提供に向けて準備中です。",
-    status: "法務確認中",
+    status: "デモ公開・一般提供準備中",
     url: "https://lif.lab-2.jp",
   },
   {
@@ -67,7 +67,7 @@ export const works: Work[] = [
     tier: "apps",
     description:
       "登記事項をAIで読み取り、項目ごとに整理して一覧化・出力するツールです。Lif に先立って作ったもので、同じ機能を Lif にも取り込んでいます。AI API の利用に伴う法務面の確認を、Lif とあわせて進めています。",
-    status: "法務確認中",
+    status: "デモ公開・一般提供準備中",
     url: "https://regsort.lab-2.jp",
   },
   {
