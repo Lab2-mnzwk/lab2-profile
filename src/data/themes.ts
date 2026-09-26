@@ -6,3 +6,13 @@ export const themes: { id: ThemeId; label: string; note: string }[] = [
   { id: "plain", label: "素", note: "いまの見た目" },
   { id: "enji", label: "臙脂", note: "はじめてのテキストサイトの名前から" },
 ];
+
+export type ModeId = "system" | "light" | "dark";
+
+export const MODE_STORAGE_KEY = "lab2-mode";
+
+export const modes: { id: ModeId; label: string; note: string }[] = [
+  { id: "system", label: "自動", note: "端末の設定に合わせる" },
+  { id: "light", label: "ライト", note: "明るい表示" },
+  { id: "dark", label: "ダーク", note: "暗い表示" },
+];

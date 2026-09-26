@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("lab2-theme");if(t==="enji"){document.documentElement.dataset.theme=t;}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,t=localStorage.getItem("lab2-theme"),m=localStorage.getItem("lab2-mode");if(t==="enji"){d.dataset.theme=t;}if(m==="light"||m==="dark"){d.dataset.mode=m;}}catch(e){}` }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-line">
         {children}

@@ -15,10 +15,11 @@
   --c-badge-bg: 209 250 229;    /* emerald-100 */
   --c-badge-ink: 6 95 70;       /* emerald-800 */
   --c-badge-line: 209 250 229;  /* 背景と同色（ライトでは枠を見せない） */
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode="light"]) {
     --c-canvas: 9 9 11;             /* zinc-950 */
     --c-surface: 24 24 27;          /* zinc-900 */
     --c-surface-muted: 39 39 42;    /* zinc-800 */
@@ -31,10 +32,28 @@
     --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
     --c-badge-ink: 110 231 183;   /* emerald-300 */
     --c-badge-line: 6 95 70;      /* emerald-800 */
+    color-scheme: dark;
   }
 }
 
-html[data-theme="enji"] {
+/* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
+:root[data-mode="dark"] {
+  --c-canvas: 9 9 11;             /* zinc-950 */
+  --c-surface: 24 24 27;          /* zinc-900 */
+  --c-surface-muted: 39 39 42;    /* zinc-800 */
+  --c-ink: 244 244 245;           /* zinc-100 */
+  --c-ink-body: 212 212 216;      /* zinc-300 */
+  --c-ink-muted: 161 161 170;     /* zinc-400 */
+  --c-ink-subtle: 113 113 122;    /* zinc-500 */
+  --c-ink-faint: 113 113 122;     /* zinc-500 */
+  --c-line: 39 39 42;             /* zinc-800 */
+  --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
+  --c-badge-ink: 110 231 183;   /* emerald-300 */
+  --c-badge-line: 6 95 70;      /* emerald-800 */
+  color-scheme: dark;
+}
+
+html:root[data-theme="enji"] {
   --c-canvas: 246 241 234;
   --c-surface: 251 248 244;
   --c-surface-muted: 238 229 222;
@@ -47,10 +66,11 @@ html[data-theme="enji"] {
   --c-badge-bg: 241 228 225;
   --c-badge-ink: 158 61 63;
   --c-badge-line: 217 195 192;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  html[data-theme="enji"] {
+  html:root[data-theme="enji"]:not([data-mode="light"]) {
     --c-canvas: 28 20 21;
     --c-surface: 38 27 28;
     --c-surface-muted: 52 36 38;
@@ -63,7 +83,25 @@ html[data-theme="enji"] {
     --c-badge-bg: 58 32 34;
     --c-badge-ink: 201 103 106;
     --c-badge-line: 74 46 48;
+    color-scheme: dark;
   }
+}
+
+/* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
+html:root[data-theme="enji"][data-mode="dark"] {
+  --c-canvas: 28 20 21;
+  --c-surface: 38 27 28;
+  --c-surface-muted: 52 36 38;
+  --c-ink: 234 223 220;
+  --c-ink-body: 214 199 195;
+  --c-ink-muted: 176 158 154;
+  --c-ink-subtle: 150 132 128;
+  --c-ink-faint: 110 94 91;
+  --c-line: 74 46 48;
+  --c-badge-bg: 58 32 34;
+  --c-badge-ink: 201 103 106;
+  --c-badge-line: 74 46 48;
+  color-scheme: dark;
 }
 
 body {
