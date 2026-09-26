@@ -5,7 +5,7 @@ export type Work = {
   name: string; // 表示名
   tier: WorkTier; // tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
-  status: "公開中" | "デモ公開" | "法務確認中" | "自宅で運用中" | "準備中";
+  status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中";
   url?: string; // 公開URL。無い場合はリンクを出さない
   demoPassword?: string; // デモ版の合言葉。ある場合のみカードに表示
   demoNote?: string; // デモ版についての補足。ある場合のみカードに表示
