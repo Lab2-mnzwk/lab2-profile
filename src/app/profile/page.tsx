@@ -55,7 +55,7 @@ export default function ProfilePage() {
                   href="#development"
                   className="hover:text-ink transition-colors"
                 >
-                  取り組んできた機能・技術
+                  これまでの試み
                 </a>
               </li>
               <li>
@@ -98,12 +98,13 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* 取り組んできた機能・技術 */}
+        {/* これまでの試み */}
         <section id="development" className="scroll-mt-20">
           <div className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-ink mb-4">
-              取り組んできた機能・技術
+              これまでの試み
             </h2>
+            <p className="-mt-3 mb-4 text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
               <ul className="list-disc pl-5 space-y-2 marker:text-zinc-400 dark:marker:text-zinc-600">
                 <li>
@@ -150,7 +151,7 @@ export default function ProfilePage() {
                 </li>
               </ul>
               <p>
-                主な技術：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
+                主に使ってきたもの：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
               </p>
               <p>
                 開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
