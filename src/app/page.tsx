@@ -72,7 +72,7 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-ink-body">
-            弘前を拠点にした<Link
+            弘前を拠点にする<Link
               href="/profile"
               className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
             >
