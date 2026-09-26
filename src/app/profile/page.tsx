@@ -1,6 +1,17 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "南澤健一",
+  url: "https://lab-2.jp/profile",
+  image: "https://lab-2.jp/profile.jpg",
+  address: { "@type": "PostalAddress", addressLocality: "弘前市", addressRegion: "青森県", addressCountry: "JP" },
+  sameAs: ["https://github.com/Lab2-mnzwk", "https://zenn.dev/kmnmzw"],
+};
 
 export const metadata: Metadata = {
   title: "プロフィール",
@@ -27,6 +38,7 @@ export const metadata: Metadata = {
 export default function ProfilePage() {
   return (
     <div className="min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       {/* ページ上部ナビゲーション */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-canvas/80 border-b border-line/80">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
@@ -73,6 +85,7 @@ export default function ProfilePage() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
             プロフィール
           </h1>
+          <Image src="/profile.jpg" alt="南澤健一" width={112} height={112} priority className="h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover border border-line" />
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body">
             <p>
               南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林約2,000ha・不動産約230件を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
