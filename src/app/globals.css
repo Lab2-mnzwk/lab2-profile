@@ -34,6 +34,38 @@
   }
 }
 
+html[data-theme="enji"] {
+  --c-canvas: 246 241 234;
+  --c-surface: 251 248 244;
+  --c-surface-muted: 238 229 222;
+  --c-ink: 43 37 35;
+  --c-ink-body: 66 56 53;
+  --c-ink-muted: 99 84 80;
+  --c-ink-subtle: 115 98 94;
+  --c-ink-faint: 166 146 141;
+  --c-line: 217 195 192;
+  --c-badge-bg: 241 228 225;
+  --c-badge-ink: 158 61 63;
+  --c-badge-line: 217 195 192;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="enji"] {
+    --c-canvas: 28 20 21;
+    --c-surface: 38 27 28;
+    --c-surface-muted: 52 36 38;
+    --c-ink: 234 223 220;
+    --c-ink-body: 214 199 195;
+    --c-ink-muted: 176 158 154;
+    --c-ink-subtle: 150 132 128;
+    --c-ink-faint: 110 94 91;
+    --c-line: 74 46 48;
+    --c-badge-bg: 58 32 34;
+    --c-badge-ink: 201 103 106;
+    --c-badge-line: 74 46 48;
+  }
+}
+
 body {
   color: rgb(var(--c-ink));
   background: rgb(var(--c-canvas));

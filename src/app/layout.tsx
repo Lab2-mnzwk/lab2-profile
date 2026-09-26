@@ -27,7 +27,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className="scroll-smooth">
+    <html lang="ja" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("lab2-theme");if(t==="enji"){document.documentElement.dataset.theme=t;}}catch(e){}` }} />
+      </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-line">
         {children}
       </body>

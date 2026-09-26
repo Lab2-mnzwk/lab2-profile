@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -281,6 +282,7 @@ export default function ProfilePage() {
       <footer className="border-t border-line py-8 mt-16 sm:mt-20">
         <div className="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div>© {new Date().getFullYear()} Lab_2. All rights reserved.</div>
+          <ThemeSwitcher />
           <a
             href="#hero"
             className="hover:text-ink transition-colors"

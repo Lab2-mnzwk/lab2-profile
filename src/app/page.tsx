@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { tiers, works } from "@/data/works";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export const metadata: Metadata = {
   title: {
@@ -178,6 +179,7 @@ export default function Home() {
       <footer className="border-t border-line py-8 mt-20">
         <div className="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div>© {new Date().getFullYear()} Lab_2. All rights reserved.</div>
+          <ThemeSwitcher />
           <Link
             href="/profile"
             className="hover:text-ink transition-colors"
