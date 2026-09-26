@@ -29,7 +29,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-ink hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+            className="text-sm font-semibold tracking-tight text-ink hover:text-ink-muted transition-colors"
           >
             Lab_2
           </Link>
@@ -98,7 +98,7 @@ export default function Home() {
                     <h3 className="text-base font-semibold tracking-tight text-ink">
                       {tier.label}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    <p className="mt-1 text-xs sm:text-sm text-ink-muted">
                       {tier.caption}
                     </p>
                   </div>
@@ -139,8 +139,8 @@ export default function Home() {
                               className={[
                                 "text-xs px-2 py-0.5 rounded font-medium",
                                 isPublished
-                                  ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border dark:border-emerald-800"
-                                  : "bg-surface-muted text-ink-muted border border-zinc-200 dark:border-zinc-700",
+                                  ? "bg-badge-bg text-badge-ink border border-badge-line"
+                                  : "bg-surface-muted text-ink-muted border border-line",
                               ].join(" ")}
                             >
                               {work.status}
@@ -152,7 +152,7 @@ export default function Home() {
                           </p>
 
                           {(work.demoPassword || work.demoNote) && (
-                            <div className="rounded-md bg-zinc-100/70 dark:bg-zinc-800/60 px-3 py-2 text-xs sm:text-sm text-ink-muted space-y-1">
+                            <div className="rounded-md bg-surface-muted/70 px-3 py-2 text-xs sm:text-sm text-ink-muted space-y-1">
                               {work.demoPassword && (
                                 <p>
                                   デモの合言葉：

@@ -44,7 +44,7 @@ export default function ProfilePage() {
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-ink hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+            className="text-sm font-semibold tracking-tight text-ink hover:text-ink-muted transition-colors"
           >
             Lab_2
           </Link>
@@ -106,7 +106,7 @@ export default function ProfilePage() {
             </h2>
             <p className="-mt-3 mb-4 text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
-              <ul className="list-disc pl-5 space-y-2 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <ul className="list-disc pl-5 space-y-2 marker:text-ink-faint">
                 <li>
                   <span className="font-semibold text-ink">
                     AIによる資料の構造化：
@@ -182,7 +182,7 @@ export default function ProfilePage() {
                   contact@lab-2.jp
                 </a>
               </p>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs sm:text-sm text-ink-muted">
                 ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
             </div>

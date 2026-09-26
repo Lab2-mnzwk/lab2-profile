@@ -12,6 +12,9 @@
   --c-ink-subtle: 113 113 122;    /* zinc-500 */
   --c-ink-faint: 161 161 170;     /* zinc-400 */
   --c-line: 228 228 231;          /* zinc-200 */
+  --c-badge-bg: 209 250 229;    /* emerald-100 */
+  --c-badge-ink: 6 95 70;       /* emerald-800 */
+  --c-badge-line: 209 250 229;  /* 背景と同色（ライトでは枠を見せない） */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +28,9 @@
     --c-ink-subtle: 113 113 122;    /* zinc-500 */
     --c-ink-faint: 113 113 122;     /* zinc-500 */
     --c-line: 39 39 42;             /* zinc-800 */
+    --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
+    --c-badge-ink: 110 231 183;   /* emerald-300 */
+    --c-badge-line: 6 95 70;      /* emerald-800 */
   }
 }
 
