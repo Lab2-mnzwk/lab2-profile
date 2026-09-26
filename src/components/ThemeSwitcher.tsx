@@ -89,8 +89,8 @@ export default function ThemeSwitcher() {
 
   return (
     <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-      <div role="group" aria-label="見た目の切り替え" className="flex items-center gap-2">
-        <span>見た目：</span>
+      <div role="group" aria-label="色調の切り替え" className="flex items-center gap-2">
+        <span>色調：</span>
         <span className="inline-flex items-center gap-3">
           {themes.map((option) => {
             const selected = theme === option.id;
