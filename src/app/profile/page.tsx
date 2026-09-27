@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import ContactForm from "@/components/ContactForm";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const personJsonLd = {
@@ -183,6 +184,7 @@ export default function ProfilePage() {
                   contact@lab-2.jp
                 </a>
               </p>
+              <ContactForm />
               <p className="text-xs sm:text-sm text-ink-muted">
                 ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
