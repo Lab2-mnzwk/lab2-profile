@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://lab-2.jp"),
   title: {
-    default: "Lab_2｜弘前の個人開発（生成AI・Webツール）",
+    default: "Lab_2｜実務や生活から作るツールとアプリ",
     template: "%s | Lab_2",
   },
   description:
