@@ -92,7 +92,7 @@ export default function ProfilePage() {
               <Image src="/profile.jpg" alt="南澤健一" width={96} height={96} priority className="float-right ml-4 mb-2 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover border border-line" />南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林約2,000ha・不動産約230件を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
             </p>
             <p>
-              また、理念に共感した株式会社COTENのデータベース事業にボランティアとして参加し、作業支援ツールの作成などに取り組ませていただいています。
+              また、理念に共感した株式会社COTENのデータベース事業に、ボランティア参加させていただいています。
             </p>
             <p>
               今は、実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを作ってみています。
