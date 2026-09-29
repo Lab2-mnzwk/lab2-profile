@@ -5,7 +5,7 @@ export type Work = {
   name: string; // 表示名
   tier: WorkTier; // tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
-  status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中";
+  status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中" | "試作公開";
   url?: string; // 公開URL。無い場合はリンクを出さない
   demoPassword?: string; // デモ版の合言葉。ある場合のみカードに表示
   demoNote?: string; // デモ版についての補足。ある場合のみカードに表示
@@ -51,6 +51,15 @@ export const works: Work[] = [
       "ローカルで動かしている Next.js サイトをプレビューしながら、画面上のテキストや title・description などの Metadata をクリックして編集し、そのままソースファイルに反映・保存するツールです。AI で作ったサイトの文言を、実際の見え方を確認しながら自分の言葉に調整する用途を想定しています。ファイルの読み書きはブラウザ（デスクトップ版 Chrome / Edge）の File System Access API で行い、サーバーへのアップロードはしません。",
     status: "公開中",
     url: "https://page-text-editor.lab-2.jp",
+  },
+  {
+    slug: "parallax",
+    name: "parallax",
+    tier: "tools",
+    description:
+      "同じ出来事でも、時間の幅や注目する対象の取り方で、構造が違って見えることを、操作しながら体験する試作です。歴史上の出来事などを題材に、視座の切り替えを疑似的に体験するもので、歴史事実の確認を目的とするものではありません。",
+    status: "試作公開",
+    url: "https://parallax.lab-2.jp",
   },
   {
     slug: "lif",
