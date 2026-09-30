@@ -301,6 +301,9 @@ export default function ProfilePage() {
             ページ上部へ戻る ↑
           </a>
         </div>
+        <p className="max-w-3xl mx-auto px-6 mt-4 text-xs sm:text-sm text-ink-muted">
+          アクセス状況を把握するため、個人を特定しない形でアクセス解析を利用しています。
+        </p>
       </footer>
     </div>
   );
