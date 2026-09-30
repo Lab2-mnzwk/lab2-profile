@@ -89,7 +89,7 @@ export default function ProfilePage() {
           </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body flow-root">
             <p>
-              <Image src="/profile.jpg" alt="南澤健一" width={96} height={96} priority className="float-right ml-4 mb-2 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover border border-line" />南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林約2,000ha・不動産約230件を、関係者の協力を得ながら維持・管理しています。法務事務には約22年間携わりました。
+              <Image src="/profile.jpg" alt="南澤健一" width={96} height={96} priority className="float-right ml-4 mb-2 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover border border-line" />南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林・不動産を関係者の協力を得ながら管理しています。法務事務には約22年間携わりました。
             </p>
             <p>
               また、理念に共感した株式会社COTENのデータベース事業に、ボランティア参加させていただいています。
@@ -156,7 +156,7 @@ export default function ProfilePage() {
                 主に使ってきたもの：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
               </p>
               <p>
-                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
+                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務・チーム開発の経験はありません。
               </p>
             </div>
           </div>
