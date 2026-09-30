@@ -16,12 +16,12 @@ const personJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: "プロフィール",
+  title: "南澤健一のプロフィール（弘前市）",
   description:
     "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
   alternates: { canonical: "/profile" },
   openGraph: {
-    title: "プロフィール | Lab_2",
+    title: "南澤健一のプロフィール（弘前市） | Lab_2",
     description:
       "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
     url: "/profile",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "プロフィール | Lab_2",
+    title: "南澤健一のプロフィール（弘前市） | Lab_2",
     description:
       "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
   },
