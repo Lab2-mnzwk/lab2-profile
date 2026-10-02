@@ -17,6 +17,8 @@ export type DyeColorOpts = {
   sat: number;
   hue: number;
   acc: number;
+  negK: number;
+  posK: number;
 };
 
 export type DyeColors = {
@@ -75,13 +77,13 @@ export function rotateHue(c: Rgb, deg: number, k = 1): Rgb {
   ];
 }
 
-export function shiftList(hue: number, acc: number): Array<[number, number]> {
+export function shiftList(hue: number, acc: number, negK: number, posK: number): Array<[number, number]> {
   const list: Array<[number, number]> = [
     [0, 1],
-    [hue, 1],
-    [-hue * 0.4, 1],
-    [hue / 2, 1],
-    [-hue * 0.2, 1],
+    [hue * posK, 1],
+    [-hue * negK, 1],
+    [(hue * posK) / 2, 1],
+    [(-hue * negK) / 2, 1],
   ];
   if (acc > 0) {
     for (const item of ACC) list.push([item[0], item[1]]);
@@ -115,7 +117,7 @@ export function computeDyeColors(palette: DyePalette, dark: boolean, opts: DyeCo
   const keys = Object.keys(limits) as NeedKey[];
   const ok = (m: number): boolean => {
     const wet = at(m);
-    return shiftList(opts.hue, opts.acc).every((shift) => {
+    return shiftList(opts.hue, opts.acc, opts.negK, opts.posK).every((shift) => {
       const shifted = rotateHue(wet, shift[0], shift[1]);
       return keys.every((token) => contrastRatio(palette[token], shifted) >= limits[token]);
     });

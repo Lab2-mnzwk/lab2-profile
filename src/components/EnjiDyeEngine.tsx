@@ -15,6 +15,8 @@ const COLOR_OPTS = {
   sat: DYE_DEFAULTS.sat,
   hue: DYE_DEFAULTS.hue,
   acc: DYE_DEFAULTS.acc,
+  negK: DYE_DEFAULTS.negK,
+  posK: DYE_DEFAULTS.posK,
 };
 const SIM_OPTS = {
   rate: DYE_DEFAULTS.rate,
@@ -26,6 +28,8 @@ const SIM_OPTS = {
   acc: DYE_DEFAULTS.acc,
   single: DYE_DEFAULTS.single,
   grow: DYE_DEFAULTS.grow,
+  negK: DYE_DEFAULTS.negK,
+  posK: DYE_DEFAULTS.posK,
 };
 
 function isDark(): boolean {

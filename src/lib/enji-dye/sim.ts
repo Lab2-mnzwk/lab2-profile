@@ -33,6 +33,8 @@ export type DyeSimOpts = {
   acc: number;
   single: number;
   grow: number;
+  negK: number;
+  posK: number;
 };
 
 export type DyeState = "rain" | "done";
@@ -112,7 +114,7 @@ export function createDyeSim(seed: number, width: number, height: number, opts: 
     drop.done = drop.dur + 0.3;
     const accent = rand() < opts.acc ? ACC[Math.floor(rand() * ACC.length)] : null;
     const hv = rand() + rand() - 1;
-    drop.hs = accent ? accent[0] : (hv < 0 ? hv * 0.4 : hv) * opts.hue;
+    drop.hs = accent ? accent[0] : (hv < 0 ? hv * opts.negK : hv * opts.posK) * opts.hue;
     drop.hk = accent ? accent[1] : 1;
     const ns = rand() < 0.55 ? 1 + Math.floor(rand() * 5 * Math.min(1, V + 0.2)) : 0;
     for (let i = 0; i < ns; i++) {
