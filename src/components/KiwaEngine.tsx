@@ -5,17 +5,13 @@ import { useEffect, useRef } from "react";
 import {
   FOCUS_AMOUNT,
   FOCUS_POS,
-  GHOST,
   KIWA_DEFAULTS,
   PAD,
   SEED_STRIDE,
-  TAU_OUT_DIV,
-  VIS_DRAW,
 } from "@/lib/kiwa/constants";
 import type { KiwaPalette } from "@/lib/kiwa/color";
 import type { KiwaDrawOpts, KiwaTargetParams } from "@/lib/kiwa/draw";
-import { drawGhost, drawStrand, targetParams, updateVisibility } from "@/lib/kiwa/draw";
-import { h2 } from "@/lib/kiwa/noise";
+import { drawStrand, targetParams, updateVisibility } from "@/lib/kiwa/draw";
 import type { KiwaKind, KiwaRect } from "@/lib/kiwa/outline";
 import { outline } from "@/lib/kiwa/outline";
 
@@ -29,10 +25,6 @@ const DRAW_OPTS: KiwaDrawOpts = {
   ink: KIWA_DEFAULTS.ink,
 };
 
-/** 試作の当たり判定。定数には無く、描画ループ側の値。 */
-const HOVER_INTERVAL = 0.08;
-const HOVER_PAD_X = 6;
-const HOVER_PAD_Y = 4;
 const SCROLL_FOCUS_SECONDS = 1.4;
 const SCROLL_FOCUS_STRENGTH = 0.8;
 const FRAME_MS = 30;
@@ -61,14 +53,6 @@ type Target = {
   params: KiwaTargetParams;
   rv: Float32Array | null;
   layer: Layer | null;
-  pinned: boolean;
-};
-
-type Ghost = {
-  el: HTMLElement;
-  amount: number;
-  seed: number;
-  layer: Layer;
   pinned: boolean;
 };
 
@@ -246,12 +230,8 @@ export default function KiwaEngine() {
     let kx = -1;
     let ky = 0;
     let scrollUntil = -1e9;
-    let hovEl: HTMLElement | null = null;
-    let hovSince = 0;
-    let lastHovCalc = -1;
     let dpr = 1;
     const targets: Target[] = [];
-    const ghosts: Ghost[] = [];
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -275,9 +255,6 @@ export default function KiwaEngine() {
         if (target.layer) dropLayer(target.layer);
       }
       targets.length = 0;
-      for (const ghost of ghosts) dropLayer(ghost.layer);
-      ghosts.length = 0;
-      hovEl = null;
     }
 
     function containerFor(isPinned: boolean): HTMLElement {
@@ -352,44 +329,6 @@ export default function KiwaEngine() {
       return null;
     }
 
-    function blockAt(x: number, y: number): HTMLElement | null {
-      const main = document.querySelector("main");
-      if (!main) return null;
-      let best: HTMLElement | null = null;
-      let area = Infinity;
-      main.querySelectorAll("p, ul, ol, h1, h2").forEach((node) => {
-        if (!(node instanceof HTMLElement)) return;
-        if (node.closest('[data-kiwa="top"], [data-kiwa="bottom"], [data-kiwa="box"], header, footer, nav, form, [data-keep], button, a')) return;
-        const rect = node.getBoundingClientRect();
-        if (rect.width < 40) return;
-        if (x < rect.left - HOVER_PAD_X || x > rect.right + HOVER_PAD_X) return;
-        if (y < rect.top - HOVER_PAD_Y || y > rect.bottom + HOVER_PAD_Y) return;
-        const size = rect.width * rect.height;
-        if (size < area) {
-          area = size;
-          best = node;
-        }
-      });
-      return best;
-    }
-
-    function ghostFor(el: HTMLElement): Ghost | null {
-      const found = ghosts.find((ghost) => ghost.el === el);
-      if (found) return found;
-      const isPinned = pinned(el);
-      const layer = makeLayer(containerFor(isPinned));
-      if (!layer) return null;
-      const ghost: Ghost = {
-        el,
-        amount: 0,
-        seed: Math.floor(h2(ghosts.length + Math.floor(performance.now() / 100), 7, 3) * 1e5),
-        layer,
-        pinned: isPinned,
-      };
-      ghosts.push(ghost);
-      return ghost;
-    }
-
     function drawFrame(nowMs: number): boolean {
       if (!palette) return false;
       const colors = palette;
@@ -438,6 +377,7 @@ export default function KiwaEngine() {
           KIWA_DEFAULTS.R,
           KIWA_DEFAULTS.out,
           false,
+          target.params.rise,
         );
         target.rv = visibility.values;
         if (visibility.active) anyVisible = true;
@@ -468,58 +408,8 @@ export default function KiwaEngine() {
         }
       }
 
-      if (px >= 0) {
-        if (ts - lastHovCalc > HOVER_INTERVAL) {
-          const hover = blockAt(px, py);
-          lastHovCalc = ts;
-          if (hover !== hovEl) {
-            hovEl = hover;
-            hovSince = ts;
-          }
-        }
-      } else {
-        hovEl = null;
-      }
-      const want = hovEl && ts - hovSince > GHOST.hold ? hovEl : null;
-      if (want) ghostFor(want);
-      const tauOut = KIWA_DEFAULTS.out / TAU_OUT_DIV;
-      for (let i = ghosts.length - 1; i >= 0; i--) {
-        const ghost = ghosts[i];
-        if (!ghost.el.isConnected) {
-          dropLayer(ghost.layer);
-          ghosts.splice(i, 1);
-          continue;
-        }
-        const goal = ghost.el === want ? 1 : 0;
-        const tau = goal > ghost.amount ? GHOST.rise : tauOut;
-        ghost.amount += (goal - ghost.amount) * (1 - Math.exp(-dt / tau));
-        if (goal === 0 && ghost.amount < VIS_DRAW) {
-          dropLayer(ghost.layer);
-          ghosts.splice(i, 1);
-          continue;
-        }
-        const rect = ghost.el.getBoundingClientRect();
-        if (rect.bottom < -OFFSCREEN || rect.top > viewH + OFFSCREEN) continue;
-        const origin = originFor(ghost.pinned);
-        const local = placeLayer(ghost.layer, rect, origin.left, origin.top, dpr);
-        beginLayer(ghost.layer);
-        ghost.layer.softCtx.setTransform(ghost.layer.dpr, 0, 0, ghost.layer.dpr, 0, 0);
-        ghost.layer.sharpCtx.setTransform(ghost.layer.dpr, 0, 0, ghost.layer.dpr, 0, 0);
-        drawGhost(
-          ghost.layer.softCtx,
-          ghost.layer.sharpCtx,
-          local,
-          ghost.amount,
-          clock * KIWA_DEFAULTS.speed,
-          ghost.seed,
-          DRAW_OPTS,
-          colors,
-          dark,
-        );
-      }
-
       const watching = px >= 0 || kx >= 0 || ts < scrollUntil || fa > 0.002;
-      return anyVisible || watching || ghosts.length > 0;
+      return anyVisible || watching;
     }
 
     function frame(nowMs: number) {

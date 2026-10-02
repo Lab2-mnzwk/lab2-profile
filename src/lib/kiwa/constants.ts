@@ -1,4 +1,4 @@
-/** 試作 kiwa-proto-05 の初期値。mode / compare / ghost は操作側の状態なので含まない。 */
+/** 試作 kiwa-proto-05 の初期値。out だけ、離れたあとに滲んで消えるよう試作の 4 より長くしている。消える時定数は out/3 で、いまは 8 秒。 */
 export const KIWA_DEFAULTS = {
   amp: 3.2,
   fade: 0.6,
@@ -7,7 +7,7 @@ export const KIWA_DEFAULTS = {
   blur: 7.6,
   tint: 0.19,
   rhythm: 0.95,
-  out: 4,
+  out: 24,
   R: 180,
   base: 0,
   ink: 1,
@@ -23,8 +23,8 @@ export const BLUR_W = 2.6;
 /** 鋭い線の太さ。 */
 export const SHARP_W = 1.2;
 
-/** 見えている度合いが立ち上がる時定数（秒）。 */
-export const TAU_IN = 0.28;
+/** 見えている度合いが立ち上がる時定数（秒）。試作は 0.28。じわっと滲むよう遅くしている。 */
+export const TAU_IN = 2.4;
 
 /** 消える時定数は out / この値。 */
 export const TAU_OUT_DIV = 3;

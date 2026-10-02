@@ -19,6 +19,8 @@ export type KiwaTargetParams = {
   ampMul: number;
   kStrands: number;
   corner: [number, number, number, number];
+  /** 立ち上がりの遅さ。1 が標準。要素ごとにばらす。 */
+  rise: number;
 };
 
 export type Visibility = {
@@ -38,10 +40,11 @@ export function targetParams(seed: number, rhythm: number, strands: number): Kiw
       number,
       number,
     ],
+    rise: 0.4 + h2(seed, 21, 6) * 1.6,
   };
 }
 
-/** 点ごとの「見えている度合い」。注目へ近づくと立ち上がり、離れると out で消える。 */
+/** 点ごとの「見えている度合い」。注目へ近づくと riseScale の速さで立ち上がり、離れると out で消える。 */
 export function updateVisibility(
   points: readonly OutlinePoint[],
   current: Float32Array | null,
@@ -52,8 +55,10 @@ export function updateVisibility(
   reach: number,
   fadeSeconds: number,
   reduced: boolean,
+  riseScale = 1,
 ): Visibility {
   const values = current && current.length === points.length ? current : new Float32Array(points.length);
+  const tauIn = TAU_IN * (riseScale > 0 ? riseScale : 1);
   const tauOut = fadeSeconds / TAU_OUT_DIV;
   const reach2 = reach * reach;
   let active = false;
@@ -64,7 +69,7 @@ export function updateVisibility(
     const target = focusAmount > 0 ? Math.exp(-(dx * dx + dy * dy) / reach2) * focusAmount : 0;
     let next = values[i];
     if (reduced) next = target;
-    else next += (target - next) * (1 - Math.exp(-dt / (target > next ? TAU_IN : tauOut)));
+    else next += (target - next) * (1 - Math.exp(-dt / (target > next ? tauIn : tauOut)));
     if (next < VIS_SNAP && target === 0) next = 0;
     values[i] = next;
     if (next > 0) active = true;
@@ -127,8 +132,10 @@ export function drawStrand(
     const y = point.y + point.ny * disp;
     if (prev) {
       const hue = h2(seed, strand, 4) * 6.2832 + (vn2(point.s / 400 + strand * 3, time * 0.01, seed + 5) - 0.5) * 3.0;
-      const sharpAlpha = sstep(0.04, 0.7, seen) * alpha * 1.2;
-      const softAlpha = Math.pow(Math.sin(Math.PI * seen), 0.8) * alpha * 0.9;
+      // 細い線が重なると、薄い段階ですぐ濃く見える。滲むまで濃さを抑える。
+      const seep = Math.pow(seen, 1.8);
+      const sharpAlpha = sstep(0.04, 0.7, seen) * alpha * 1.2 * seep;
+      const softAlpha = Math.pow(Math.sin(Math.PI * seen), 0.8) * alpha * 0.9 * seep;
       if (softAlpha > VIS_DRAW) {
         soft.beginPath();
         soft.moveTo(prev[0], prev[1]);
