@@ -271,6 +271,16 @@ html[data-theme="pareidolia"] [data-fx] {
   }
 }
 
+html[data-motion="off"][data-theme="pareidolia"] [data-fx] {
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: none;
+}
+
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
 html:not([data-theme="enji"]) #enji-dye {
   display: none;
 }

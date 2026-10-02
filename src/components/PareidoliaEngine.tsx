@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isMotionStopped, subscribeMotion } from "@/lib/motion";
 import {
   buildPalette,
   createPhases,
@@ -57,10 +58,6 @@ function isDark(): boolean {
   if (mode === "dark") return true;
   if (mode === "light") return false;
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function clearFx(): void {
@@ -155,14 +152,14 @@ export default function PareidoliaEngine() {
     }
 
     function tick(): void {
-      if (!active || reducedMotion() || document.hidden || !phases) return;
+      if (!active || isMotionStopped() || document.hidden || !phases) return;
       const now = performance.now();
       writePalette(phases, colorSeconds(now));
       if (!holdUntilMasked) writeProgress(dissolveSeconds(now));
     }
 
     function arm(): void {
-      if (timer != null || !active || reducedMotion()) return;
+      if (timer != null || !active || isMotionStopped()) return;
       if (document.hidden) {
         hiddenSince = performance.now();
         return;
@@ -196,7 +193,7 @@ export default function PareidoliaEngine() {
       clearFx();
       const run = () => {
         pending[key] = false;
-        if (!active || reducedMotion()) return;
+        if (!active || isMotionStopped()) return;
         if (!masks[key]) {
           const preset = PRESETS[key];
           const fields = computeAlphaFields({
@@ -242,7 +239,7 @@ export default function PareidoliaEngine() {
       colorBase = 0;
       dissolveBase = performance.now();
       holdUntilMasked = true;
-      if (reducedMotion()) return;
+      if (isMotionStopped()) return;
       phases = createPhases();
       colorBase = performance.now();
       document.documentElement.style.setProperty("--pt", "0");
@@ -261,7 +258,7 @@ export default function PareidoliaEngine() {
     }
 
     function refreshMode(): void {
-      if (!active || reducedMotion() || !phases) return;
+      if (!active || isMotionStopped() || !phases) return;
       writePalette(phases, colorSeconds());
       ensureMask(modeKey());
     }
@@ -276,7 +273,7 @@ export default function PareidoliaEngine() {
         start();
         return;
       }
-      if (reducedMotion()) {
+      if (isMotionStopped()) {
         disarm();
         clearVars();
         clearFx();
@@ -296,7 +293,7 @@ export default function PareidoliaEngine() {
     }
 
     onPathname.current = () => {
-      if (!active || reducedMotion()) return;
+      if (!active || isMotionStopped()) return;
       holdUntilMasked = true;
       document.documentElement.style.setProperty("--pt", "0");
       dissolveBase = performance.now();
@@ -306,14 +303,13 @@ export default function PareidoliaEngine() {
     };
 
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onScheme = () => {
       if (document.documentElement.dataset.mode === "light" || document.documentElement.dataset.mode === "dark") return;
       refreshMode();
     };
     const onMotion = () => sync();
     const onVisibility = () => {
-      if (!active || reducedMotion()) return;
+      if (!active || isMotionStopped()) return;
       if (document.hidden) {
         hiddenSince = performance.now();
         disarm();
@@ -325,7 +321,7 @@ export default function PareidoliaEngine() {
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
     scheme.addEventListener("change", onScheme);
-    motion.addEventListener("change", onMotion);
+    const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
     sync();
 
@@ -333,7 +329,7 @@ export default function PareidoliaEngine() {
       onPathname.current = null;
       observer.disconnect();
       scheme.removeEventListener("change", onScheme);
-      motion.removeEventListener("change", onMotion);
+      unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
       stop();
     };

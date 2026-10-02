@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isMotionStopped, subscribeMotion } from "@/lib/motion";
 import {
   FOCUS_AMOUNT,
   FOCUS_POS,
@@ -63,12 +64,8 @@ function isDark(): boolean {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function kiwaEnabled(): boolean {
-  return !document.documentElement.dataset.theme && !reducedMotion();
+  return !document.documentElement.dataset.theme && !isMotionStopped();
 }
 
 function pinned(el: HTMLElement): boolean {
@@ -233,7 +230,6 @@ export default function KiwaEngine() {
     let dpr = 1;
     const targets: Target[] = [];
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
     function measureDpr() {
@@ -507,7 +503,7 @@ export default function KiwaEngine() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
-    motionQuery.addEventListener("change", sync);
+    const unsubscribeMotion = subscribeMotion(sync);
     schemeQuery.addEventListener("change", onScheme);
 
     const themeObserver = new MutationObserver(sync);
@@ -540,7 +536,7 @@ export default function KiwaEngine() {
       stop();
       themeObserver.disconnect();
       bodyObserver.disconnect();
-      motionQuery.removeEventListener("change", sync);
+      unsubscribeMotion();
       schemeQuery.removeEventListener("change", onScheme);
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerdown", onPointerDown);

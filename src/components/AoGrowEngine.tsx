@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isMotionStopped, subscribeMotion } from "@/lib/motion";
 import { computeAoColors, type AoColors, type AoPalette, type Rgb } from "@/lib/ao-grow/color";
 import { AO_DEFAULTS, AO_SCALE, PIXEL_CAP } from "@/lib/ao-grow/constants";
 import { drawBlade, drawHour, drawWash } from "@/lib/ao-grow/draw";
@@ -33,10 +34,6 @@ function isDark(): boolean {
   if (mode === "dark") return true;
   if (mode === "light") return false;
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function readChannel(name: string): Rgb | null {
@@ -197,7 +194,7 @@ export default function AoGrowEngine() {
     }
 
     function arm(): void {
-      if (raf || !sim || sim.state !== "grow" || document.hidden || reducedMotion()) return;
+      if (raf || !sim || sim.state !== "grow" || document.hidden || isMotionStopped()) return;
       raf = requestAnimationFrame(frame);
     }
 
@@ -244,7 +241,7 @@ export default function AoGrowEngine() {
       if (!colors) return;
       sim = createAoSim(Math.floor(Math.random() * 1e9), width, height, SIM_OPTS);
       bakedIdx = 0;
-      if (reducedMotion()) {
+      if (isMotionStopped()) {
         while (sim.state === "grow") sim.step(0.1);
         finalize();
         return;
@@ -267,7 +264,6 @@ export default function AoGrowEngine() {
     }
 
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onScheme = () => {
       if (!active) return;
       if (document.documentElement.dataset.mode === "light" || document.documentElement.dataset.mode === "dark") return;
@@ -275,13 +271,13 @@ export default function AoGrowEngine() {
     };
     const onMotion = () => {
       if (!active || !sim || sim.state === "done") return;
-      if (!reducedMotion()) return;
+      if (!isMotionStopped()) return;
       stopLoop();
       while (sim.state === "grow") sim.step(0.1);
       finalize();
     };
     const onVisibility = () => {
-      if (!active || !sim || sim.state !== "grow" || reducedMotion()) return;
+      if (!active || !sim || sim.state !== "grow" || isMotionStopped()) return;
       if (document.hidden) {
         stopLoop();
         return;
@@ -291,7 +287,7 @@ export default function AoGrowEngine() {
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
     scheme.addEventListener("change", onScheme);
-    motion.addEventListener("change", onMotion);
+    const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", layoutCheck);
     sync();
@@ -300,7 +296,7 @@ export default function AoGrowEngine() {
       alive = false;
       observer.disconnect();
       scheme.removeEventListener("change", onScheme);
-      motion.removeEventListener("change", onMotion);
+      unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", layoutCheck);
       destroy();

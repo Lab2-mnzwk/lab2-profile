@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,t=localStorage.getItem("lab2-theme"),m=localStorage.getItem("lab2-mode");if(["enji","ao","pareidolia"].indexOf(t)>-1){d.dataset.theme=t;}if(m==="light"||m==="dark"){d.dataset.mode=m;}if(["enji","ao","pareidolia"].indexOf(t)<0&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.kiwa="on";}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,t=localStorage.getItem("lab2-theme"),m=localStorage.getItem("lab2-mode"),motion=localStorage.getItem("lab2-motion");if(["enji","ao","pareidolia"].indexOf(t)>-1){d.dataset.theme=t;}if(m==="light"||m==="dark"){d.dataset.mode=m;}if(motion==="off"){d.dataset.motion="off";}if(["enji","ao","pareidolia"].indexOf(t)<0&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&motion!=="off"){d.dataset.kiwa="on";}}catch(e){}` }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-line">
         {children}

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isMotionStopped, subscribeMotion } from "@/lib/motion";
 import { computeDyeColors, type DyeColors, type DyePalette, type Rgb } from "@/lib/enji-dye/color";
 import { DYE_DEFAULTS } from "@/lib/enji-dye/constants";
 import { clearMuraCache, drawDrop, paintFlood } from "@/lib/enji-dye/draw";
@@ -37,10 +38,6 @@ function isDark(): boolean {
   if (mode === "dark") return true;
   if (mode === "light") return false;
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function readChannel(name: string): Rgb | null {
@@ -194,7 +191,7 @@ export default function EnjiDyeEngine() {
     }
 
     function arm(): void {
-      if (raf || !sim || sim.state !== "rain" || document.hidden || reducedMotion()) return;
+      if (raf || !sim || sim.state !== "rain" || document.hidden || isMotionStopped()) return;
       raf = requestAnimationFrame(frame);
     }
 
@@ -243,7 +240,7 @@ export default function EnjiDyeEngine() {
       if (!colors) return;
       sim = createDyeSim(seed, width, height, SIM_OPTS);
       bakedIdx = 0;
-      if (reducedMotion()) {
+      if (isMotionStopped()) {
         while (sim.state === "rain") sim.step(0.1);
         finalize();
         return;
@@ -270,7 +267,6 @@ export default function EnjiDyeEngine() {
     };
 
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onScheme = () => {
       if (!active) return;
       if (document.documentElement.dataset.mode === "light" || document.documentElement.dataset.mode === "dark") return;
@@ -278,13 +274,13 @@ export default function EnjiDyeEngine() {
     };
     const onMotion = () => {
       if (!active || !sim || sim.state === "done") return;
-      if (!reducedMotion()) return;
+      if (!isMotionStopped()) return;
       stopLoop();
       while (sim.state === "rain") sim.step(0.1);
       finalize();
     };
     const onVisibility = () => {
-      if (!active || !sim || sim.state !== "rain" || reducedMotion()) return;
+      if (!active || !sim || sim.state !== "rain" || isMotionStopped()) return;
       if (document.hidden) {
         stopLoop();
         return;
@@ -297,7 +293,7 @@ export default function EnjiDyeEngine() {
     const box = new ResizeObserver(() => layoutCheck());
     box.observe(document.body);
     scheme.addEventListener("change", onScheme);
-    motion.addEventListener("change", onMotion);
+    const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", onResize);
     if (document.fonts?.ready) void document.fonts.ready.then(() => {
@@ -311,7 +307,7 @@ export default function EnjiDyeEngine() {
       observer.disconnect();
       box.disconnect();
       scheme.removeEventListener("change", onScheme);
-      motion.removeEventListener("change", onMotion);
+      unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       destroy();
