@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import EnjiDyeEngine from "@/components/EnjiDyeEngine";
 import PareidoliaEngine from "@/components/PareidoliaEngine";
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-line">
         {children}
         <PareidoliaEngine />
+        <EnjiDyeEngine />
         <Analytics />
       </body>
     </html>

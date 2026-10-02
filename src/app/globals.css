@@ -270,3 +270,16 @@ html[data-theme="pareidolia"] [data-fx] {
     animation: none;
   }
 }
+
+html:not([data-theme="enji"]) #enji-dye {
+  display: none;
+}
+
+/* 染めの canvas（z-index:-1）を、地の色の上・文字の下に出す */
+html[data-theme="enji"] {
+  background: rgb(var(--c-canvas));
+}
+
+html[data-theme="enji"] body {
+  background: transparent;
+}
