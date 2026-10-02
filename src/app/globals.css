@@ -283,3 +283,16 @@ html[data-theme="enji"] {
 html[data-theme="enji"] body {
   background: transparent;
 }
+
+html:not([data-theme="ao"]) #ao-grow {
+  display: none;
+}
+
+/* 茂りの canvas（z-index:-1）を、地の色の上・文字の下に出す */
+html[data-theme="ao"] {
+  background: rgb(var(--c-canvas));
+}
+
+html[data-theme="ao"] body {
+  background: transparent;
+}

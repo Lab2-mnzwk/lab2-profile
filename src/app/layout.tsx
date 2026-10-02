@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import AoGrowEngine from "@/components/AoGrowEngine";
 import EnjiDyeEngine from "@/components/EnjiDyeEngine";
 import PareidoliaEngine from "@/components/PareidoliaEngine";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({
         {children}
         <PareidoliaEngine />
         <EnjiDyeEngine />
+        <AoGrowEngine />
         <Analytics />
       </body>
     </html>
