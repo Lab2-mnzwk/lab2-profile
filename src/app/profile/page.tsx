@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import ThemeMenu from "@/components/ThemeMenu";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const personJsonLd = {
@@ -50,34 +51,37 @@ export default function ProfilePage() {
           >
             Lab_2
           </Link>
-          <nav aria-label="ページ内ナビゲーション">
-            <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
-              <li>
-                <a
-                  href="#development"
-                  className="hover:text-ink transition-colors"
-                >
-                  これまでの試み
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#focus"
-                  className="hover:text-ink transition-colors"
-                >
-                  一緒に試す
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#links"
-                  className="hover:text-ink transition-colors"
-                >
-                  リンク
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <nav aria-label="ページ内ナビゲーション">
+              <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
+                <li>
+                  <a
+                    href="#development"
+                    className="hover:text-ink transition-colors"
+                  >
+                    これまでの試み
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#focus"
+                    className="hover:text-ink transition-colors"
+                  >
+                    一緒に試す
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#links"
+                    className="hover:text-ink transition-colors"
+                  >
+                    リンク
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <ThemeMenu />
+          </div>
         </div>
       </header>
 

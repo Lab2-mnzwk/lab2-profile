@@ -319,3 +319,7 @@ html:not([data-kiwa="on"]) #kiwa-doc,
 html:not([data-kiwa="on"]) #kiwa-fixed {
   display: none;
 }
+
+html[data-theme-menu="open"] #kiwa-fixed {
+  visibility: hidden;
+}

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { tiers, works } from "@/data/works";
+import ThemeMenu from "@/components/ThemeMenu";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export const metadata: Metadata = {
@@ -34,34 +35,37 @@ export default function Home() {
           >
             Lab_2
           </Link>
-          <nav aria-label="ページ内ナビゲーション">
-            <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
-              <li>
-                <a
-                  href="#works"
-                  className="hover:text-ink transition-colors"
-                >
-                  ツールとアプリ
-                </a>
-              </li>
-              <li>
-                <Link
-                  href="/profile"
-                  className="hover:text-ink transition-colors"
-                >
-                  プロフィール
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/profile#focus"
-                  className="hover:text-ink transition-colors"
-                >
-                  一緒に試す
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <nav aria-label="ページ内ナビゲーション">
+              <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
+                <li>
+                  <a
+                    href="#works"
+                    className="hover:text-ink transition-colors"
+                  >
+                    ツールとアプリ
+                  </a>
+                </li>
+                <li>
+                  <Link
+                    href="/profile"
+                    className="hover:text-ink transition-colors"
+                  >
+                    プロフィール
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/profile#focus"
+                    className="hover:text-ink transition-colors"
+                  >
+                    一緒に試す
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+            <ThemeMenu />
+          </div>
         </div>
       </header>
 
