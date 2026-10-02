@@ -164,6 +164,60 @@ html:root[data-theme="ao"][data-mode="dark"] {
   color-scheme: dark;
 }
 
+html:root[data-theme="pareidolia"] {
+  --c-canvas: 255 229 230;
+  --c-surface: 255 240 241;
+  --c-surface-muted: 251 216 219;
+  --c-ink: 71 39 43;
+  --c-ink-body: 97 62 66;
+  --c-ink-muted: 113 77 81;
+  --c-ink-subtle: 127 90 94;
+  --c-ink-faint: 157 118 122;
+  --c-line: 219 188 190;
+  --c-accent: 0 113 99;
+  --c-badge-bg: 186 233 222;
+  --c-badge-ink: 0 112 98;
+  --c-badge-line: 159 205 195;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root[data-theme="pareidolia"]:not([data-mode="light"]) {
+    --c-canvas: 36 10 14;
+    --c-surface: 39 23 24;
+    --c-surface-muted: 27 6 8;
+    --c-ink: 229 188 191;
+    --c-ink-body: 196 156 159;
+    --c-ink-muted: 175 136 140;
+    --c-ink-subtle: 159 121 124;
+    --c-ink-faint: 129 93 96;
+    --c-line: 64 41 43;
+    --c-accent: 0 148 129;
+    --c-badge-bg: 0 41 34;
+    --c-badge-ink: 23 155 136;
+    --c-badge-line: 20 64 57;
+    color-scheme: dark;
+  }
+}
+
+/* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
+html:root[data-theme="pareidolia"][data-mode="dark"] {
+  --c-canvas: 36 10 14;
+  --c-surface: 39 23 24;
+  --c-surface-muted: 27 6 8;
+  --c-ink: 229 188 191;
+  --c-ink-body: 196 156 159;
+  --c-ink-muted: 175 136 140;
+  --c-ink-subtle: 159 121 124;
+  --c-ink-faint: 129 93 96;
+  --c-line: 64 41 43;
+  --c-accent: 0 148 129;
+  --c-badge-bg: 0 41 34;
+  --c-badge-ink: 23 155 136;
+  --c-badge-line: 20 64 57;
+  color-scheme: dark;
+}
+
 body {
   color: rgb(var(--c-ink));
   background: rgb(var(--c-canvas));
@@ -182,4 +236,37 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
+}
+
+/* 文字の濃淡。先頭の層が読める状態で、続く3層が模様。マスクができるまで data-fx は付かない */
+html[data-theme="pareidolia"] [data-fx] {
+  --k: calc(1 - clamp(0, (var(--pt) - var(--pd, 0)) / 0.75, 1));
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, var(--k)), rgba(0, 0, 0, var(--k))), var(--pm1), var(--pm2), var(--pm3);
+  mask-image: linear-gradient(rgba(0, 0, 0, var(--k)), rgba(0, 0, 0, var(--k))), var(--pm1), var(--pm2), var(--pm3);
+  -webkit-mask-size: 100% 100%, var(--ps1) var(--ps1), var(--ps2) var(--ps2), var(--ps3) var(--ps3);
+  mask-size: 100% 100%, var(--ps1) var(--ps1), var(--ps2) var(--ps2), var(--ps3) var(--ps3);
+  -webkit-mask-repeat: no-repeat, repeat, repeat, repeat;
+  mask-repeat: no-repeat, repeat, repeat, repeat;
+  -webkit-mask-composite: source-over, source-in, source-in;
+  mask-composite: add, intersect, intersect;
+  animation: pareidolia-drift var(--pdur) linear infinite;
+}
+
+@keyframes pareidolia-drift {
+  from {
+    -webkit-mask-position: 0 0, 0 0, 0 0, 0 0;
+    mask-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    -webkit-mask-position: 0 0, var(--ps1) 0, calc(var(--ps2) * -1) var(--ps2), 0 calc(var(--ps3) * -1);
+    mask-position: 0 0, var(--ps1) 0, calc(var(--ps2) * -1) var(--ps2), 0 calc(var(--ps3) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="pareidolia"] [data-fx] {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
 }

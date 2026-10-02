@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import PareidoliaEngine from "@/components/PareidoliaEngine";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -30,10 +31,11 @@ export default function RootLayout({
   return (
     <html lang="ja" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,t=localStorage.getItem("lab2-theme"),m=localStorage.getItem("lab2-mode");if(["enji","ao"].indexOf(t)>-1){d.dataset.theme=t;}if(m==="light"||m==="dark"){d.dataset.mode=m;}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,t=localStorage.getItem("lab2-theme"),m=localStorage.getItem("lab2-mode");if(["enji","ao","pareidolia"].indexOf(t)>-1){d.dataset.theme=t;}if(m==="light"||m==="dark"){d.dataset.mode=m;}}catch(e){}` }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-line">
         {children}
+        <PareidoliaEngine />
         <Analytics />
       </body>
     </html>

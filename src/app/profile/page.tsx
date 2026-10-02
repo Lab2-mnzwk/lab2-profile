@@ -184,7 +184,7 @@ export default function ProfilePage() {
               <p>
                 弘前市内とその近辺でしたら直接伺います。それ以外の地域の方とは、オンラインで対応できればと考えています。
               </p>
-              <p>
+              <p data-keep>
                 気軽にご連絡ください。{" "}
                 <a
                   href="mailto:contact@lab-2.jp"
@@ -194,7 +194,7 @@ export default function ProfilePage() {
                 </a>
               </p>
               <ContactForm />
-              <p className="text-xs sm:text-sm text-ink-muted">
+              <p data-keep className="text-xs sm:text-sm text-ink-muted">
                 ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function ProfilePage() {
                 </Link>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+              <div data-keep className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
                     お問い合わせ

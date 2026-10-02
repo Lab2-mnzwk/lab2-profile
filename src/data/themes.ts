@@ -1,5 +1,5 @@
 // テーマを追加したら layout.tsx のインラインスクリプトの許可リストも更新すること
-export type ThemeId = "plain" | "enji" | "ao";
+export type ThemeId = "plain" | "enji" | "ao" | "pareidolia";
 
 export const THEME_STORAGE_KEY = "lab2-theme";
 
@@ -7,6 +7,7 @@ export const themes: { id: ThemeId; label: string; note: string; swatch: [string
   { id: "plain", label: "際", note: "罫線と余白だけの見た目", swatch: ["#FAFAFA", "#18181B"] },
   { id: "enji", label: "臙脂", note: "はじめてのテキストサイトの名前から", swatch: ["#F3E8E2", "#9E3D3F"] },
   { id: "ao", label: "蒼", note: "岩手の山の色から", swatch: ["#E6EFEA", "#2F6B4F"] },
+  { id: "pareidolia", label: "Pareidolia", note: "色がゆるやかに移ろい、文字が模様に溶けていく見た目（読みにくくなります）", swatch: ["#FFE2E4", "#00705C"] },
 ];
 
 export type ModeId = "system" | "light" | "dark";
