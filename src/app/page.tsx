@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* ヘッダー */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-canvas/80 border-b border-line/80">
+      <header data-kiwa="bottom" className="sticky top-0 z-50 backdrop-blur-md bg-canvas/80 border-b border-line/80">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
@@ -84,7 +84,7 @@ export default function Home() {
 
         {/* ツールとアプリ */}
         <section id="works" className="space-y-6 scroll-mt-20">
-          <div className="border-t border-line pt-8">
+          <div data-kiwa="top" className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-2">
               ツールとアプリ
             </h2>
@@ -112,6 +112,7 @@ export default function Home() {
                       return (
                         <article
                           key={work.slug}
+                          data-kiwa="box"
                           className="p-5 sm:p-6 rounded-lg border border-line bg-surface/70 space-y-3"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -176,7 +177,7 @@ export default function Home() {
       </main>
 
       {/* フッター */}
-      <footer className="border-t border-line py-8 mt-20">
+      <footer data-kiwa="top" className="border-t border-line py-8 mt-20">
         <div className="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div>© {new Date().getFullYear()} Lab_2. All rights reserved.</div>
           <ThemeSwitcher />

@@ -296,3 +296,16 @@ html[data-theme="ao"] {
 html[data-theme="ao"] body {
   background: transparent;
 }
+
+html[data-kiwa="on"] [data-kiwa] {
+  border-color: transparent;
+}
+
+html[data-kiwa="on"] body {
+  position: relative;
+}
+
+html:not([data-kiwa="on"]) #kiwa-doc,
+html:not([data-kiwa="on"]) #kiwa-fixed {
+  display: none;
+}

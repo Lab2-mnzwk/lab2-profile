@@ -42,7 +42,7 @@ export default function ProfilePage() {
     <div className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       {/* ページ上部ナビゲーション */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-canvas/80 border-b border-line/80">
+      <header data-kiwa="bottom" className="sticky top-0 z-50 backdrop-blur-md bg-canvas/80 border-b border-line/80">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             href="/"
@@ -102,7 +102,7 @@ export default function ProfilePage() {
 
         {/* これまでの試み */}
         <section id="development" className="scroll-mt-20">
-          <div className="border-t border-line pt-8">
+          <div data-kiwa="top" className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               これまでの試み
             </h2>
@@ -164,7 +164,7 @@ export default function ProfilePage() {
 
         {/* 個人開発の伴走 */}
         <section id="focus" className="scroll-mt-20">
-          <div className="border-t border-line pt-8">
+          <div data-kiwa="top" className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               AIを用いたツールづくり、一緒に試しませんか（無料）
             </h2>
@@ -203,12 +203,12 @@ export default function ProfilePage() {
 
         {/* リンク */}
         <section id="links" className="scroll-mt-20">
-          <div className="border-t border-line pt-8">
+          <div data-kiwa="top" className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               リンク
             </h2>
             <div className="space-y-3 text-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+              <div data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
                     GitHub
@@ -227,7 +227,7 @@ export default function ProfilePage() {
                 </a>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+              <div data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
                     Zenn
@@ -246,7 +246,7 @@ export default function ProfilePage() {
                 </a>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+              <div data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
                     ツールとアプリ
@@ -263,7 +263,7 @@ export default function ProfilePage() {
                 </Link>
               </div>
 
-              <div data-keep className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+              <div data-keep data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
                     お問い合わせ
@@ -290,7 +290,7 @@ export default function ProfilePage() {
       </main>
 
       {/* フッター */}
-      <footer className="border-t border-line py-8 mt-16 sm:mt-20">
+      <footer data-kiwa="top" className="border-t border-line py-8 mt-16 sm:mt-20">
         <div className="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div>© {new Date().getFullYear()} Lab_2. All rights reserved.</div>
           <ThemeSwitcher />
