@@ -63,15 +63,16 @@ export default function ThemeMenu() {
         aria-expanded={open}
         aria-controls="theme-menu-panel"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full p-0 hover:text-ink transition-colors"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center gap-1.5 rounded-full p-0 text-xs text-ink-muted transition-colors hover:text-ink sm:w-auto sm:px-1 sm:text-sm"
       >
         <span
           aria-hidden="true"
-          className="h-8 w-8 rounded-full"
+          className="h-5 w-5 shrink-0 rounded-full"
           style={{
             background: `linear-gradient(135deg, ${current.swatch[0]} 50%, ${current.swatch[1]} 50%)`,
           }}
         />
+        <span className="hidden sm:inline">色調</span>
       </button>
       {open ? (
         <div

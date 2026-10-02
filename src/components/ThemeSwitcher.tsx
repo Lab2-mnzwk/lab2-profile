@@ -32,49 +32,46 @@ function ModeIcon({ id }: { id: ModeId }) {
   );
 }
 
-function MotionSwitch({
-  motionOn,
-  motionOff,
-  osReduce,
-}: {
-  motionOn: boolean;
-  motionOff: boolean;
-  osReduce: boolean;
-}) {
+function MotionChoice({ motionOff, osReduce }: { motionOff: boolean; osReduce: boolean }) {
+  const stopped = osReduce || motionOff;
+  const reduceTitle = osReduce ? "端末の設定で、動きが減らされています" : undefined;
+  const choiceClass = (selected: boolean) =>
+    [
+      "rounded-full px-2 py-0.5 disabled:cursor-not-allowed",
+      selected ? "bg-surface-muted text-ink" : "text-ink-subtle hover:text-ink transition-colors",
+    ].join(" ");
+
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={motionOn}
-      aria-label="動きを止める"
-      disabled={osReduce}
-      title={osReduce ? "端末の設定で、動きが減らされています" : undefined}
-      onClick={() => setMotionOff(!motionOff)}
-      className="inline-flex items-center gap-2 text-ink disabled:cursor-not-allowed"
-    >
-      <span
-        aria-hidden="true"
-        className={[
-          "inline-flex h-4 w-7 shrink-0 items-center rounded-full border border-line p-0.5",
-          motionOn ? "bg-ink" : "bg-surface-muted",
-        ].join(" ")}
-      >
-        <span
-          className={[
-            "h-3 w-3 rounded-full border border-line bg-surface",
-            motionOn ? "translate-x-3" : "translate-x-0",
-          ].join(" ")}
-        />
-      </span>
-      動きを止める
-    </button>
+    <div role="group" aria-label="動きの切り替え" className="flex items-center gap-2">
+      <span>動き：</span>
+      <div className="inline-flex items-center rounded-full border border-line p-0.5">
+        <button
+          type="button"
+          aria-pressed={!stopped}
+          disabled={osReduce}
+          title={reduceTitle}
+          onClick={() => setMotionOff(false)}
+          className={choiceClass(!stopped)}
+        >
+          あり
+        </button>
+        <button
+          type="button"
+          aria-pressed={stopped}
+          disabled={osReduce}
+          title={reduceTitle}
+          onClick={() => setMotionOff(true)}
+          className={choiceClass(stopped)}
+        >
+          なし
+        </button>
+      </div>
+    </div>
   );
 }
 
 export default function ThemeSwitcher({ variant = "inline" }: { variant?: "inline" | "panel" }) {
   const { theme, mode, motionOff, osReduce } = useThemePrefs();
-  const note = themes.find((item) => item.id === theme)?.note ?? "";
-  const motionOn = osReduce || motionOff;
 
   if (variant === "panel") {
     return (
@@ -86,6 +83,7 @@ export default function ThemeSwitcher({ variant = "inline" }: { variant?: "inlin
               <button
                 key={option.id}
                 type="button"
+                title={option.note}
                 aria-pressed={selected}
                 onClick={() => setTheme(option.id)}
                 className={[
@@ -106,7 +104,9 @@ export default function ThemeSwitcher({ variant = "inline" }: { variant?: "inlin
                   />
                   {option.label}
                 </span>
-                <span className="mt-1 block text-xs text-ink-subtle">{option.note}</span>
+                {option.note ? (
+                  <span className="mt-1 block text-xs text-ink-subtle">{option.note}</span>
+                ) : null}
               </button>
             );
           })}
@@ -136,80 +136,75 @@ export default function ThemeSwitcher({ variant = "inline" }: { variant?: "inlin
             })}
           </div>
         </div>
-        <MotionSwitch motionOn={motionOn} motionOff={motionOff} osReduce={osReduce} />
+        <MotionChoice motionOff={motionOff} osReduce={osReduce} />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-        <div role="group" aria-label="色調の切り替え" className="flex items-center gap-2">
-          <span>色調：</span>
-          <span className="inline-flex items-center gap-3">
-            {themes.map((option) => {
-              const selected = theme === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  title={option.note}
-                  aria-pressed={selected}
-                  onClick={() => setTheme(option.id)}
-                  className={
-                    selected
-                      ? "text-ink"
-                      : "text-ink-subtle hover:text-ink transition-colors"
-                  }
-                >
-                  <span
-                    aria-hidden="true"
-                    className={[
-                      "inline-block h-3 w-3 rounded-full border border-line align-[-1px] mr-1",
-                      selected ? "ring-1 ring-ink ring-offset-1 ring-offset-canvas" : "",
-                    ].join(" ")}
-                    style={{
-                      background: `linear-gradient(135deg, ${option.swatch[0]} 50%, ${option.swatch[1]} 50%)`,
-                    }}
-                  />
-                  <span className={selected ? "underline underline-offset-4 decoration-ink-faint" : undefined}>
-                    {option.label}
-                  </span>
-                </button>
-              );
-            })}
-          </span>
-        </div>
-        <div role="group" aria-label="明るさの切り替え" className="flex items-center gap-2">
-          <span>表示：</span>
-          <div className="inline-flex items-center rounded-full border border-line p-0.5">
-            {modes.map((option) => {
-              const selected = mode === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-label={option.label}
-                  title={option.note}
-                  aria-pressed={selected}
-                  onClick={() => setMode(option.id)}
-                  className={
-                    selected
-                      ? "rounded-full p-1 bg-surface-muted text-ink"
-                      : "rounded-full p-1 text-ink-subtle hover:text-ink transition-colors"
-                  }
-                >
-                  <ModeIcon id={option.id} />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <MotionSwitch motionOn={motionOn} motionOff={motionOff} osReduce={osReduce} />
+    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+      <div role="group" aria-label="色調の切り替え" className="flex items-center gap-2">
+        <span>色調：</span>
+        <span className="inline-flex items-center gap-3">
+          {themes.map((option) => {
+            const selected = theme === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                title={option.note}
+                aria-pressed={selected}
+                onClick={() => setTheme(option.id)}
+                className={
+                  selected
+                    ? "text-ink"
+                    : "text-ink-subtle hover:text-ink transition-colors"
+                }
+              >
+                <span
+                  aria-hidden="true"
+                  className={[
+                    "inline-block h-3 w-3 rounded-full border border-line align-[-1px] mr-1",
+                    selected ? "ring-1 ring-ink ring-offset-1 ring-offset-canvas" : "",
+                  ].join(" ")}
+                  style={{
+                    background: `linear-gradient(135deg, ${option.swatch[0]} 50%, ${option.swatch[1]} 50%)`,
+                  }}
+                />
+                <span className={selected ? "underline underline-offset-4 decoration-ink-faint" : undefined}>
+                  {option.label}
+                </span>
+              </button>
+            );
+          })}
+        </span>
       </div>
-      <p className="text-xs text-ink-subtle text-center max-w-sm" aria-live="polite">
-        {note}
-      </p>
+      <div role="group" aria-label="明るさの切り替え" className="flex items-center gap-2">
+        <span>表示：</span>
+        <div className="inline-flex items-center rounded-full border border-line p-0.5">
+          {modes.map((option) => {
+            const selected = mode === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-label={option.label}
+                title={option.note}
+                aria-pressed={selected}
+                onClick={() => setMode(option.id)}
+                className={
+                  selected
+                    ? "rounded-full p-1 bg-surface-muted text-ink"
+                    : "rounded-full p-1 text-ink-subtle hover:text-ink transition-colors"
+                }
+              >
+                <ModeIcon id={option.id} />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <MotionChoice motionOff={motionOff} osReduce={osReduce} />
     </div>
   );
 }
