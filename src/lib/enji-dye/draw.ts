@@ -2,7 +2,6 @@ import { rotateHue, type DyeColors, type Rgb } from "./color";
 import type { Drop } from "./sim";
 
 export type DyeDrawOpts = {
-  rim: number;
   spl: boolean;
   mura: number;
 };
@@ -41,17 +40,30 @@ function shapePath(
   const co = Math.cos(drop.rot);
   const si = Math.sin(drop.rot);
   const sa = Math.sqrt(drop.asp);
-  ctx.beginPath();
-  for (let i = 0; i <= steps; i++) {
+  const points: Array<[number, number]> = [];
+  for (let i = 0; i < steps; i++) {
     const th = (i / steps) * 6.2832;
     let m = 1;
     for (let k = 0; k < 3; k++) m += ((drop.wob * drop.am[k]) / (k + 1)) * Math.cos((k + 2) * th + drop.ph[k]);
     const x = radius * m * Math.cos(th) * sa;
     const y = (radius * m * Math.sin(th)) / sa;
-    const X = px + x * co - y * si;
-    const Y = py + x * si + y * co;
-    if (i === 0) ctx.moveTo(X, Y);
-    else ctx.lineTo(X, Y);
+    points.push([px + x * co - y * si, py + x * si + y * co]);
+  }
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (let i = 0; i < steps; i++) {
+    const p0 = points[(i - 1 + steps) % steps];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % steps];
+    const p3 = points[(i + 2) % steps];
+    ctx.bezierCurveTo(
+      p1[0] + (p2[0] - p0[0]) / 6,
+      p1[1] + (p2[1] - p0[1]) / 6,
+      p2[0] - (p3[0] - p1[0]) / 6,
+      p2[1] - (p3[1] - p1[1]) / 6,
+      p2[0],
+      p2[1],
+    );
   }
   ctx.closePath();
 }
@@ -60,8 +72,8 @@ export function drawDrop(
   ctx: CanvasRenderingContext2D,
   drop: Drop,
   tau: number,
-  colors: Pick<DyeColors, "wet" | "rim">,
-  opts: Pick<DyeDrawOpts, "rim" | "spl">,
+  colors: Pick<DyeColors, "wet">,
+  opts: Pick<DyeDrawOpts, "spl">,
   scale: number,
   width: number,
   height: number,
@@ -73,7 +85,6 @@ export function drawDrop(
   const px = drop.nx * width;
   const py = drop.ny * height;
   const wet = rotateHue(colors.wet, drop.hs, drop.hk);
-  const rim = rotateHue(colors.rim, drop.hs, drop.hk);
   ctx.save();
   ctx.shadowColor = rgba(wet, alpha * 0.85);
   ctx.shadowBlur = drop.softK * radius * scale * 2.2;
@@ -81,12 +92,6 @@ export function drawDrop(
   shapePath(ctx, drop, px, py, radius);
   ctx.fill();
   ctx.restore();
-  if (opts.rim > 0) {
-    ctx.lineWidth = 0.6 + 1.8 * drop.rimK * opts.rim;
-    ctx.strokeStyle = rgba(rim, alpha * (0.35 + 0.5 * drop.rimK) * opts.rim * 1.3);
-    shapePath(ctx, drop, px, py, radius * 0.985);
-    ctx.stroke();
-  }
   if (opts.spl && g > 0.3 && drop.sats.length) {
     const sq = clamp((g - 0.3) / 0.4, 0, 1);
     for (const sat of drop.sats) {

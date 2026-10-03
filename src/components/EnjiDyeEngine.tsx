@@ -9,7 +9,7 @@ import { clearMuraCache, drawDrop, paintFlood } from "@/lib/enji-dye/draw";
 import { createDyeSim, type DyeSim } from "@/lib/enji-dye/sim";
 
 const PIXEL_CAP = 2.4e6;
-const DRAW_OPTS = { rim: DYE_DEFAULTS.rim, spl: DYE_DEFAULTS.spl };
+const DRAW_OPTS = { spl: DYE_DEFAULTS.spl };
 const COLOR_OPTS = {
   wetk: DYE_DEFAULTS.wetk,
   lim: DYE_DEFAULTS.lim,
@@ -90,7 +90,8 @@ export default function EnjiDyeEngine() {
       const root = document.documentElement;
       width = Math.max(root.clientWidth, 320);
       height = Math.max(root.scrollHeight, window.innerHeight);
-      scale = 0.5;
+      // 縁の段差を出さないため、画面の画素で描く。上限を超えるときだけ下げる。
+      scale = 1;
       let pw = Math.round(width * scale);
       let ph = Math.round(height * scale);
       while (pw * ph > PIXEL_CAP) {
