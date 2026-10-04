@@ -129,7 +129,16 @@ export default function ProfilePage() {
                   contact@lab-2.jp
                 </a>
               </p>
-              <ContactForm />
+              <p data-keep>
+                メールのほか、ページ下部の
+                <a
+                  href="#contact"
+                  className="underline underline-offset-4 hover:text-ink transition-colors"
+                >
+                  お問い合わせフォーム
+                </a>
+                からも送れます。
+              </p>
               <p data-keep className="text-xs sm:text-sm text-ink-muted">
                 ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
@@ -296,6 +305,16 @@ export default function ProfilePage() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* お問い合わせ */}
+        <section id="contact" className="scroll-mt-20">
+          <div data-kiwa="top" className="border-t border-line pt-8">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
+              お問い合わせ
+            </h2>
+            <ContactForm />
           </div>
         </section>
       </main>
