@@ -121,6 +121,14 @@ export default function ProfilePage() {
                 弘前市内とその近辺でしたら直接伺います。それ以外の地域の方とは、オンラインで対応できればと考えています。
               </p>
               <p data-keep>
+                <a
+                  href="#contact"
+                  className="underline underline-offset-4 hover:text-ink transition-colors"
+                >
+                  連絡フォームへ ↓
+                </a>
+              </p>
+              <p data-keep>
                 気軽にご連絡ください。{" "}
                 <a
                   href="mailto:contact@lab-2.jp"
@@ -157,7 +165,7 @@ export default function ProfilePage() {
                 作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「技術の詳細」から開けます。
               </p>
               <p>
-                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務・チーム開発の経験はありません。
+                開発には生成AIを使っています。課題の整理や仕様の検討、動作の確認、実装の採否は自分で判断しています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
               </p>
               <details>
                 <summary
@@ -173,43 +181,37 @@ export default function ProfilePage() {
                       <span className="font-semibold text-ink">
                         AIによる資料の構造化：
                       </span>
-                      PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示。
+                      PDF・画像や表データから必要な項目を抽出し、原文と照らし合わせながら確認できる形に整理。
                     </li>
                     <li>
                       <span className="font-semibold text-ink">
                         データの正規化・照合：
                       </span>
-                      表記揺れや列構成の違いを吸収し、複数の資料にある情報を照合・関連付け。
+                      表記や列構成の違う資料を照合し、同じ対象に関する情報を関連付け。
                     </li>
                     <li>
                       <span className="font-semibold text-ink">
                         Web作業ツール：
                       </span>
-                      一覧・検索・入力・レビュー画面を作成。Google Sheets APIとの連携では、先読みやキャッシュ、背景保存を用いて操作時の待ち時間とAPI呼び出しを抑制。
+                      一覧・検索・入力などの画面を作成。Google Sheetsと連携するツールでは、操作時の待ち時間やAPI呼び出しを減らす工夫も行いました。
                     </li>
                     <li>
                       <span className="font-semibold text-ink">
-                        認証・データ保護：
+                        データの設計・保護：
                       </span>
-                      OAuth認証、権限別のアクセス制御、PostgreSQL RLS、非公開ストレージ、一時ファイルの削除処理を実装。
+                      データモデルと認証・共有・削除時の扱いを設計文書に整理。権限に応じたアクセス制御、RLS、非公開ストレージ、一時ファイルの削除を実装し、バックアップ・復元手順と監視も整えました。
                     </li>
                     <li>
                       <span className="font-semibold text-ink">
                         AI API導入時の要件整理：
                       </span>
-                      外部AIへのデータ送信、送信先での保存・削除、利用規約・プライバシーポリシーの記載など、法務・個人情報に関わる論点を整理し、専門家への確認を進めています。
+                      外部AIへのデータ送信や送信先での保存・削除について論点を整理し、利用規約・プライバシーポリシーへの記載を含めて専門家に確認中です。
                     </li>
                     <li>
                       <span className="font-semibold text-ink">
-                        PDF・Excel処理：
+                        手元で使うツール：
                       </span>
-                      PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の計算。
-                    </li>
-                    <li>
-                      <span className="font-semibold text-ink">
-                        開発支援ツール：
-                      </span>
-                      画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張。
+                      ブラウザ内で完結するPDF加工、共有持分の検算、Webページの文面編集など。Pythonによる資料の加工やExcelへの出力にも取り組みました。
                     </li>
                   </ul>
                   <p>
