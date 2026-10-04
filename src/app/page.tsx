@@ -7,15 +7,15 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Lab_2 | 実務や生活から作るツールとアプリ",
+    absolute: "Lab_2 | 実務や生活、関心から作るツールとアプリ",
   },
   description:
-    "青森県弘前市の南澤健一が、実務や生活の中で感じた課題をもとに作ったツールとアプリを紹介しています。公開中のものと、一般提供に向けて準備しているものがあります。",
+    "青森県弘前市の南澤健一が、実務や生活、関心をもとに作ったツールとアプリを紹介しています。",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Lab_2 | 実務や生活から作るツールとアプリ",
+    title: "Lab_2 | 実務や生活、関心から作るツールとアプリ",
     description:
-      "青森県弘前市の南澤健一が、実務や生活の中で感じた課題をもとに作ったツールとアプリを紹介しています。公開中のものと、一般提供に向けて準備しているものがあります。",
+      "青森県弘前市の南澤健一が、実務や生活、関心をもとに作ったツールとアプリを紹介しています。",
     url: "/",
     siteName: "Lab_2",
     type: "website",
@@ -76,13 +76,13 @@ export default function Home() {
             Lab_2
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-ink-body">
-            弘前を拠点にする<Link
+            <Link
               href="/profile"
               className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
             >
               南澤健一
             </Link>
-            の個人開発等の屋号です。<br />実務や生活の実感を元に制作したものを公開しています。
+            のサイトです。<br />
           </p>
         </section>
 

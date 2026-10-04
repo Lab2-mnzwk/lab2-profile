@@ -99,7 +99,7 @@ export default function ProfilePage() {
               また、株式会社COTENのデータベース事業にボランティア参加させていただいています。
             </p>
             <p>
-              今は、実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを作ってみています。
+              実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを作ってみています。
             </p>
           </div>
         </section>
@@ -115,18 +115,10 @@ export default function ProfilePage() {
                 身近な課題や関心事について、生成AIと何かをつくってみる。その面白みを共有できたらと思っています。私自身も実際の取り組みに触れ、人とのつながりや学びを得る機会にしたいと考えています。
               </p>
               <p>
-                仕事としてではないため、費用はいただきません。納期や継続的な保守のお約束はできませんが、作ったあとにご自身で手を入れて使い続けられる状態を目指します。つくりたいものが具体的でなくても、途中でやめても構いません。
+                納期や継続的な保守のお約束はできませんが、作ったあとにご自身で手を入れて使い続けられる状態を目指します。つくりたいものが具体的でなくても、途中でやめても構いません。
               </p>
               <p>
                 弘前市内とその近辺でしたら直接伺います。それ以外の地域の方とは、オンラインで対応できればと考えています。
-              </p>
-              <p data-keep>
-                <a
-                  href="#contact"
-                  className="underline underline-offset-4 hover:text-ink transition-colors"
-                >
-                  連絡フォームへ ↓
-                </a>
               </p>
               <p data-keep>
                 気軽にご連絡ください。{" "}
@@ -162,7 +154,7 @@ export default function ProfilePage() {
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
               <p>
-                作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「技術の詳細」から開けます。
+                作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「技術の詳細」から。
               </p>
               <p>
                 開発には生成AIを使っています。課題の整理や仕様の検討、動作の確認、実装の採否は自分で判断しています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
