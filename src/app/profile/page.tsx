@@ -56,18 +56,18 @@ export default function ProfilePage() {
               <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
                 <li>
                   <a
-                    href="#development"
-                    className="hover:text-ink transition-colors"
-                  >
-                    これまでの試み
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="#focus"
                     className="hover:text-ink transition-colors"
                   >
                     一緒に試す
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#development"
+                    className="hover:text-ink transition-colors"
+                  >
+                    これまでの試み
                   </a>
                 </li>
                 <li>
@@ -104,68 +104,6 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* これまでの試み */}
-        <section id="development" className="scroll-mt-20">
-          <div data-kiwa="top" className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
-              これまでの試み
-            </h2>
-            <p className="-mt-3 mb-4 text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
-              <ul className="list-disc pl-5 space-y-2 marker:text-ink-faint">
-                <li>
-                  <span className="font-semibold text-ink">
-                    AIによる資料の構造化：
-                  </span>
-                  PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    データの正規化・照合：
-                  </span>
-                  表記揺れや列構成の違いを吸収し、複数の資料にある情報を照合・関連付け。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    Web作業ツール：
-                  </span>
-                  一覧・検索・入力・レビュー画面を作成。Google Sheets APIとの連携では、先読みやキャッシュ、背景保存を用いて操作時の待ち時間とAPI呼び出しを抑制。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    認証・データ保護：
-                  </span>
-                  OAuth認証、権限別のアクセス制御、PostgreSQL RLS、非公開ストレージ、一時ファイルの削除処理を実装。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    AI API導入時の要件整理：
-                  </span>
-                  外部AIへのデータ送信、送信先での保存・削除、利用規約・プライバシーポリシーの記載など、法務・個人情報に関わる論点を整理し、専門家への確認を進めています。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    PDF・Excel処理：
-                  </span>
-                  PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の計算。
-                </li>
-                <li>
-                  <span className="font-semibold text-ink">
-                    開発支援ツール：
-                  </span>
-                  画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張。
-                </li>
-              </ul>
-              <p>
-                主に使ってきたもの：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
-              </p>
-              <p>
-                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務・チーム開発の経験はありません。
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* 個人開発の伴走 */}
         <section id="focus" className="scroll-mt-20">
           <div data-kiwa="top" className="border-t border-line pt-8">
@@ -195,6 +133,81 @@ export default function ProfilePage() {
               <p data-keep className="text-xs sm:text-sm text-ink-muted">
                 ※登記や申請書類の作成、個別の法律相談はお受けできません。
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* これまでの試み */}
+        <section id="development" className="scroll-mt-20">
+          <div data-kiwa="top" className="border-t border-line pt-8">
+            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
+              これまでの試み
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
+              <p>
+                作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「技術の詳細」から開けます。
+              </p>
+              <p>
+                開発は生成AIとの協働が前提です。課題の整理、仕様検討、動作検証、実装の採否、公開・運用を自分で担っています。ソフトウェアエンジニアとしての職務・チーム開発の経験はありません。
+              </p>
+              <details>
+                <summary
+                  data-keep
+                  className="cursor-pointer text-sm sm:text-base text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"
+                >
+                  技術の詳細
+                </summary>
+                <div className="mt-4 space-y-4">
+                  <p className="text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
+                  <ul className="list-disc pl-5 space-y-2 marker:text-ink-faint">
+                    <li>
+                      <span className="font-semibold text-ink">
+                        AIによる資料の構造化：
+                      </span>
+                      PDF・画像と表データから必要な項目を抽出。原文にない推測を避ける出力設計、対象ページの切り出し、モデルの切り替え、根拠・確度の出力、原文との文字単位の差分表示。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        データの正規化・照合：
+                      </span>
+                      表記揺れや列構成の違いを吸収し、複数の資料にある情報を照合・関連付け。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        Web作業ツール：
+                      </span>
+                      一覧・検索・入力・レビュー画面を作成。Google Sheets APIとの連携では、先読みやキャッシュ、背景保存を用いて操作時の待ち時間とAPI呼び出しを抑制。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        認証・データ保護：
+                      </span>
+                      OAuth認証、権限別のアクセス制御、PostgreSQL RLS、非公開ストレージ、一時ファイルの削除処理を実装。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        AI API導入時の要件整理：
+                      </span>
+                      外部AIへのデータ送信、送信先での保存・削除、利用規約・プライバシーポリシーの記載など、法務・個人情報に関わる論点を整理し、専門家への確認を進めています。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        PDF・Excel処理：
+                      </span>
+                      PythonによるPDFの切り出し、データ整形、Excelへの書式付き出力を実装。ブラウザ内で完結するPDF編集や、BigIntを用いた分数の計算。
+                    </li>
+                    <li>
+                      <span className="font-semibold text-ink">
+                        開発支援ツール：
+                      </span>
+                      画面上のテキストからソースコードの位置を特定する編集ツールや、選択したテキストを扱うブラウザ拡張。
+                    </li>
+                  </ul>
+                  <p>
+                    主に使ってきたもの：Next.js / React / TypeScript / Python / PostgreSQL / Supabase / Google Sheets API / Claude API / Gemini API / Vercel
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
         </section>
