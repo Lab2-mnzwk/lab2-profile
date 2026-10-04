@@ -16,15 +16,16 @@ const personJsonLd = {
   sameAs: ["https://github.com/Lab2-mnzwk", "https://zenn.dev/kmnmzw"],
 };
 
+const profileDescription =
+  "青森県弘前市の南澤健一のプロフィール。岩手県の山林・不動産を管理しながら、生成AIやWeb技術でツールを作っています。AIと何かをつくることを、無料で一緒に試せます。";
+
 export const metadata: Metadata = {
   title: "南澤健一のプロフィール（弘前市）",
-  description:
-    "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+  description: profileDescription,
   alternates: { canonical: "/profile" },
   openGraph: {
     title: "南澤健一のプロフィール（弘前市） | Lab_2",
-    description:
-      "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+    description: profileDescription,
     url: "/profile",
     siteName: "Lab_2",
     type: "website",
@@ -33,8 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "南澤健一のプロフィール（弘前市） | Lab_2",
-    description:
-      "青森県弘前市の南澤健一のプロフィール。歴史資料の構造化に携わったことをきっかけに、家業の不動産・森林の情報整理などに生成AIとWeb技術を応用しています。AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+    description: profileDescription,
   },
 };
 
