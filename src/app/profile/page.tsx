@@ -154,7 +154,7 @@ export default function ProfilePage() {
             </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
               <p>
-                作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「技術の詳細」から。
+                作ったものは、<Link href="/" className="underline underline-offset-4 hover:text-ink transition-colors">トップページ</Link>の一覧に載せています。取り組みの詳細は、下の「詳細」から。
               </p>
               <p>
                 開発には生成AIを使っています。課題の整理や仕様の検討、動作の確認、実装の採否は自分で判断しています。ソフトウェアエンジニアとしての職務経験やチーム開発の経験はありません。
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                   data-keep
                   className="cursor-pointer text-sm sm:text-base text-ink-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"
                 >
-                  技術の詳細
+                  詳細
                 </summary>
                 <div className="mt-4 space-y-4">
                   <p className="text-xs sm:text-sm text-ink-subtle">2026年9月時点</p>
