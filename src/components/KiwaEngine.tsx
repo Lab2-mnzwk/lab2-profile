@@ -371,7 +371,7 @@ export default function KiwaEngine() {
           fa,
           dt,
           KIWA_DEFAULTS.R,
-          KIWA_DEFAULTS.out,
+          target.params.fade,
           false,
           target.params.rise,
         );

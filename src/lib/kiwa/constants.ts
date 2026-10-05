@@ -1,4 +1,4 @@
-/** 試作 kiwa-proto-05 の初期値。out だけ、離れたあとに滲んで消えるよう試作の 4 より長くしている。消える時定数は out/3 で、いまは 8 秒。 */
+/** 試作 kiwa-proto-05 の初期値。薄まる時定数は要素ごとに FADE_MIN〜FADE_MAX 秒。 */
 export const KIWA_DEFAULTS = {
   amp: 3.2,
   fade: 0.6,
@@ -26,8 +26,15 @@ export const SHARP_W = 1.2;
 /** 見えている度合いが立ち上がる時定数（秒）。試作は 0.28。じわっと滲むよう遅くしている。 */
 export const TAU_IN = 2.4;
 
-/** 消える時定数は out / この値。 */
-export const TAU_OUT_DIV = 3;
+/** 立ち上がり倍率の最短。TAU_IN と掛けた値が、はっきりするまでの最短の時定数。 */
+export const RISE_MIN = 0.4;
+
+/** はっきりするまでの時定数の最長（秒）。 */
+export const CLEAR_MAX = 5;
+
+/** 薄まる時定数の最短と最長（秒）。要素ごとにこのあいだ。 */
+export const FADE_MIN = 2;
+export const FADE_MAX = 9;
 
 /** 注目の位置が追う時定数（秒）。 */
 export const FOCUS_POS = 0.09;

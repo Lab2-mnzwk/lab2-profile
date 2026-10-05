@@ -1,6 +1,6 @@
 import type { KiwaPalette, Rgb } from "./color";
 import { lineRGB, rgbaStr } from "./color";
-import { BLUR_W, GHOST, SHARP_W, TAU_IN, TAU_OUT_DIV, VIS_DRAW, VIS_SNAP } from "./constants";
+import { BLUR_W, CLEAR_MAX, FADE_MAX, FADE_MIN, GHOST, RISE_MIN, SHARP_W, TAU_IN, VIS_DRAW, VIS_SNAP } from "./constants";
 import { h2, lerp, sstep, vn2 } from "./noise";
 import { outline, type KiwaRect, type Outline, type OutlinePoint } from "./outline";
 
@@ -19,8 +19,10 @@ export type KiwaTargetParams = {
   ampMul: number;
   kStrands: number;
   corner: [number, number, number, number];
-  /** 立ち上がりの遅さ。1 が標準。要素ごとにばらす。 */
+  /** 立ち上がりの遅さ。TAU_IN と掛けた秒数が、はっきりするまでの時定数。 */
   rise: number;
+  /** 薄まる時定数（秒）。要素ごとにばらす。 */
+  fade: number;
 };
 
 export type Visibility = {
@@ -40,11 +42,12 @@ export function targetParams(seed: number, rhythm: number, strands: number): Kiw
       number,
       number,
     ],
-    rise: 0.4 + h2(seed, 21, 6) * 1.6,
+    rise: RISE_MIN + h2(seed, 21, 6) * (CLEAR_MAX / TAU_IN - RISE_MIN),
+    fade: FADE_MIN + h2(seed, 22, 7) * (FADE_MAX - FADE_MIN),
   };
 }
 
-/** 点ごとの「見えている度合い」。注目へ近づくと riseScale の速さで立ち上がり、離れると out で消える。 */
+/** 点ごとの「見えている度合い」。注目へ近づくと riseScale の速さで立ち上がり、離れると fadeSeconds で消える。 */
 export function updateVisibility(
   points: readonly OutlinePoint[],
   current: Float32Array | null,
@@ -59,7 +62,7 @@ export function updateVisibility(
 ): Visibility {
   const values = current && current.length === points.length ? current : new Float32Array(points.length);
   const tauIn = TAU_IN * (riseScale > 0 ? riseScale : 1);
-  const tauOut = fadeSeconds / TAU_OUT_DIV;
+  const tauOut = fadeSeconds;
   const reach2 = reach * reach;
   let active = false;
   for (let i = 0; i < values.length; i++) {
