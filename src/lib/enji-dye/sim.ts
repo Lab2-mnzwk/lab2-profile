@@ -1,4 +1,4 @@
-import { ACC, CELL, SPAWN_PER_MILLION_PX, WET_AT } from "./constants";
+import { ACC, CELL, R_MAX, SPAWN_PER_MILLION_PX, WET_AT } from "./constants";
 
 export type Satellite = { a: number; d: number; r: number };
 
@@ -89,7 +89,9 @@ export function createDyeSim(seed: number, width: number, height: number, opts: 
   const newDrop = (nx: number, ny: number, t0: number, boost: number): Drop => {
     const V = opts.vary;
     const TAU = 6.2832;
-    const R = clamp(55 * opts.size * boost * Math.exp((rand() + rand() + rand() - 1.5) * 0.9 * V), 14, 200);
+    const base = 90 * opts.size * boost;
+    // 基準より小さい染みは作らない。ばらつきは、基準以上の大きさだけに出す。
+    const R = clamp(base * Math.exp((rand() + rand() + rand() - 1.5) * 0.9 * V), base, R_MAX);
     const drop: Drop = {
       nx,
       ny,

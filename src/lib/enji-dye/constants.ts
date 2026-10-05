@@ -16,7 +16,9 @@ export const DYE_DEFAULTS = {
   single: 0.55,
   mura: 0.75,
   grow: 3,
-  spl: true,
+  spl: false,
+  /** 縁のぼかし。1 が今の柔らかさ。小さいほど縁が鋭い。 */
+  soft: 1,
   /** 色相のずれの係数。負の向き（橙・黄茶側）は等倍、正の向き（赤紫側）は 0.25 倍。 */
   negK: 1,
   posK: 0.25,
@@ -41,4 +43,57 @@ export const CELL = 12;
 export const WET_AT = 0.4;
 
 /** 基準の出現率。rate × この値 粒/秒/100万px²。 */
-export const SPAWN_PER_MILLION_PX = 11;
+export const SPAWN_PER_MILLION_PX = 3;
+
+/** 染みの半径の上限（px）。 */
+export const R_MAX = 720;
+
+/** 臙脂の試し。now は今の効果。dye は染料、lurid はおどろおどろしさ。 */
+export const ENJI_LOOKS = ["now", "dye", "lurid"] as const;
+
+export type EnjiLook = (typeof ENJI_LOOKS)[number];
+
+export const ENJI_LOOK_STORAGE_KEY = "lab2-enji-look";
+
+export const ENJI_LOOK_LABEL: Record<EnjiLook, string> = {
+  now: "今",
+  dye: "染料",
+  lurid: "おどろ",
+};
+
+type EnjiLookOverride = {
+  spl?: boolean;
+  wob?: number;
+  hue?: number;
+  acc?: number;
+  negK?: number;
+  grow?: number;
+  rate?: number;
+  size?: number;
+  single?: number;
+  sat?: number;
+  soft?: number;
+};
+
+export const ENJI_LOOK_OVERRIDES: Record<EnjiLook, EnjiLookOverride> = {
+  now: {},
+  dye: {
+    spl: false,
+    wob: 0.7,
+    hue: 8,
+    acc: 0,
+    negK: 0.35,
+    grow: 1.15,
+  },
+  lurid: {
+    rate: 0.4,
+    size: 2.2,
+    grow: 0.45,
+    single: 0.92,
+    sat: 0.95,
+    hue: 8,
+    acc: 0,
+    negK: 0.2,
+    soft: 0.2,
+  },
+};

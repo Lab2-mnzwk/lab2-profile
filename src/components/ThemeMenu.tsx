@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { themes } from "@/data/themes";
+import { ENJI_LOOKS, ENJI_LOOK_LABEL, type EnjiLook } from "@/lib/enji-dye/constants";
+import { readEnjiLook, writeEnjiLook } from "@/lib/enji-dye/look";
 import { useThemePrefs } from "@/lib/theme-prefs";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function ThemeMenu() {
   const [open, setOpen] = useState(false);
+  const [enjiLook, setEnjiLook] = useState<EnjiLook>("now");
   const { theme } = useThemePrefs();
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -17,6 +20,10 @@ export default function ThemeMenu() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    setEnjiLook(readEnjiLook());
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -80,6 +87,34 @@ export default function ThemeMenu() {
           className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-3rem)] rounded-lg border border-line bg-surface p-4 shadow-lg"
         >
           <ThemeSwitcher variant="panel" />
+          {theme === "enji" ? (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-ink-muted">試し</span>
+              <div role="group" aria-label="臙脂の試し" className="inline-flex rounded-full border border-line p-0.5">
+                {ENJI_LOOKS.map((look) => {
+                  const selected = enjiLook === look;
+                  return (
+                    <button
+                      key={look}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        writeEnjiLook(look);
+                        setEnjiLook(look);
+                      }}
+                      className={
+                        selected
+                          ? "rounded-full px-2 py-0.5 text-xs bg-surface-muted text-ink"
+                          : "rounded-full px-2 py-0.5 text-xs text-ink-subtle hover:text-ink transition-colors"
+                      }
+                    >
+                      {ENJI_LOOK_LABEL[look]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>

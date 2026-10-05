@@ -4,6 +4,7 @@ import type { Drop } from "./sim";
 export type DyeDrawOpts = {
   spl: boolean;
   mura: number;
+  soft: number;
 };
 
 function clamp(v: number, a: number, b: number): number {
@@ -73,7 +74,7 @@ export function drawDrop(
   drop: Drop,
   tau: number,
   colors: Pick<DyeColors, "wet">,
-  opts: Pick<DyeDrawOpts, "spl">,
+  opts: Pick<DyeDrawOpts, "spl" | "soft">,
   scale: number,
   width: number,
   height: number,
@@ -87,7 +88,7 @@ export function drawDrop(
   const wet = rotateHue(colors.wet, drop.hs, drop.hk);
   ctx.save();
   ctx.shadowColor = rgba(wet, alpha * 0.85);
-  ctx.shadowBlur = drop.softK * radius * scale * 2.2;
+  ctx.shadowBlur = drop.softK * radius * scale * 2.2 * opts.soft;
   ctx.fillStyle = rgba(wet, alpha);
   shapePath(ctx, drop, px, py, radius);
   ctx.fill();

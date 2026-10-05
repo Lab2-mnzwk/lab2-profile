@@ -6,32 +6,10 @@ import { isMotionStopped, subscribeMotion } from "@/lib/motion";
 import { computeDyeColors, type DyeColors, type DyePalette, type Rgb } from "@/lib/enji-dye/color";
 import { DYE_DEFAULTS } from "@/lib/enji-dye/constants";
 import { clearMuraCache, drawDrop, paintFlood } from "@/lib/enji-dye/draw";
+import { enjiLookOpts, readEnjiLook } from "@/lib/enji-dye/look";
 import { createDyeSim, type DyeSim } from "@/lib/enji-dye/sim";
 
 const PIXEL_CAP = 2.4e6;
-const DRAW_OPTS = { spl: DYE_DEFAULTS.spl };
-const COLOR_OPTS = {
-  wetk: DYE_DEFAULTS.wetk,
-  lim: DYE_DEFAULTS.lim,
-  sat: DYE_DEFAULTS.sat,
-  hue: DYE_DEFAULTS.hue,
-  acc: DYE_DEFAULTS.acc,
-  negK: DYE_DEFAULTS.negK,
-  posK: DYE_DEFAULTS.posK,
-};
-const SIM_OPTS = {
-  rate: DYE_DEFAULTS.rate,
-  target: DYE_DEFAULTS.target,
-  size: DYE_DEFAULTS.size,
-  vary: DYE_DEFAULTS.vary,
-  wob: DYE_DEFAULTS.wob,
-  hue: DYE_DEFAULTS.hue,
-  acc: DYE_DEFAULTS.acc,
-  single: DYE_DEFAULTS.single,
-  grow: DYE_DEFAULTS.grow,
-  negK: DYE_DEFAULTS.negK,
-  posK: DYE_DEFAULTS.posK,
-};
 
 function isDark(): boolean {
   const mode = document.documentElement.dataset.mode;
@@ -80,6 +58,9 @@ export default function EnjiDyeEngine() {
     let raf = 0;
     let colorFrame = 0;
     let last = 0;
+    let appliedLook = "";
+    let drawOpts = enjiLookOpts("now").draw;
+    let colorOpts = enjiLookOpts("now").color;
     const bake = document.createElement("canvas");
 
     function contextOf(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
@@ -112,13 +93,13 @@ export default function EnjiDyeEngine() {
     function readColors(): void {
       const palette = readPalette();
       if (!palette) return;
-      colors = computeDyeColors(palette, isDark(), COLOR_OPTS);
+      colors = computeDyeColors(palette, isDark(), colorOpts);
     }
 
     function drawSettled(ctx: CanvasRenderingContext2D, dropIndex: number): void {
       if (!colors) return;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      drawDrop(ctx, sim!.drops[dropIndex], Infinity, colors, DRAW_OPTS, scale, width, height);
+      drawDrop(ctx, sim!.drops[dropIndex], Infinity, colors, drawOpts, scale, width, height);
     }
 
     function render(): void {
@@ -137,7 +118,7 @@ export default function EnjiDyeEngine() {
       viewCtx.setTransform(scale, 0, 0, scale, 0, 0);
       for (let i = bakedIdx; i < sim.drops.length; i++) {
         const drop = sim.drops[i];
-        if (!drop.baked) drawDrop(viewCtx, drop, sim.state === "done" ? Infinity : sim.simT - drop.t0, colors, DRAW_OPTS, scale, width, height);
+        if (!drop.baked) drawDrop(viewCtx, drop, sim.state === "done" ? Infinity : sim.simT - drop.t0, colors, drawOpts, scale, width, height);
       }
       if (sim.floodQ > 0) paintFlood(viewCtx, colors.wet, sim.floodQ, DYE_DEFAULTS.mura, width, height, seed);
     }
@@ -235,11 +216,14 @@ export default function EnjiDyeEngine() {
     function begin(): void {
       destroy();
       active = true;
+      const look = enjiLookOpts(readEnjiLook());
+      drawOpts = look.draw;
+      colorOpts = look.color;
       seed = Math.floor(Math.random() * 1e9);
       measure();
       readColors();
       if (!colors) return;
-      sim = createDyeSim(seed, width, height, SIM_OPTS);
+      sim = createDyeSim(seed, width, height, look.sim);
       bakedIdx = 0;
       if (isMotionStopped()) {
         while (sim.state === "rain") sim.step(0.1);
@@ -252,11 +236,14 @@ export default function EnjiDyeEngine() {
 
     function sync(): void {
       const enabled = document.documentElement.dataset.theme === "enji";
+      const look = readEnjiLook();
       if (!enabled) {
         if (active) destroy();
+        appliedLook = "";
         return;
       }
-      if (!active || !sim) {
+      if (!active || !sim || look !== appliedLook) {
+        appliedLook = look;
         begin();
         return;
       }
@@ -290,7 +277,7 @@ export default function EnjiDyeEngine() {
     };
     const onResize = () => layoutCheck();
     const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-mode", "data-enji-look"] });
     const box = new ResizeObserver(() => layoutCheck());
     box.observe(document.body);
     scheme.addEventListener("change", onScheme);
