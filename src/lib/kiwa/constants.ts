@@ -8,7 +8,7 @@ export const KIWA_DEFAULTS = {
   tint: 0.19,
   rhythm: 0.95,
   out: 24,
-  R: 180,
+  R: 280,
   base: 0,
   ink: 1,
   speed: 0.7,
@@ -26,11 +26,11 @@ export const SHARP_W = 1.2;
 /** 見えている度合いが立ち上がる時定数（秒）。試作は 0.28。じわっと滲むよう遅くしている。 */
 export const TAU_IN = 2.4;
 
-/** 立ち上がり倍率の最短。TAU_IN と掛けた値が、はっきりするまでの最短の時定数。 */
-export const RISE_MIN = 0.4;
+/** 立ち上がり倍率の最短。TAU_IN と掛けた値が、線が描き始まるまでの最短の時定数。 */
+export const RISE_MIN = 0.2;
 
-/** はっきりするまでの時定数の最長（秒）。 */
-export const CLEAR_MAX = 5;
+/** 線が描き始まるまでの時定数の最長（秒）。 */
+export const CLEAR_MAX = 3;
 
 /** 薄まる時定数の最短と最長（秒）。要素ごとにこのあいだ。 */
 export const FADE_MIN = 2;

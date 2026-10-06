@@ -26,8 +26,9 @@ const DRAW_OPTS: KiwaDrawOpts = {
   ink: KIWA_DEFAULTS.ink,
 };
 
-const SCROLL_FOCUS_SECONDS = 1.4;
+const SCROLL_FOCUS_SECONDS = 2.4;
 const SCROLL_FOCUS_STRENGTH = 0.8;
+const TOUCH_HOLD_SECONDS = 1;
 const FRAME_MS = 30;
 const OFFSCREEN = 80;
 
@@ -223,6 +224,7 @@ export default function KiwaEngine() {
     let fy = 0;
     let fa = 0;
     let px = -1;
+    let pointerHoldUntil = -1;
     let py = 0;
     let kx = -1;
     let ky = 0;
@@ -329,6 +331,10 @@ export default function KiwaEngine() {
       if (!palette) return false;
       const colors = palette;
       const ts = nowMs / 1000;
+      if (pointerHoldUntil >= 0 && ts >= pointerHoldUntil) {
+        pointerHoldUntil = -1;
+        px = -1;
+      }
       const dt = lastTs ? Math.max(0, Math.min(0.12, ts - lastTs)) : 0.033;
       lastTs = ts;
       clock = ts;
@@ -425,6 +431,7 @@ export default function KiwaEngine() {
 
     function onPointerMove(event: PointerEvent) {
       if (!active) return;
+      pointerHoldUntil = -1;
       px = event.clientX;
       py = event.clientY;
       arm();
@@ -432,6 +439,7 @@ export default function KiwaEngine() {
 
     function onPointerDown(event: PointerEvent) {
       if (!active) return;
+      pointerHoldUntil = -1;
       px = event.clientX;
       py = event.clientY;
       arm();
@@ -439,14 +447,28 @@ export default function KiwaEngine() {
 
     function onPointerUp(event: PointerEvent) {
       if (!active) return;
-      if (event.pointerType === "touch" || event.pointerType === "pen") px = -1;
+      if (event.pointerType === "touch" || event.pointerType === "pen") {
+        pointerHoldUntil = performance.now() / 1000 + TOUCH_HOLD_SECONDS;
+      }
       arm();
     }
 
     function onPointerClear() {
       if (!active) return;
+      if (pointerHoldUntil > performance.now() / 1000) return;
       px = -1;
+      pointerHoldUntil = -1;
       arm();
+    }
+
+    function onPointerCancel(event: PointerEvent) {
+      if (!active) return;
+      if ((event.pointerType === "touch" || event.pointerType === "pen") && px >= 0) {
+        pointerHoldUntil = performance.now() / 1000 + TOUCH_HOLD_SECONDS;
+        arm();
+        return;
+      }
+      onPointerClear();
     }
 
     function onFocusIn(event: FocusEvent) {
@@ -495,7 +517,7 @@ export default function KiwaEngine() {
     document.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerup", onPointerUp, { passive: true });
-    document.addEventListener("pointercancel", onPointerClear, { passive: true });
+    document.addEventListener("pointercancel", onPointerCancel, { passive: true });
     document.addEventListener("pointerleave", onPointerClear, { passive: true });
     document.addEventListener("mouseleave", onPointerClear);
     document.addEventListener("focusin", onFocusIn);
@@ -541,7 +563,7 @@ export default function KiwaEngine() {
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerup", onPointerUp);
-      document.removeEventListener("pointercancel", onPointerClear);
+      document.removeEventListener("pointercancel", onPointerCancel);
       document.removeEventListener("pointerleave", onPointerClear);
       document.removeEventListener("mouseleave", onPointerClear);
       document.removeEventListener("focusin", onFocusIn);

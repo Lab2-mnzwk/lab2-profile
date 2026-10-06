@@ -129,12 +129,14 @@ export function drawStrand(
     const thr = 0.5 * opts.vanish;
     let pres = sstep(thr - 0.1, thr + 0.1, vn2(point.s / 280 + strand * 3.1, kt * 0.01 + 21, seed + 29));
     pres = lerp(pres, 1, seen * 0.75);
+    // 区間が抜けると、線に節目が見える。途切れない濃さにする。
+    pres = Math.max(pres, 0.7);
     let alpha = dens * pres * (1 + cw * 0.3) * opts.ink;
     alpha = alpha / Math.pow(strandCount, lerp(0.35, 0.7, seen));
     const x = point.x + point.nx * disp;
     const y = point.y + point.ny * disp;
     if (prev) {
-      const hue = h2(seed, strand, 4) * 6.2832 + (vn2(point.s / 400 + strand * 3, time * 0.01, seed + 5) - 0.5) * 3.0;
+      const hue = h2(seed, strand, 4) * 6.2832 + (vn2(point.s / 400 + strand * 3, time * 0.01, seed + 5) - 0.5) * 0.45;
       // 細い線が重なると、薄い段階ですぐ濃く見える。滲むまで濃さを抑える。
       const seep = Math.pow(seen, 1.8);
       const sharpAlpha = sstep(0.04, 0.7, seen) * alpha * 1.2 * seep;
