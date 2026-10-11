@@ -75,15 +75,18 @@ export default function Home() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-accent">
             Lab_2
           </h1>
-          <p className="text-base sm:text-lg leading-relaxed text-ink-body">
-            <Link
-              href="/profile"
-              className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
-            >
-              南澤健一
-            </Link>
-            のサイトです。<br />
-          </p>
+          <div className="space-y-1 text-base sm:text-lg leading-relaxed text-ink-body">
+            <p>つくってみたものを置いています。</p>
+            <p>
+              <Link
+                href="/profile"
+                className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
+              >
+                南澤健一
+              </Link>
+              のサイトです。
+            </p>
+          </div>
         </section>
 
         {/* ツールとアプリ */}
