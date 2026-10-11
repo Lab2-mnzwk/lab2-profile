@@ -115,6 +115,9 @@ export default function ThemeMenu() {
               </div>
             </div>
           ) : null}
+          <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-muted">
+            私は赤と緑の見分けが苦手で、色味は確かめきれません。読みやすさは、色味ではなく明るさの差を基準に調整しています。
+          </p>
         </div>
       ) : null}
     </div>
