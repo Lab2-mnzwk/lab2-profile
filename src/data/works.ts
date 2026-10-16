@@ -53,13 +53,13 @@ export const works: Work[] = [
     url: "https://page-text-editor.lab-2.jp",
   },
   {
-    slug: "parallax",
-    name: "parallax",
+    slug: "facets",
+    name: "facets",
     tier: "tools",
     description:
-      "同じ出来事でも、時間の幅や注目する対象により、捉え方が異なることの表現を試みたツールです。歴史上の出来事などを題材に、視座の切り替えを疑似的に体験するもので、歴史事実の確認を目的とするものではありません。",
+      "一つの出来事を、資料から出来事・状況・立場・主観に整理し、二つの見方で表示するツールです。parallax では見る期間や範囲、目線を切り替えたときの捉え方の違いを、umwelten では立場ごとに何を認識し、どのような主観が形づくられたかを表示します。歴史事実の確認を目的とするものではありません。",
     status: "試作公開",
-    url: "https://parallax.lab-2.jp",
+    url: "https://facets.lab-2.jp",
   },
   {
     slug: "lif",
