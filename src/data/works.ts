@@ -7,6 +7,7 @@ export type Work = {
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
   status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中" | "試作公開";
   url?: string; // 公開URL。無い場合はリンクを出さない
+  links?: { label: string; url: string }[]; // カードの説明文の下に並べるリンク。ある場合のみ表示
   demoPassword?: string; // デモ版の合言葉。ある場合のみカードに表示
   demoNote?: string; // デモ版についての補足。ある場合のみカードに表示
 };
@@ -66,9 +67,13 @@ export const works: Work[] = [
     name: "Lif",
     tier: "apps",
     description:
-      "登記、固定資産、森林簿、契約書など形式の異なる資料をAIで項目ごとに構造化し、土地・建物ごとに紐付けて一覧・検索・出力できる不動産・森林資産の管理アプリです。家業の不動産・森林管理の実務から作りました。現在、AI API の利用に伴う法務面の確認を進めており、一般提供に向けて準備中です。",
-    status: "デモ公開・一般提供準備中",
+      "登記、固定資産、森林簿、契約書など形式の異なる資料を項目ごとに整理し、土地・建物ごとに紐付けて一覧・検索・出力できる、不動産・森林の管理アプリです。家業の不動産・森林管理の実務から作りました。Windows 用のローカル版を Microsoft Store で無料公開しており、データはお使いのパソコンの中に保存されます。資料はフォームから手入力できるほか、ご自身で用意した API キーを使って AI で読み取ることもできます。API キーの用意が要らない月額制の提供も準備中です。",
+    status: "公開中",
     url: "https://lif.lab-2.jp",
+    links: [
+      { label: "紹介ページ", url: "https://lif.lab-2.jp" },
+      { label: "Microsoft Store", url: "https://apps.microsoft.com/detail/9n1z0ml2wfd9?hl=ja-JP&gl=JP" },
+    ],
   },
   {
     slug: "babylog",
@@ -81,14 +86,5 @@ export const works: Work[] = [
     demoPassword: "demo",
     demoNote:
       "デモの記録は共有となっており、毎日0時（日本時間）にサンプルデータにリセットされます。",
-  },
-  {
-    slug: "regsort",
-    name: "regsort（登記情報整理）",
-    tier: "apps",
-    description:
-      "登記事項をAIで読み取り、項目ごとに整理して一覧化・出力するツールです。Lif に先立って作ったもので、同じ機能を Lif にも取り込んでいます。AI API の利用に伴う法務面の確認を、Lif とあわせて進めています。",
-    status: "デモ公開・一般提供準備中",
-    url: "https://regsort.lab-2.jp",
   },
 ];

@@ -160,6 +160,29 @@ export default function Home() {
                             {work.description}
                           </p>
 
+                          {work.links && (
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
+                              {work.links.map((link) => (
+                                <a
+                                  key={link.url}
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline underline-offset-4 decoration-ink-faint text-ink-muted hover:text-ink transition-colors"
+                                >
+                                  {link.label}
+                                  <span
+                                    aria-hidden="true"
+                                    className="ml-1 text-sm font-normal text-ink-faint"
+                                  >
+                                    ↗
+                                  </span>
+                                  <span className="sr-only">（新しいタブで開きます）</span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+
                           {(work.demoPassword || work.demoNote) && (
                             <div className="rounded-md bg-surface-muted/70 px-3 py-2 text-xs sm:text-sm text-ink-muted space-y-1">
                               {work.demoPassword && (
