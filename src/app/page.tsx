@@ -39,14 +39,6 @@ export default function Home() {
             <nav aria-label="ページ内ナビゲーション">
               <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
                 <li>
-                  <a
-                    href="#works"
-                    className="hover:text-ink transition-colors"
-                  >
-                    作ったもの
-                  </a>
-                </li>
-                <li>
                   <Link
                     href="/profile"
                     className="hover:text-ink transition-colors"
