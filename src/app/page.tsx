@@ -7,15 +7,15 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Lab_2 | 実務や生活、関心から作るツールとアプリ",
+    absolute: "Lab_2 | 実務や生活、関心から作るツール・アプリ・サイト",
   },
   description:
-    "青森県弘前市の南澤健一が、実務や生活、関心をもとに作ったツールとアプリを紹介しています。",
+    "青森県の南澤健一が、実務や生活、関心をもとに作ったツール・アプリ・サイトを紹介しています。",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Lab_2 | 実務や生活、関心から作るツールとアプリ",
+    title: "Lab_2 | 実務や生活、関心から作るツール・アプリ・サイト",
     description:
-      "青森県弘前市の南澤健一が、実務や生活、関心をもとに作ったツールとアプリを紹介しています。",
+      "青森県の南澤健一が、実務や生活、関心をもとに作ったツール・アプリ・サイトを紹介しています。",
     url: "/",
     siteName: "Lab_2",
     type: "website",
@@ -43,7 +43,7 @@ export default function Home() {
                     href="#works"
                     className="hover:text-ink transition-colors"
                   >
-                    ツールとアプリ
+                    作ったもの
                   </a>
                 </li>
                 <li>
@@ -56,10 +56,10 @@ export default function Home() {
                 </li>
                 <li>
                   <Link
-                    href="/profile#focus"
+                    href="/profile#contact"
                     className="hover:text-ink transition-colors"
                   >
-                    一緒に試す
+                    お問い合わせ
                   </Link>
                 </li>
               </ul>
@@ -93,7 +93,7 @@ export default function Home() {
         <section id="works" className="space-y-6 scroll-mt-20">
           <div data-kiwa="top" className="border-t border-line pt-8">
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-2">
-              ツールとアプリ
+              作ったもの
             </h2>
             <p className="text-sm text-ink-muted mb-6">
               公開できるものを載せています。

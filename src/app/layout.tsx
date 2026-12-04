@@ -15,11 +15,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://lab-2.jp"),
   title: {
-    default: "Lab_2｜実務や生活、関心から作るツールとアプリ",
+    default: "Lab_2｜実務や生活、関心から作るツール・アプリ・サイト",
     template: "%s | Lab_2",
   },
   description:
-    "青森県弘前市の南澤健一による個人開発サイト。PDF加工や共有持分の検算など、ブラウザで完結するツールと、不動産・森林の管理アプリを公開しています。生成AIを使ったツールづくりを、無料で一緒に試す取り組みも行っています。",
+    "青森県の南澤健一による個人開発サイト。PDF加工や共有持分の検算などブラウザで完結するツール、不動産・森林の管理アプリ、情報を整理して公開するサイトなどを置いています。",
   robots: {
     index: true,
     follow: true,

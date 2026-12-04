@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
@@ -11,20 +10,19 @@ const personJsonLd = {
   "@type": "Person",
   name: "南澤健一",
   url: "https://lab-2.jp/profile",
-  image: "https://lab-2.jp/profile.jpg",
-  address: { "@type": "PostalAddress", addressLocality: "弘前市", addressRegion: "青森県", addressCountry: "JP" },
+  address: { "@type": "PostalAddress", addressRegion: "青森県", addressCountry: "JP" },
   sameAs: ["https://github.com/Lab2-mnzwk", "https://zenn.dev/kmnmzw"],
 };
 
 const profileDescription =
-  "青森県弘前市の南澤健一のプロフィール。岩手県の山林・不動産を管理しながら、生成AIやWeb技術でツールを作っています。AIと何かをつくることを、無料で一緒に試せます。";
+  "青森県の南澤健一のプロフィール。岩手県の山林・不動産を管理しながら、生成AIやWeb技術でツールやサイトを作っています。";
 
 export const metadata: Metadata = {
-  title: "南澤健一のプロフィール（弘前市）",
+  title: "南澤健一のプロフィール",
   description: profileDescription,
   alternates: { canonical: "/profile" },
   openGraph: {
-    title: "南澤健一のプロフィール（弘前市） | Lab_2",
+    title: "南澤健一のプロフィール | Lab_2",
     description: profileDescription,
     url: "/profile",
     siteName: "Lab_2",
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "南澤健一のプロフィール（弘前市） | Lab_2",
+    title: "南澤健一のプロフィール | Lab_2",
     description: profileDescription,
   },
 };
@@ -56,14 +54,6 @@ export default function ProfilePage() {
               <ul className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-ink-muted">
                 <li>
                   <a
-                    href="#focus"
-                    className="hover:text-ink transition-colors"
-                  >
-                    一緒に試す
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="#development"
                     className="hover:text-ink transition-colors"
                   >
@@ -76,6 +66,14 @@ export default function ProfilePage() {
                     className="hover:text-ink transition-colors"
                   >
                     リンク
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    className="hover:text-ink transition-colors"
+                  >
+                    お問い合わせ
                   </a>
                 </li>
               </ul>
@@ -91,58 +89,13 @@ export default function ProfilePage() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-accent">
             プロフィール
           </h1>
-          <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body flow-root">
+          <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body">
             <p>
-              <Image src="/profile.jpg" alt="南澤健一" width={96} height={96} priority className="float-right ml-4 mb-2 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover border border-line" />南澤健一といいます。山間部の地主業の跡取りをつとめています。現在は青森県弘前市に在住し、岩手県（岩泉・葛巻）の山林・不動産を関係者の協力を得ながら管理しています。法務事務には約22年間携わりました。
-            </p>
-            <p>
-              また、株式会社COTENのデータベース事業にボランティア参加させていただいています。
+              南澤健一といいます。山間部の地主業の跡取りをつとめています。青森県在住で、岩手県の山林・不動産を関係者の協力を得ながら管理しています。法務事務には約22年間携わりました。
             </p>
             <p>
               実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを制作してみています。
             </p>
-          </div>
-        </section>
-
-        {/* 個人開発の伴走 */}
-        <section id="focus" className="scroll-mt-20">
-          <div data-kiwa="top" className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
-              AIと何かつくってみる、一緒にいかがですか（無料）
-            </h2>
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-ink-body">
-              <p>
-                身近な課題や関心事について、生成AIと何かをつくってみる。その面白みを共有できたらと思っています。私自身も実際の取り組みに触れ、人とのつながりや学びを得る機会にしたいと考えています。
-              </p>
-              <p>
-                納期や継続的な保守のお約束はできませんが、作ったあとにご自身で手を入れて使い続けられる状態を目指します。つくりたいものが具体的でなくても、途中でやめても構いません。
-              </p>
-              <p>
-                弘前市内とその近辺でしたら直接伺います。それ以外の地域の方とは、オンラインで対応できればと考えています。
-              </p>
-              <p data-keep>
-                気軽にご連絡ください。{" "}
-                <a
-                  href="mailto:contact@lab-2.jp"
-                  className="font-mono underline underline-offset-4 hover:text-ink transition-colors"
-                >
-                  contact@lab-2.jp
-                </a>
-              </p>
-              <p data-keep>
-                メールのほか、ページ下部の
-                <a
-                  href="#contact"
-                  className="underline underline-offset-4 hover:text-ink transition-colors"
-                >
-                  お問い合わせフォーム
-                </a>
-                からも送れます。
-              </p>
-              <p data-keep className="text-xs sm:text-sm text-ink-muted">
-                ※登記や申請書類の作成、個別の法律相談はお受けできません。
-              </p>
-            </div>
           </div>
         </section>
 
@@ -263,7 +216,7 @@ export default function ProfilePage() {
               <div data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
                 <div>
                   <span className="font-medium text-ink">
-                    ツールとアプリ
+                    作ったもの
                   </span>
                   <span className="ml-2 text-xs text-ink-subtle">
                     トップページの一覧
@@ -308,6 +261,18 @@ export default function ProfilePage() {
             <h2 className="text-xl font-semibold tracking-tight text-accent mb-4">
               お問い合わせ
             </h2>
+            <p className="text-xs sm:text-sm text-ink-muted mb-4">
+              ※政党比較の記述の誤りや項目の提案は、
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSedYnV7atIlKAn1tW2_HYoAFRojmS2l_pBvrv9Z4LKk1lM1BQ/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-ink transition-colors"
+              >
+                政党比較の報告フォーム
+              </a>
+              からお送りください。
+            </p>
             <ContactForm />
           </div>
         </section>

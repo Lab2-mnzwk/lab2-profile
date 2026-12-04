@@ -1,9 +1,9 @@
-export type WorkTier = "tools" | "apps";
+export type WorkTier = "sites" | "tools" | "apps";
 
 export type Work = {
   slug: string;
   name: string; // 表示名
-  tier: WorkTier; // tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
+  tier: WorkTier; // sites: 資料をもとに情報を整理して公開するサイト / tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
   status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中" | "試作公開";
   url?: string; // 公開URL。無い場合はリンクを出さない
@@ -13,6 +13,11 @@ export type Work = {
 };
 
 export const tiers: { id: WorkTier; label: string; caption: string }[] = [
+  {
+    id: "sites",
+    label: "Sites",
+    caption: "資料をもとに情報を整理して公開しているサイト。",
+  },
   {
     id: "tools",
     label: "Tools",
@@ -27,11 +32,20 @@ export const tiers: { id: WorkTier; label: string; caption: string }[] = [
 
 export const works: Work[] = [
   {
+    slug: "party-compare",
+    name: "政党比較",
+    tier: "sites",
+    description:
+      "日本の国政政党について、理念、組織、政治とお金に関する立場や記録を共通の項目で整理し、根拠とした資料へのリンクとともに一覧にしているサイトです。優劣や特定の評価軸による政党の位置づけ、立場による色分けなどはしない方針です。",
+    status: "公開中",
+    url: "https://party-compare.lab-2.jp/",
+  },
+  {
     slug: "facets",
     name: "facets",
-    tier: "tools",
+    tier: "sites",
     description:
-      "一つの出来事を、資料から出来事・状況・立場・主観に整理し、二つの見方で表示するツールです。parallax では見る期間や範囲、目線を切り替えたときの捉え方の違いを、umwelten では立場ごとに何を認識し、どのような主観が形づくられたかを表示します。歴史事実の確認を目的とするものではありません。",
+      "一つの出来事を、資料から出来事・状況・立場・主観に整理し、二つの見方で表示するサイトです。parallax では見る期間や範囲、目線を切り替えたときの捉え方の違いを、umwelten では立場ごとに何を認識し、どのような主観が形づくられたかを表示します。歴史事実の確認を目的とするものではありません。",
     status: "試作公開",
     url: "https://facets.lab-2.jp",
   },

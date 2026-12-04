@@ -80,7 +80,7 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-message" className="block text-sm text-ink-body mb-1">
-              ご相談の内容
+              お問い合わせ内容
             </label>
             <textarea
               id="contact-message"
@@ -116,7 +116,7 @@ export default function ContactForm() {
         </form>
       )}
       <p className="text-xs sm:text-sm text-ink-muted">
-        いただいた内容は、ご相談への返信のためにのみ使い、第三者には提供しません。
+        いただいた内容は、お問い合わせへの返信のためにのみ使い、第三者には提供しません。
       </p>
     </div>
   );
