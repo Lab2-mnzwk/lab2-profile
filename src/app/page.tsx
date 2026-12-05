@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     absolute: "Lab_2 | 実務や生活、関心から作るツール・アプリ・サイト",
   },
   description:
-    "青森県の南澤健一が、実務や生活、関心をもとに作ったツール・アプリ・サイトを紹介しています。",
+    "実務や生活、関心をもとに個人で制作したサイト・アプリ・ツールを紹介しています。",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Lab_2 | 実務や生活、関心から作るツール・アプリ・サイト",
     description:
-      "青森県の南澤健一が、実務や生活、関心をもとに作ったツール・アプリ・サイトを紹介しています。",
+      "実務や生活、関心をもとに個人で制作したサイト・アプリ・ツールを紹介しています。",
     url: "/",
     siteName: "Lab_2",
     type: "website",
@@ -69,35 +69,19 @@ export default function Home() {
           </h1>
           <div className="space-y-1 text-base sm:text-lg leading-relaxed text-ink-body">
             <p>つくってみたものを置いています。</p>
-            <p>
-              <Link
-                href="/profile"
-                className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
-              >
-                南澤健一
-              </Link>
-              のサイトです。
-            </p>
           </div>
         </section>
 
         {/* ツールとアプリ */}
         <section id="works" className="space-y-6 scroll-mt-20">
           <div data-kiwa="top" className="border-t border-line pt-8">
-            <h2 className="text-xl font-semibold tracking-tight text-accent mb-2">
-              作ったもの
-            </h2>
-            <p className="text-sm text-ink-muted mb-6">
-              公開できるものを載せています。
-            </p>
-
             <div className="space-y-10">
               {tiers.map((tier) => (
                 <div key={tier.id} className="space-y-4">
                   <div>
-                    <h3 className="text-base font-semibold tracking-tight text-ink">
+                    <h2 className="text-base font-semibold tracking-tight text-ink">
                       {tier.label}
-                    </h3>
+                    </h2>
                     <p className="mt-1 text-xs sm:text-sm text-ink-muted">
                       {tier.caption}
                     </p>
@@ -115,7 +99,7 @@ export default function Home() {
                           className="p-5 sm:p-6 rounded-lg border border-line bg-surface/70 space-y-3"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="text-base sm:text-lg font-semibold text-accent">
+                            <h3 className="text-base sm:text-lg font-semibold text-accent">
                               {work.url ? (
                                 <a
                                   href={work.url}
@@ -135,7 +119,7 @@ export default function Home() {
                               ) : (
                                 work.name
                               )}
-                            </h4>
+                            </h3>
                             <span
                               className={[
                                 "text-xs px-2 py-0.5 rounded font-medium",

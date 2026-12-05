@@ -15,7 +15,7 @@ const personJsonLd = {
 };
 
 const profileDescription =
-  "青森県の南澤健一のプロフィール。岩手県の山林・不動産を管理しながら、生成AIやWeb技術でツールやサイトを作っています。";
+  "Lab_2のプロフィールページ。岩手県の山林・不動産を管理しながら、生成AIやWeb技術でツールやサイトを作っています。";
 
 export const metadata: Metadata = {
   title: "南澤健一のプロフィール",
