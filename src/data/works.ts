@@ -50,6 +50,15 @@ export const works: Work[] = [
     url: "https://party-compare.lab-2.jp/",
   },
   {
+    slug: "hirosaki-gikai-index",
+    name: "ひろさき議会索引",
+    tier: "sites",
+    description:
+      "弘前市議会の本会議で行われた一般質問と市の最初の答弁の要点を、暮らしのテーマやキーワード、議員名から探せる非公式サイトです。公式会議録をもとにAIで短く整理し、すべてのカードに公式会議録の該当箇所へのリンクを併記しています。特定の評価や立場に偏らない、中立的な情報整理のあり方を方針としています。",
+    status: "公開中",
+    url: "https://hirosaki-gikai-index.lab-2.jp/",
+  },
+  {
     slug: "page-text-editor",
     name: "Next.js Page Text Editor",
     tier: "tools",
