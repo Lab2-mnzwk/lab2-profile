@@ -59,6 +59,15 @@ export const works: Work[] = [
     url: "https://hirosaki-gikai-index.lab-2.jp/",
   },
   {
+    slug: "aomori-polifunds-index",
+    name: "青森県 政治資金収支報告書 索引",
+    tier: "sites",
+    description:
+      "青森県選挙管理委員会が公開している令和7年分政治資金収支報告書（現存4区分・全748団体）について、公式Excelの数値をそのまま整理し、団体名や区分・地域などから探せる非公式サイトです。すべての団体に元の公式PDFと県選管ページへのリンクを併記し、訂正があった報告書には訂正日を明記しています。整理にあたっては、独自の解釈や評価を加えないよう心がけています。",
+    status: "公開中",
+    url: "https://aomori-polifunds-index.lab-2.jp/",
+  },
+  {
     slug: "page-text-editor",
     name: "Next.js Page Text Editor",
     tier: "tools",
