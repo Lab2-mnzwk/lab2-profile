@@ -39,6 +39,9 @@ export const works: Work[] = [
       "一つの出来事を、資料から出来事・状況・立場・主観などに整理し、複数の見方でたどるサイトです。parallax では見る期間や範囲、目線を切り替えたときの捉え方の違いを、umwelten では立場ごとの認識と主観のつながりを、試作の doxa では説の位置づけの時期による移り変わりを表示します。歴史事実の確認を目的とするものではありません。",
     status: "試作公開",
     url: "https://facets.lab-2.jp",
+    links: [
+      { label: "note「記録とAI、世界の捉え方」", url: "https://note.com/lab2_jp/m/ma8d2d2d372b9" },
+    ],
   },
   {
     slug: "party-compare",
