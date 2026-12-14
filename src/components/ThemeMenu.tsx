@@ -67,20 +67,18 @@ export default function ThemeMenu() {
       >
         <span
           aria-hidden="true"
-          className="h-5 w-5 shrink-0 rounded-full"
-          style={{
-            background: `linear-gradient(135deg, ${current.swatch[0]} 50%, ${current.swatch[1]} 50%)`,
-          }}
+          data-swatch={current.id}
+          className="theme-swatch h-5 w-5 shrink-0 rounded-full border border-line"
         />
         <span className="hidden sm:inline">色調</span>
       </button>
       {open ? (
         <div
           id="theme-menu-panel"
-          className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-3rem)] rounded-lg border border-line bg-surface p-4 shadow-lg"
+          className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-3rem)] rounded-lg border border-line bg-surface/90 p-4 shadow-lg backdrop-blur-md"
         >
           <ThemeSwitcher variant="panel" />
-          <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-muted">
+          <p className="mt-4 border-t border-line/70 pt-3 text-xs leading-relaxed text-ink-muted">
             私は赤と緑の見分けが苦手で、色味は確かめきれません。読みやすさは、色味ではなく明るさの差を基準に調整しています。
           </p>
         </div>

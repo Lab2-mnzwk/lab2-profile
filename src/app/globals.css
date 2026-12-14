@@ -12,9 +12,9 @@
   --c-ink-subtle: 113 113 122;    /* zinc-500 */
   --c-ink-faint: 161 161 170;     /* zinc-400 */
   --c-line: 228 228 231;          /* zinc-200 */
-  --c-badge-bg: 209 250 229;    /* emerald-100 */
-  --c-badge-ink: 6 95 70;       /* emerald-800 */
-  --c-badge-line: 209 250 229;  /* 背景と同色（ライトでは枠を見せない） */
+  --c-badge-bg: 244 244 245;    /* zinc-100 */
+  --c-badge-ink: 63 63 70;      /* zinc-700 */
+  --c-badge-line: 228 228 231;  /* zinc-200 */
   --c-accent: 24 24 27;
   color-scheme: light;
 }
@@ -30,9 +30,9 @@
     --c-ink-subtle: 113 113 122;    /* zinc-500 */
     --c-ink-faint: 113 113 122;     /* zinc-500 */
     --c-line: 39 39 42;             /* zinc-800 */
-    --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
-    --c-badge-ink: 110 231 183;   /* emerald-300 */
-    --c-badge-line: 6 95 70;      /* emerald-800 */
+    --c-badge-bg: 39 39 42;       /* zinc-800 */
+    --c-badge-ink: 212 212 216;   /* zinc-300 */
+    --c-badge-line: 63 63 70;     /* zinc-700 */
     --c-accent: 244 244 245;
     color-scheme: dark;
   }
@@ -49,9 +49,9 @@
   --c-ink-subtle: 113 113 122;    /* zinc-500 */
   --c-ink-faint: 113 113 122;     /* zinc-500 */
   --c-line: 39 39 42;             /* zinc-800 */
-  --c-badge-bg: 4 34 27;        /* emerald-950 を 70% で重ねた色 */
-  --c-badge-ink: 110 231 183;   /* emerald-300 */
-  --c-badge-line: 6 95 70;      /* emerald-800 */
+  --c-badge-bg: 39 39 42;       /* zinc-800 */
+  --c-badge-ink: 212 212 216;   /* zinc-300 */
+  --c-badge-line: 63 63 70;     /* zinc-700 */
   --c-accent: 244 244 245;
   color-scheme: dark;
 }
@@ -226,16 +226,98 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* スムーズスクロール */
+/* スムーズスクロール・地の色 */
 html {
   scroll-behavior: smooth;
+  background-color: rgb(var(--c-canvas));
 }
 
-/* フォーカスリングのアクセシビリティ向上 */
+/* テーマ切り替えの穏やかな遷移（動きありのときのみ） */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]),
+  html:not([data-motion="off"]) body,
+  html:not([data-motion="off"]) header,
+  html:not([data-motion="off"]) footer,
+  html:not([data-motion="off"]) article,
+  html:not([data-motion="off"]) #theme-menu-panel {
+    transition:
+      background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 360ms ease,
+      border-color 420ms ease;
+  }
+
+  html:not([data-motion="off"])[data-theme="enji"] #enji-dye,
+  html:not([data-motion="off"])[data-theme="ao"] #ao-grow {
+    animation: theme-canvas-in 520ms ease;
+  }
+}
+
+@keyframes theme-canvas-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* フォーカスリング（テーマのアクセント色に調和） */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid rgb(var(--c-accent) / 0.8);
   outline-offset: 2px;
+}
+
+/* 色調スウォッチ（明暗連動＋質感の気配） */
+.theme-swatch[data-swatch="plain"] {
+  background: radial-gradient(circle, #fafafa 52%, #52525b 56%, #fafafa 66%);
+}
+.theme-swatch[data-swatch="enji"] {
+  background: radial-gradient(circle at 38% 38%, #9e3d3f 0%, #d9b8b1 60%, #f3e8e2 100%);
+}
+.theme-swatch[data-swatch="ao"] {
+  background: linear-gradient(to top, #2f6b4f 0%, #8faea3 48%, #e6efea 100%);
+}
+.theme-swatch[data-swatch="pareidolia"] {
+  background:
+    radial-gradient(circle at 30% 30%, #007163 0%, transparent 55%),
+    radial-gradient(circle at 75% 70%, #714d51 0%, transparent 55%),
+    #ffe5e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) .theme-swatch[data-swatch="plain"] {
+    background: radial-gradient(circle, #09090b 52%, #a1a1aa 56%, #09090b 66%);
+  }
+  :root:not([data-mode="light"]) .theme-swatch[data-swatch="enji"] {
+    background: radial-gradient(circle at 38% 38%, #d9787b 0%, #5a2e30 58%, #1f1213 100%);
+  }
+  :root:not([data-mode="light"]) .theme-swatch[data-swatch="ao"] {
+    background: linear-gradient(to top, #7cc4a0 0%, #264a3c 48%, #0c1a15 100%);
+  }
+  :root:not([data-mode="light"]) .theme-swatch[data-swatch="pareidolia"] {
+    background:
+      radial-gradient(circle at 30% 30%, #009481 0%, transparent 55%),
+      radial-gradient(circle at 75% 70%, #e5bcbf 0%, transparent 55%),
+      #240a0e;
+  }
+}
+
+/* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
+:root[data-mode="dark"] .theme-swatch[data-swatch="plain"] {
+  background: radial-gradient(circle, #09090b 52%, #a1a1aa 56%, #09090b 66%);
+}
+:root[data-mode="dark"] .theme-swatch[data-swatch="enji"] {
+  background: radial-gradient(circle at 38% 38%, #d9787b 0%, #5a2e30 58%, #1f1213 100%);
+}
+:root[data-mode="dark"] .theme-swatch[data-swatch="ao"] {
+  background: linear-gradient(to top, #7cc4a0 0%, #264a3c 48%, #0c1a15 100%);
+}
+:root[data-mode="dark"] .theme-swatch[data-swatch="pareidolia"] {
+  background:
+    radial-gradient(circle at 30% 30%, #009481 0%, transparent 55%),
+    radial-gradient(circle at 75% 70%, #e5bcbf 0%, transparent 55%),
+    #240a0e;
 }
 
 /* 文字の濃淡。先頭の層が読める状態で、続く3層が模様。マスクができるまで data-fx は付かない */

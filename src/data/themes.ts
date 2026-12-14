@@ -3,11 +3,11 @@ export type ThemeId = "plain" | "enji" | "ao" | "pareidolia";
 
 export const THEME_STORAGE_KEY = "lab2-theme";
 
-export const themes: { id: ThemeId; label: string; note?: string; swatch: [string, string] }[] = [
-  { id: "plain", label: "際", swatch: ["#FAFAFA", "#18181B"] },
-  { id: "enji", label: "臙脂", swatch: ["#F3E8E2", "#9E3D3F"] },
-  { id: "ao", label: "蒼", swatch: ["#E6EFEA", "#2F6B4F"] },
-  { id: "pareidolia", label: "Pareidolia", note: "読みにくくなります", swatch: ["#FFE2E4", "#00705C"] },
+export const themes: { id: ThemeId; label: string; note: string }[] = [
+  { id: "plain", label: "際", note: "輪郭が微かに揺らぐ" },
+  { id: "enji", label: "臙脂", note: "地に色が滲む" },
+  { id: "ao", label: "蒼", note: "下から静かに茂る" },
+  { id: "pareidolia", label: "Pareidolia", note: "文字が模様へ溶ける（読みにくくなります）" },
 ];
 
 export type ModeId = "system" | "light" | "dark";
