@@ -3,7 +3,7 @@ export type WorkTier = "sites" | "tools" | "apps";
 export type Work = {
   slug: string;
   name: string; // 表示名
-  tier: WorkTier; // sites: 資料をもとに情報を整理して公開するサイト / tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
+  tier: WorkTier; // sites: 情報を整理したサイトや作品・コンテンツ / tools: ブラウザ完結の単機能ツール / apps: 認証・DBを伴うアプリ
   description: string; // 単体で意味が通る2〜3文の説明（要約を兼ねる）
   status: "公開中" | "デモ公開" | "デモ公開・一般提供準備中" | "法務確認中" | "自宅で運用中" | "準備中" | "試作公開";
   url?: string; // 公開URL。無い場合はリンクを出さない
@@ -16,7 +16,7 @@ export const tiers: { id: WorkTier; label: string; caption: string }[] = [
   {
     id: "sites",
     label: "Sites",
-    caption: "資料をもとに情報を整理して公開しているサイト。",
+    caption: "情報を整理したサイトや、ブラウザで開ける作品・コンテンツ。",
   },
   {
     id: "apps",
@@ -42,6 +42,15 @@ export const works: Work[] = [
     links: [
       { label: "note「記録とAI、世界の捉え方」", url: "https://note.com/lab2_jp/m/ma8d2d2d372b9" },
     ],
+  },
+  {
+    slug: "awahi",
+    name: "あわひ",
+    tier: "sites",
+    description:
+      "六つの水辺の景色に触れて音と波紋を響かせ、水面が返す響きに音を重ねて遊べるサイトです。宵の湖や薄明の川、苔の沢などの景色は描きかえてしおりに残せるほか、合わせ遊びで作ったリズムの聴き比べや共有コードでのやり取りもできます。ブラウザ内で完結し、自動で外部に送信する処理はありません。",
+    status: "公開中",
+    url: "https://awahi.lab-2.jp",
   },
   {
     slug: "party-compare",
