@@ -11,7 +11,7 @@ const personJsonLd = {
   name: "南澤健一",
   url: "https://lab-2.jp/profile",
   address: { "@type": "PostalAddress", addressRegion: "青森県", addressCountry: "JP" },
-  sameAs: ["https://github.com/Lab2-mnzwk", "https://zenn.dev/kmnmzw"],
+  sameAs: ["https://github.com/Lab2-mnzwk", "https://zenn.dev/kmnmzw", "https://note.com/lab2_jp"],
 };
 
 const profileDescription =
@@ -133,6 +133,25 @@ export default function ProfilePage() {
                   className="text-xs font-mono text-ink-muted hover:text-ink break-all transition-colors"
                 >
                   https://zenn.dev/kmnmzw
+                </a>
+              </div>
+
+              <div data-kiwa="box" className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded border border-line bg-surface/50 gap-2">
+                <div>
+                  <span className="font-medium text-ink">
+                    note
+                  </span>
+                  <span className="ml-2 text-xs text-ink-subtle">
+                    記事・考えごと
+                  </span>
+                </div>
+                <a
+                  href="https://note.com/lab2_jp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-ink-muted hover:text-ink break-all transition-colors"
+                >
+                  https://note.com/lab2_jp
                 </a>
               </div>
 
