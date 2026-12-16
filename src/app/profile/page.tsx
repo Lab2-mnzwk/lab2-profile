@@ -83,7 +83,24 @@ export default function ProfilePage() {
           </h1>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-ink-body">
             <p>
-              南澤健一といいます。山間部の地主業の跡取りをつとめています。青森県在住で、岩手県の山林・不動産を関係者の協力を得ながら管理しています。法務事務には約22年間携わりました。
+              南澤健一といいます。
+              <br />
+              山間部の地主業の跡取りをつとめています。
+              <br />
+              青森県在住で、岩手県の山林・不動産を関係者の協力を得ながら管理しています。
+              <br />
+              法務事務には約22年間携わりました。
+              <br />
+              2025年7月より
+              <a
+                href="https://coten.co.jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 decoration-ink-faint hover:text-ink transition-colors"
+              >
+                COTEN
+              </a>
+              の世界史データベースの取り組みに、ボランティア参加させていただいています。
             </p>
             <p>
               実務や生活の中で感じた課題や関心から、生成AIやWeb技術を使ったサービス・ツールを制作してみています。
