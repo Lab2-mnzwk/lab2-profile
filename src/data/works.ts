@@ -53,6 +53,18 @@ export const works: Work[] = [
     url: "https://awai.lab-2.jp",
   },
   {
+    slug: "hirosaki-event-map",
+    name: "弘前・周辺9市町村 イベントマップ",
+    tier: "sites",
+    description:
+      "弘前市および隣接8市町村（黒石市・平川市・つがる市・大鰐町・藤崎町・板柳町・鶴田町・西目屋村）の公的イベントと地域・民間イベントを、地図と日付で一覧できる非公式サイトです。自治体や観光協会・公共施設の公開情報を定期取得するほか、事前登録いただいたInstagramアカウントのうち指定ハッシュタグが付いた投稿のみを取り込む仕組みにしています。個人アカウントや単発開催向けの投稿フォームも備えており、各イベントには一次情報へのリンクを併記しています。",
+    status: "公開中",
+    url: "https://hirosaki-event-map.lab-2.jp/",
+    links: [
+      { label: "使い方・掲載ガイド", url: "https://hirosaki-event-map.lab-2.jp/guide" },
+    ],
+  },
+  {
     slug: "party-compare",
     name: "政党比較",
     tier: "sites",
