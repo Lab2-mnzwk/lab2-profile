@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { tiers, works } from "@/data/works";
+import { tiers, works, type Work } from "@/data/works";
 import ThemeMenu from "@/components/ThemeMenu";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
@@ -22,6 +22,88 @@ export const metadata: Metadata = {
     locale: "ja_JP",
   },
 };
+
+function WorkCard({ work, heading }: { work: Work; heading: "h3" | "h4" }) {
+  const Heading = heading;
+  const showStatus = work.status !== "公開中";
+
+  return (
+    <article
+      data-kiwa="box"
+      className="p-5 sm:p-6 rounded-lg border border-line bg-surface/70 space-y-3"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Heading className="text-base sm:text-lg font-semibold text-accent">
+          {work.url ? (
+            <a
+              href={work.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-0.5 underline-offset-4 decoration-ink-faint hover:underline"
+            >
+              {work.name}
+              <span
+                aria-hidden="true"
+                className="ml-1 text-sm font-normal text-ink-faint"
+              >
+                ↗
+              </span>
+              <span className="sr-only">（新しいタブで開きます）</span>
+            </a>
+          ) : (
+            work.name
+          )}
+        </Heading>
+        {showStatus && (
+          <span className="text-xs px-2 py-0.5 rounded font-medium bg-surface-muted text-ink-muted border border-line">
+            {work.status}
+          </span>
+        )}
+      </div>
+
+      <p className="text-xs sm:text-sm leading-relaxed text-ink-muted">
+        {work.description}
+      </p>
+
+      {work.links && (
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
+          {work.links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 decoration-ink-faint text-ink-muted hover:text-ink transition-colors"
+            >
+              {link.label}
+              <span
+                aria-hidden="true"
+                className="ml-1 text-sm font-normal text-ink-faint"
+              >
+                ↗
+              </span>
+              <span className="sr-only">（新しいタブで開きます）</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {(work.demoPassword || work.demoNote) && (
+        <div className="rounded-md bg-surface-muted/70 px-3 py-2 text-xs sm:text-sm text-ink-muted space-y-1">
+          {work.demoPassword && (
+            <p>
+              デモの合言葉：
+              <span className="font-mono text-ink">
+                {work.demoPassword}
+              </span>
+            </p>
+          )}
+          {work.demoNote && <p>{work.demoNote}</p>}
+        </div>
+      )}
+    </article>
+  );
+}
 
 export default function Home() {
   return (
@@ -72,111 +154,73 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ツールとアプリ */}
+        {/* サイト・アプリ・ツール */}
         <section id="works" className="space-y-6 scroll-mt-20">
-          <div data-kiwa="top" className="border-t border-line pt-8">
-            <div className="space-y-10">
-              {tiers.map((tier) => (
-                <div key={tier.id} className="space-y-4">
-                  <div>
-                    <h2 className="text-base font-semibold tracking-tight text-ink">
-                      {tier.label}
-                    </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-ink-muted">
-                      {tier.caption}
-                    </p>
-                  </div>
+          <div data-kiwa="top" className="border-t border-line pt-8 space-y-10">
+            <nav aria-label="カテゴリ目次">
+              <ul className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                {tiers.map((tier) => {
+                  const count = works.filter((work) => work.tier === tier.id).length;
+                  return (
+                    <li key={tier.id}>
+                      <a
+                        href={`#${tier.id}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line bg-surface/60 text-ink-body hover:text-ink hover:border-ink-faint transition-colors"
+                      >
+                        <span>{tier.label}</span>
+                        <span className="text-xs text-ink-subtle tabular-nums">{count}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-                  {works
-                    .filter((work) => work.tier === tier.id)
-                    .map((work) => {
-                      const isPublished = work.status === "公開中";
+            <div className="space-y-12">
+              {tiers.map((tier) => {
+                const tierWorks = works.filter((work) => work.tier === tier.id);
+                return (
+                  <div key={tier.id} id={tier.id} className="space-y-6 scroll-mt-20">
+                    <div>
+                      <h2 className="text-base font-semibold tracking-tight text-ink">
+                        {tier.label}
+                      </h2>
+                      <p className="mt-1 text-xs sm:text-sm text-ink-muted">
+                        {tier.caption}
+                      </p>
+                    </div>
 
-                      return (
-                        <article
-                          key={work.slug}
-                          data-kiwa="box"
-                          className="p-5 sm:p-6 rounded-lg border border-line bg-surface/70 space-y-3"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="text-base sm:text-lg font-semibold text-accent">
-                              {work.url ? (
-                                <a
-                                  href={work.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="underline-offset-4 decoration-ink-faint hover:underline"
-                                >
-                                  {work.name}
-                                  <span
-                                    aria-hidden="true"
-                                    className="ml-1 text-sm font-normal text-ink-faint"
-                                  >
-                                    ↗
-                                  </span>
-                                  <span className="sr-only">（新しいタブで開きます）</span>
-                                </a>
-                              ) : (
-                                work.name
-                              )}
-                            </h3>
-                            <span
-                              className={[
-                                "text-xs px-2 py-0.5 rounded font-medium",
-                                isPublished
-                                  ? "bg-badge-bg text-badge-ink border border-badge-line"
-                                  : "bg-surface-muted text-ink-muted border border-line",
-                              ].join(" ")}
+                    {tier.groups ? (
+                      <div className="space-y-8">
+                        {tier.groups.map((group) => {
+                          const groupWorks = tierWorks.filter((work) => work.group === group.id);
+                          if (!groupWorks.length) return null;
+                          return (
+                            <div
+                              key={group.id}
+                              id={`${tier.id}-${group.id}`}
+                              className="space-y-4 scroll-mt-20"
                             >
-                              {work.status}
-                            </span>
-                          </div>
-
-                          <p className="text-xs sm:text-sm leading-relaxed text-ink-muted">
-                            {work.description}
-                          </p>
-
-                          {work.links && (
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
-                              {work.links.map((link) => (
-                                <a
-                                  key={link.url}
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="underline underline-offset-4 decoration-ink-faint text-ink-muted hover:text-ink transition-colors"
-                                >
-                                  {link.label}
-                                  <span
-                                    aria-hidden="true"
-                                    className="ml-1 text-sm font-normal text-ink-faint"
-                                  >
-                                    ↗
-                                  </span>
-                                  <span className="sr-only">（新しいタブで開きます）</span>
-                                </a>
+                              <h3 className="text-xs sm:text-sm font-medium text-ink-subtle">
+                                {group.label}
+                              </h3>
+                              {groupWorks.map((work) => (
+                                <WorkCard key={work.slug} work={work} heading="h4" />
                               ))}
                             </div>
-                          )}
-
-                          {(work.demoPassword || work.demoNote) && (
-                            <div className="rounded-md bg-surface-muted/70 px-3 py-2 text-xs sm:text-sm text-ink-muted space-y-1">
-                              {work.demoPassword && (
-                                <p>
-                                  デモの合言葉：
-                                  <span className="font-mono text-ink">
-                                    {work.demoPassword}
-                                  </span>
-                                </p>
-                              )}
-                              {work.demoNote && <p>{work.demoNote}</p>}
-                            </div>
-                          )}
-                        </article>
-                      );
-                    })}
-                </div>
-              ))}
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {tierWorks.map((work) => (
+                          <WorkCard key={work.slug} work={work} heading="h3" />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
