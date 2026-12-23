@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 function WorkCard({ work, heading }: { work: Work; heading: "h3" | "h4" }) {
   const Heading = heading;
-  const showStatus = work.status !== "公開中";
+  const showStatus = work.status !== "公開中" && work.status !== "試作公開";
 
   return (
     <article
