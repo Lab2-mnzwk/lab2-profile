@@ -1,10 +1,11 @@
-import { rotateHue, type DyeColors, type Rgb } from "./color";
+import type { DyeColors, Rgb } from "./color";
 import type { Drop } from "./sim";
 
 export type DyeDrawOpts = {
   spl: boolean;
   mura: number;
   soft: number;
+  rim: number;
 };
 
 function clamp(v: number, a: number, b: number): number {
@@ -13,6 +14,11 @@ function clamp(v: number, a: number, b: number): number {
 
 function ease(x: number): number {
   return 1 - (1 - x) * (1 - x);
+}
+
+function smooth(x: number): number {
+  const t = clamp(x, 0, 1);
+  return t * t * (3 - 2 * t);
 }
 
 function rgba(color: Rgb, alpha: number): string {
@@ -73,8 +79,8 @@ export function drawDrop(
   ctx: CanvasRenderingContext2D,
   drop: Drop,
   tau: number,
-  colors: Pick<DyeColors, "wet">,
-  opts: Pick<DyeDrawOpts, "spl" | "soft">,
+  colors: Pick<DyeColors, "dropColor" | "rimColor">,
+  opts: Pick<DyeDrawOpts, "spl" | "soft" | "rim">,
   scale: number,
   width: number,
   height: number,
@@ -85,14 +91,27 @@ export function drawDrop(
   const alpha = drop.s * g;
   const px = drop.nx * width;
   const py = drop.ny * height;
-  const wet = rotateHue(colors.wet, drop.hs, drop.hk);
+  const wet = colors.dropColor(drop.hs, drop.hk);
+
   ctx.save();
   ctx.shadowColor = rgba(wet, alpha * 0.85);
   ctx.shadowBlur = drop.softK * radius * scale * 2.2 * opts.soft;
   ctx.fillStyle = rgba(wet, alpha);
   shapePath(ctx, drop, px, py, radius);
   ctx.fill();
+
+  // 乾き際の顔料溜まり（バックラン／縁取り）
+  if (opts.rim > 0 && g > 0.35) {
+    const rimProgress = smooth((g - 0.35) / 0.65);
+    const rimCol = colors.rimColor(drop.hs, drop.hk);
+    ctx.shadowBlur = Math.max(2, radius * 0.045 * scale);
+    ctx.shadowColor = rgba(rimCol, alpha * 0.38 * opts.rim * rimProgress);
+    ctx.strokeStyle = rgba(rimCol, alpha * 0.42 * opts.rim * drop.rimK * rimProgress);
+    ctx.lineWidth = Math.max(1.2, Math.min(4.2, radius * 0.022));
+    ctx.stroke();
+  }
   ctx.restore();
+
   if (opts.spl && g > 0.3 && drop.sats.length) {
     const sq = clamp((g - 0.3) / 0.4, 0, 1);
     for (const sat of drop.sats) {

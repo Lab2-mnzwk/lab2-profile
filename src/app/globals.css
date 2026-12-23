@@ -57,164 +57,164 @@
 }
 
 html:root[data-theme="enji"] {
-  --c-canvas: 243 232 226;
-  --c-surface: 250 243 239;
-  --c-surface-muted: 235 218 211;
-  --c-ink: 46 33 32;
-  --c-ink-body: 74 52 50;
-  --c-ink-muted: 110 79 76;
-  --c-ink-subtle: 122 86 82;
-  --c-ink-faint: 179 143 138;
-  --c-line: 217 184 177;
-  --c-accent: 158 61 63;
-  --c-badge-bg: 239 214 211;
-  --c-badge-ink: 158 61 63;
-  --c-badge-line: 217 184 177;
+  --c-canvas: 245 236 231;
+  --c-surface: 252 247 244;
+  --c-surface-muted: 237 222 216;
+  --c-ink: 42 26 26;
+  --c-ink-body: 68 44 43;
+  --c-ink-muted: 96 63 61;
+  --c-ink-subtle: 108 71 69;
+  --c-ink-faint: 164 126 121;
+  --c-line: 214 182 176;
+  --c-accent: 148 44 52;
+  --c-badge-bg: 241 217 214;
+  --c-badge-ink: 138 38 46;
+  --c-badge-line: 214 176 173;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   html:root[data-theme="enji"]:not([data-mode="light"]) {
-    --c-canvas: 31 18 19;
-    --c-surface: 42 24 25;
-    --c-surface-muted: 58 33 34;
-    --c-ink: 241 226 223;
-    --c-ink-body: 220 196 192;
-    --c-ink-muted: 191 158 153;
-    --c-ink-subtle: 166 129 124;
-    --c-ink-faint: 122 89 85;
-    --c-line: 90 46 48;
-    --c-accent: 217 120 123;
-    --c-badge-bg: 74 34 36;
-    --c-badge-ink: 217 120 123;
-    --c-badge-line: 90 46 48;
+    --c-canvas: 20 11 13;
+    --c-surface: 34 18 21;
+    --c-surface-muted: 48 25 29;
+    --c-ink: 246 232 229;
+    --c-ink-body: 227 204 199;
+    --c-ink-muted: 202 169 164;
+    --c-ink-subtle: 180 144 139;
+    --c-ink-faint: 134 98 94;
+    --c-line: 102 48 55;
+    --c-accent: 236 138 144;
+    --c-badge-bg: 76 28 34;
+    --c-badge-ink: 240 154 159;
+    --c-badge-line: 112 46 54;
     color-scheme: dark;
   }
 }
 
 /* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
 html:root[data-theme="enji"][data-mode="dark"] {
-  --c-canvas: 31 18 19;
-  --c-surface: 42 24 25;
-  --c-surface-muted: 58 33 34;
-  --c-ink: 241 226 223;
-  --c-ink-body: 220 196 192;
-  --c-ink-muted: 191 158 153;
-  --c-ink-subtle: 166 129 124;
-  --c-ink-faint: 122 89 85;
-  --c-line: 90 46 48;
-  --c-accent: 217 120 123;
-  --c-badge-bg: 74 34 36;
-  --c-badge-ink: 217 120 123;
-  --c-badge-line: 90 46 48;
+  --c-canvas: 20 11 13;
+  --c-surface: 34 18 21;
+  --c-surface-muted: 48 25 29;
+  --c-ink: 246 232 229;
+  --c-ink-body: 227 204 199;
+  --c-ink-muted: 202 169 164;
+  --c-ink-subtle: 180 144 139;
+  --c-ink-faint: 134 98 94;
+  --c-line: 102 48 55;
+  --c-accent: 236 138 144;
+  --c-badge-bg: 76 28 34;
+  --c-badge-ink: 240 154 159;
+  --c-badge-line: 112 46 54;
   color-scheme: dark;
 }
 
 html:root[data-theme="ao"] {
-  --c-canvas: 230 239 234;
-  --c-surface: 242 247 244;
-  --c-surface-muted: 215 230 222;
-  --c-ink: 22 48 42;
-  --c-ink-body: 44 74 66;
-  --c-ink-muted: 72 106 96;
-  --c-ink-subtle: 79 113 102;
-  --c-ink-faint: 143 174 163;
-  --c-line: 181 207 196;
-  --c-accent: 47 107 79;
-  --c-badge-bg: 210 230 218;
-  --c-badge-ink: 47 107 79;
-  --c-badge-line: 181 207 196;
+  --c-canvas: 232 241 239;
+  --c-surface: 244 249 248;
+  --c-surface-muted: 216 231 228;
+  --c-ink: 18 42 40;
+  --c-ink-body: 36 66 62;
+  --c-ink-muted: 58 92 86;
+  --c-ink-subtle: 66 101 94;
+  --c-ink-faint: 128 162 154;
+  --c-line: 176 204 198;
+  --c-accent: 28 96 86;
+  --c-badge-bg: 208 231 225;
+  --c-badge-ink: 24 90 80;
+  --c-badge-line: 172 204 196;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   html:root[data-theme="ao"]:not([data-mode="light"]) {
-    --c-canvas: 12 26 21;
-    --c-surface: 19 36 30;
-    --c-surface-muted: 28 49 41;
-    --c-ink: 221 238 230;
-    --c-ink-body: 191 216 204;
-    --c-ink-muted: 146 179 165;
-    --c-ink-subtle: 127 161 147;
-    --c-ink-faint: 85 117 102;
-    --c-line: 38 74 60;
-    --c-accent: 124 196 160;
-    --c-badge-bg: 30 61 49;
-    --c-badge-ink: 124 196 160;
-    --c-badge-line: 38 74 60;
+    --c-canvas: 10 22 22;
+    --c-surface: 16 33 33;
+    --c-surface-muted: 24 46 45;
+    --c-ink: 224 241 236;
+    --c-ink-body: 194 221 213;
+    --c-ink-muted: 156 190 180;
+    --c-ink-subtle: 138 174 164;
+    --c-ink-faint: 90 124 115;
+    --c-line: 36 74 70;
+    --c-accent: 118 206 184;
+    --c-badge-bg: 24 62 58;
+    --c-badge-ink: 126 212 190;
+    --c-badge-line: 38 82 76;
     color-scheme: dark;
   }
 }
 
 /* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
 html:root[data-theme="ao"][data-mode="dark"] {
-  --c-canvas: 12 26 21;
-  --c-surface: 19 36 30;
-  --c-surface-muted: 28 49 41;
-  --c-ink: 221 238 230;
-  --c-ink-body: 191 216 204;
-  --c-ink-muted: 146 179 165;
-  --c-ink-subtle: 127 161 147;
-  --c-ink-faint: 85 117 102;
-  --c-line: 38 74 60;
-  --c-accent: 124 196 160;
-  --c-badge-bg: 30 61 49;
-  --c-badge-ink: 124 196 160;
-  --c-badge-line: 38 74 60;
+  --c-canvas: 10 22 22;
+  --c-surface: 16 33 33;
+  --c-surface-muted: 24 46 45;
+  --c-ink: 224 241 236;
+  --c-ink-body: 194 221 213;
+  --c-ink-muted: 156 190 180;
+  --c-ink-subtle: 138 174 164;
+  --c-ink-faint: 90 124 115;
+  --c-line: 36 74 70;
+  --c-accent: 118 206 184;
+  --c-badge-bg: 24 62 58;
+  --c-badge-ink: 126 212 190;
+  --c-badge-line: 38 82 76;
   color-scheme: dark;
 }
 
 html:root[data-theme="pareidolia"] {
-  --c-canvas: 255 229 230;
-  --c-surface: 255 240 241;
-  --c-surface-muted: 251 216 219;
-  --c-ink: 71 39 43;
-  --c-ink-body: 97 62 66;
-  --c-ink-muted: 113 77 81;
-  --c-ink-subtle: 127 90 94;
-  --c-ink-faint: 157 118 122;
-  --c-line: 219 188 190;
-  --c-accent: 0 113 99;
-  --c-badge-bg: 186 233 222;
-  --c-badge-ink: 0 112 98;
-  --c-badge-line: 159 205 195;
+  --c-canvas: 237 233 242;
+  --c-surface: 246 244 249;
+  --c-surface-muted: 226 220 234;
+  --c-ink: 42 36 52;
+  --c-ink-body: 66 58 78;
+  --c-ink-muted: 88 79 102;
+  --c-ink-subtle: 104 95 118;
+  --c-ink-faint: 142 133 156;
+  --c-line: 200 193 212;
+  --c-accent: 24 105 108;
+  --c-badge-bg: 206 232 232;
+  --c-badge-ink: 20 96 99;
+  --c-badge-line: 168 206 207;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   html:root[data-theme="pareidolia"]:not([data-mode="light"]) {
-    --c-canvas: 36 10 14;
-    --c-surface: 39 23 24;
-    --c-surface-muted: 27 6 8;
-    --c-ink: 229 188 191;
-    --c-ink-body: 196 156 159;
-    --c-ink-muted: 175 136 140;
-    --c-ink-subtle: 159 121 124;
-    --c-ink-faint: 129 93 96;
-    --c-line: 64 41 43;
-    --c-accent: 0 148 129;
-    --c-badge-bg: 0 41 34;
-    --c-badge-ink: 23 155 136;
-    --c-badge-line: 20 64 57;
+    --c-canvas: 24 20 33;
+    --c-surface: 34 29 45;
+    --c-surface-muted: 18 15 26;
+    --c-ink: 226 220 236;
+    --c-ink-body: 196 188 210;
+    --c-ink-muted: 166 158 182;
+    --c-ink-subtle: 146 138 164;
+    --c-ink-faint: 112 104 130;
+    --c-line: 58 51 74;
+    --c-accent: 88 194 185;
+    --c-badge-bg: 20 56 56;
+    --c-badge-ink: 108 208 200;
+    --c-badge-line: 38 86 86;
     color-scheme: dark;
   }
 }
 
 /* 値は直前のメディアクエリ内と同じ。変更時は両方を揃えること */
 html:root[data-theme="pareidolia"][data-mode="dark"] {
-  --c-canvas: 36 10 14;
-  --c-surface: 39 23 24;
-  --c-surface-muted: 27 6 8;
-  --c-ink: 229 188 191;
-  --c-ink-body: 196 156 159;
-  --c-ink-muted: 175 136 140;
-  --c-ink-subtle: 159 121 124;
-  --c-ink-faint: 129 93 96;
-  --c-line: 64 41 43;
-  --c-accent: 0 148 129;
-  --c-badge-bg: 0 41 34;
-  --c-badge-ink: 23 155 136;
-  --c-badge-line: 20 64 57;
+  --c-canvas: 24 20 33;
+  --c-surface: 34 29 45;
+  --c-surface-muted: 18 15 26;
+  --c-ink: 226 220 236;
+  --c-ink-body: 196 188 210;
+  --c-ink-muted: 166 158 182;
+  --c-ink-subtle: 146 138 164;
+  --c-ink-faint: 112 104 130;
+  --c-line: 58 51 74;
+  --c-accent: 88 194 185;
+  --c-badge-bg: 20 56 56;
+  --c-badge-ink: 108 208 200;
+  --c-badge-line: 38 86 86;
   color-scheme: dark;
 }
 
@@ -232,14 +232,14 @@ html {
   background-color: rgb(var(--c-canvas));
 }
 
-/* テーマ切り替えの穏やかな遷移（動きありのときのみ） */
+/* テーマ切り替えの穏やかな遷移（動きありのときのみ。Pareidolia の連続更新とは干渉させない） */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]),
-  html:not([data-motion="off"]) body,
-  html:not([data-motion="off"]) header,
-  html:not([data-motion="off"]) footer,
-  html:not([data-motion="off"]) article,
-  html:not([data-motion="off"]) #theme-menu-panel {
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]),
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]) body,
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]) header,
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]) footer,
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]) article,
+  html:not([data-motion="off"]):not([data-theme="pareidolia"]) #theme-menu-panel {
     transition:
       background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
       color 360ms ease,
@@ -273,16 +273,16 @@ button:focus-visible {
   background: radial-gradient(circle, #fafafa 52%, #52525b 56%, #fafafa 66%);
 }
 .theme-swatch[data-swatch="enji"] {
-  background: radial-gradient(circle at 38% 38%, #9e3d3f 0%, #d9b8b1 60%, #f3e8e2 100%);
+  background: radial-gradient(circle at 38% 38%, #942c34 0%, #d78c90 58%, #f5ece7 100%);
 }
 .theme-swatch[data-swatch="ao"] {
-  background: linear-gradient(to top, #2f6b4f 0%, #8faea3 48%, #e6efea 100%);
+  background: linear-gradient(to top, #1c6056 0%, #8eb8c3 52%, #e8f1ef 100%);
 }
 .theme-swatch[data-swatch="pareidolia"] {
   background:
-    radial-gradient(circle at 30% 30%, #007163 0%, transparent 55%),
-    radial-gradient(circle at 75% 70%, #714d51 0%, transparent 55%),
-    #ffe5e6;
+    radial-gradient(circle at 30% 30%, #18696c 0%, transparent 56%),
+    radial-gradient(circle at 75% 70%, #685f76 0%, transparent 56%),
+    #ede9f2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -290,16 +290,16 @@ button:focus-visible {
     background: radial-gradient(circle, #09090b 52%, #a1a1aa 56%, #09090b 66%);
   }
   :root:not([data-mode="light"]) .theme-swatch[data-swatch="enji"] {
-    background: radial-gradient(circle at 38% 38%, #d9787b 0%, #5a2e30 58%, #1f1213 100%);
+    background: radial-gradient(circle at 38% 38%, #ec8a90 0%, #6c1225 56%, #140b0d 100%);
   }
   :root:not([data-mode="light"]) .theme-swatch[data-swatch="ao"] {
-    background: linear-gradient(to top, #7cc4a0 0%, #264a3c 48%, #0c1a15 100%);
+    background: linear-gradient(to top, #146143 0%, #0f5064 52%, #0a1616 100%);
   }
   :root:not([data-mode="light"]) .theme-swatch[data-swatch="pareidolia"] {
     background:
-      radial-gradient(circle at 30% 30%, #009481 0%, transparent 55%),
-      radial-gradient(circle at 75% 70%, #e5bcbf 0%, transparent 55%),
-      #240a0e;
+      radial-gradient(circle at 30% 30%, #58c2b9 0%, transparent 56%),
+      radial-gradient(circle at 75% 70%, #c4bcd2 0%, transparent 56%),
+      #181421;
   }
 }
 
@@ -308,23 +308,72 @@ button:focus-visible {
   background: radial-gradient(circle, #09090b 52%, #a1a1aa 56%, #09090b 66%);
 }
 :root[data-mode="dark"] .theme-swatch[data-swatch="enji"] {
-  background: radial-gradient(circle at 38% 38%, #d9787b 0%, #5a2e30 58%, #1f1213 100%);
+  background: radial-gradient(circle at 38% 38%, #ec8a90 0%, #6c1225 56%, #140b0d 100%);
 }
 :root[data-mode="dark"] .theme-swatch[data-swatch="ao"] {
-  background: linear-gradient(to top, #7cc4a0 0%, #264a3c 48%, #0c1a15 100%);
+  background: linear-gradient(to top, #146143 0%, #0f5064 52%, #0a1616 100%);
 }
 :root[data-mode="dark"] .theme-swatch[data-swatch="pareidolia"] {
   background:
-    radial-gradient(circle at 30% 30%, #009481 0%, transparent 55%),
-    radial-gradient(circle at 75% 70%, #e5bcbf 0%, transparent 55%),
-    #240a0e;
+    radial-gradient(circle at 30% 30%, #58c2b9 0%, transparent 56%),
+    radial-gradient(circle at 75% 70%, #c4bcd2 0%, transparent 56%),
+    #181421;
+}
+
+/* 臙脂・蒼ではカードの透過を少し和らげ、背景の染めや草葉がほのかに透けるようにする */
+html[data-theme="enji"] main article,
+html[data-theme="ao"] main article {
+  background-color: rgb(var(--c-surface) / 0.62);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="enji"]:not([data-mode="light"]) main article,
+  html[data-theme="ao"]:not([data-mode="light"]) main article {
+    background-color: rgb(var(--c-surface) / 0.58);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+}
+
+html[data-theme="enji"][data-mode="dark"] main article,
+html[data-theme="ao"][data-mode="dark"] main article {
+  background-color: rgb(var(--c-surface) / 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Pareidolia：凝視すると像が結ばれる（逆溶解）用のカスタムプロパティ */
+@property --focus {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 /* 文字の濃淡。先頭の層が読める状態で、続く3層が模様。マスクができるまで data-fx は付かない */
+html[data-theme="pareidolia"] [data-pareidolia-scope] {
+  --focus: 0;
+  transition: --focus 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 冒頭は、何のサイトか分かるように半分だけ溶かす。:where で詳細度を上げず、注視の指定に譲る */
+html[data-theme="pareidolia"] [data-pareidolia-scope]:where(#hero) {
+  --focus: 0.5;
+}
+
+html[data-theme="pareidolia"] [data-pareidolia-scope]:hover,
+html[data-theme="pareidolia"] [data-pareidolia-scope]:focus-within,
+html[data-theme="pareidolia"] [data-pareidolia-scope].is-gazed {
+  --focus: 0.94;
+  transition: --focus 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html[data-theme="pareidolia"] [data-fx] {
-  --k: calc(1 - clamp(0, (var(--pt) - var(--pd, 0)) / 0.75, 1));
-  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, var(--k)), rgba(0, 0, 0, var(--k))), var(--pm1), var(--pm2), var(--pm3);
-  mask-image: linear-gradient(rgba(0, 0, 0, var(--k)), rgba(0, 0, 0, var(--k))), var(--pm1), var(--pm2), var(--pm3);
+  --base-k: calc(1 - clamp(0, (var(--pt, 0) - var(--pd, 0)) / 0.75, 1));
+  --k: max(var(--base-k), var(--focus, 0));
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--k)), rgb(0 0 0 / var(--k))), var(--pm1), var(--pm2), var(--pm3);
+  mask-image: linear-gradient(rgb(0 0 0 / var(--k)), rgb(0 0 0 / var(--k))), var(--pm1), var(--pm2), var(--pm3);
   -webkit-mask-size: 100% 100%, var(--ps1) var(--ps1), var(--ps2) var(--ps2), var(--ps3) var(--ps3);
   mask-size: 100% 100%, var(--ps1) var(--ps1), var(--ps2) var(--ps2), var(--ps3) var(--ps3);
   -webkit-mask-repeat: no-repeat, repeat, repeat, repeat;
@@ -332,6 +381,39 @@ html[data-theme="pareidolia"] [data-fx] {
   -webkit-mask-composite: source-over, source-in, source-in;
   mask-composite: add, intersect, intersect;
   animation: pareidolia-drift var(--pdur) linear infinite;
+}
+
+/* Pareidolia：背景側にも同粒度の極淡い干渉模様を漂わせる */
+#pareidolia-bg-veil {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(var(--c-ink) / 0.048);
+  -webkit-mask-image: var(--pm2), var(--pm3);
+  mask-image: var(--pm2), var(--pm3);
+  -webkit-mask-size: var(--ps2) var(--ps2), var(--ps3) var(--ps3);
+  mask-size: var(--ps2) var(--ps2), var(--ps3) var(--ps3);
+  -webkit-mask-repeat: repeat, repeat;
+  mask-repeat: repeat, repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: pareidolia-bg-drift 150s linear infinite;
+  opacity: var(--pt, 0);
+  transition: opacity 600ms ease;
+}
+
+html[data-theme="pareidolia"] {
+  background: rgb(var(--c-canvas));
+}
+
+html[data-theme="pareidolia"] body {
+  background: transparent;
+}
+
+html[data-theme="pareidolia"]:not([data-motion="off"]) #pareidolia-bg-veil[data-ready="true"] {
+  display: block;
 }
 
 @keyframes pareidolia-drift {
@@ -345,11 +427,25 @@ html[data-theme="pareidolia"] [data-fx] {
   }
 }
 
+@keyframes pareidolia-bg-drift {
+  from {
+    -webkit-mask-position: 0 0, 0 0;
+    mask-position: 0 0, 0 0;
+  }
+  to {
+    -webkit-mask-position: var(--ps2) calc(var(--ps2) * -1), calc(var(--ps3) * -1) var(--ps3);
+    mask-position: var(--ps2) calc(var(--ps2) * -1), calc(var(--ps3) * -1) var(--ps3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="pareidolia"] [data-fx] {
     -webkit-mask-image: none;
     mask-image: none;
     animation: none;
+  }
+  #pareidolia-bg-veil {
+    display: none !important;
   }
 }
 
@@ -357,6 +453,10 @@ html[data-motion="off"][data-theme="pareidolia"] [data-fx] {
   -webkit-mask-image: none;
   mask-image: none;
   animation: none;
+}
+
+html[data-motion="off"] #pareidolia-bg-veil {
+  display: none;
 }
 
 html[data-motion="off"] {

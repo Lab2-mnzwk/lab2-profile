@@ -10,9 +10,6 @@ import { createAoSim, type AoSim } from "@/lib/ao-grow/sim";
 const COLOR_OPTS = {
   wetk: AO_DEFAULTS.wetk,
   lim: AO_DEFAULTS.lim,
-  sat: AO_DEFAULTS.sat,
-  hue: AO_DEFAULTS.hue,
-  blue: AO_DEFAULTS.blue,
 };
 const SIM_OPTS = {
   rate: AO_DEFAULTS.rate,
@@ -23,11 +20,18 @@ const SIM_OPTS = {
   leaf: AO_DEFAULTS.leaf,
   bend: AO_DEFAULTS.bend,
   vary: AO_DEFAULTS.vary,
-  hue: AO_DEFAULTS.hue,
-  blue: AO_DEFAULTS.blue,
   depth: AO_DEFAULTS.depth,
   grow: AO_DEFAULTS.grow,
 };
+
+/** 茂り切り後の微風ループは省電力のため約30fpsに間引く。 */
+const SWAY_FRAME_MS = 33;
+
+/** 操作が途絶えてから、風が凪ぎ始めるまでの時間（ミリ秒）。 */
+const CALM_AFTER_MS = 20000;
+
+/** 風が起こる・凪ぐ時定数（秒）。 */
+const WIND_TAU = 2.5;
 
 function isDark(): boolean {
   const mode = document.documentElement.dataset.mode;
@@ -73,6 +77,10 @@ export default function AoGrowEngine() {
     let raf = 0;
     let colorFrame = 0;
     let last = 0;
+    let lastSwayDraw = 0;
+    let swayTime = 0;
+    let wind = 1;
+    let lastInput = 0;
     const front = document.createElement("canvas");
     const back = document.createElement("canvas");
 
@@ -112,7 +120,7 @@ export default function AoGrowEngine() {
     function paintSettled(ctx: CanvasRenderingContext2D, bladeIndex: number): void {
       if (!sim || !colors) return;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      drawBlade(ctx, sim.blades[bladeIndex], Infinity, colors, width, height);
+      drawBlade(ctx, sim.blades[bladeIndex], Infinity, colors, width, height, 0);
     }
 
     function render(): void {
@@ -130,26 +138,43 @@ export default function AoGrowEngine() {
         bakedIdx += 1;
       }
       const progress = sim.progress();
+      const motionAllowed = !isMotionStopped();
+      const scrollY = motionAllowed ? window.scrollY : 0;
+      const backOffsetY = Math.min(36, scrollY * 0.03) * scale;
+      const frontOffsetY = Math.min(72, scrollY * 0.075) * scale;
+
       viewCtx.setTransform(1, 0, 0, 1, 0, 0);
       viewCtx.clearRect(0, 0, canvas.width, canvas.height);
       viewCtx.setTransform(scale, 0, 0, scale, 0, 0);
       drawHour(viewCtx, progress, colors, AO_DEFAULTS.hour, width, height);
       drawWash(viewCtx, progress, colors, AO_DEFAULTS.wash, AO_DEFAULTS.hmax, width, height);
-      viewCtx.setTransform(1, 0, 0, 1, 0, 0);
+
+      viewCtx.setTransform(1, 0, 0, 1, 0, backOffsetY);
       viewCtx.drawImage(back, 0, 0);
-      viewCtx.setTransform(scale, 0, 0, scale, 0, 0);
+      viewCtx.setTransform(scale, 0, 0, scale, 0, backOffsetY);
       for (let i = bakedIdx; i < sim.blades.length; i++) {
         const blade = sim.blades[i];
         if (!blade.back) continue;
-        drawBlade(viewCtx, blade, sim.state === "done" ? Infinity : sim.simT - blade.t0, colors, width, height);
+        drawBlade(viewCtx, blade, sim.state === "done" ? Infinity : sim.simT - blade.t0, colors, width, height, 0);
       }
-      viewCtx.setTransform(1, 0, 0, 1, 0, 0);
+
+      viewCtx.setTransform(1, 0, 0, 1, 0, frontOffsetY);
       viewCtx.drawImage(front, 0, 0);
-      viewCtx.setTransform(scale, 0, 0, scale, 0, 0);
+      viewCtx.setTransform(scale, 0, 0, scale, 0, frontOffsetY);
       for (let i = bakedIdx; i < sim.blades.length; i++) {
         const blade = sim.blades[i];
         if (blade.back) continue;
-        drawBlade(viewCtx, blade, sim.state === "done" ? Infinity : sim.simT - blade.t0, colors, width, height);
+        drawBlade(viewCtx, blade, sim.state === "done" ? Infinity : sim.simT - blade.t0, colors, width, height, 0);
+      }
+
+      // 手前にごく少数の風にそよぐ草葉を重ねる
+      if (motionAllowed && progress > 0.25) {
+        for (const sb of sim.swayBlades) {
+          if (sim.simT < sb.t0 && sim.state !== "done") continue;
+          const tau = sim.state === "done" ? Infinity : sim.simT - sb.t0;
+          const sway = Math.sin(swayTime * 0.85 + sb.swayPhase + sb.nx * 3.2) * 0.055 * wind;
+          drawBlade(viewCtx, sb, tau, colors, width, height, sway);
+        }
       }
     }
 
@@ -180,22 +205,49 @@ export default function AoGrowEngine() {
 
     function frame(now: number): void {
       raf = 0;
-      if (!alive || !active || !sim || sim.state !== "grow") return;
-      if (document.hidden) return;
+      if (!alive || !active || !sim || document.hidden || isMotionStopped()) return;
+      if (sim.state === "done" && now - lastSwayDraw < SWAY_FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      sim.step(dt);
-      if ((sim.state as "grow" | "done") === "done") {
-        finalize();
-        return;
+      lastSwayDraw = now;
+      swayTime += dt;
+      if (sim.state === "grow") {
+        sim.step(dt);
+        if ((sim.state as "grow" | "done") === "done") {
+          lastInput = now;
+          finalize();
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+      } else {
+        const blowing = now - lastInput < CALM_AFTER_MS;
+        wind += ((blowing ? 1 : 0) - wind) * (1 - Math.exp(-dt / WIND_TAU));
+        // 凪いだら描くのをやめる。次の操作で wake が起こす
+        if (!blowing && wind < 0.01) {
+          wind = 0;
+          render();
+          return;
+        }
       }
       render();
       raf = requestAnimationFrame(frame);
     }
 
     function arm(): void {
-      if (raf || !sim || sim.state !== "grow" || document.hidden || isMotionStopped()) return;
+      if (raf || !sim || document.hidden || isMotionStopped()) return;
+      last = performance.now();
+      lastSwayDraw = last;
       raf = requestAnimationFrame(frame);
+    }
+
+    /** 操作があったら、また風を起こす。 */
+    function wake(): void {
+      if (!active || !sim) return;
+      lastInput = performance.now();
+      arm();
     }
 
     function layoutCheck(): void {
@@ -225,6 +277,7 @@ export default function AoGrowEngine() {
       sim = null;
       colors = null;
       bakedIdx = 0;
+      swayTime = 0;
       canvas.width = 0;
       canvas.height = 0;
       front.width = 0;
@@ -241,13 +294,15 @@ export default function AoGrowEngine() {
       if (!colors) return;
       sim = createAoSim(Math.floor(Math.random() * 1e9), width, height, SIM_OPTS);
       bakedIdx = 0;
+      swayTime = 0;
+      wind = 1;
+      lastInput = performance.now();
       if (isMotionStopped()) {
         while (sim.state === "grow") sim.step(0.1);
         finalize();
         return;
       }
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
+      arm();
     }
 
     function sync(): void {
@@ -270,19 +325,26 @@ export default function AoGrowEngine() {
       refreshColors();
     };
     const onMotion = () => {
-      if (!active || !sim || sim.state === "done") return;
-      if (!isMotionStopped()) return;
-      stopLoop();
-      while (sim.state === "grow") sim.step(0.1);
-      finalize();
+      if (!active || !sim) return;
+      if (isMotionStopped()) {
+        stopLoop();
+        while (sim.state === "grow") sim.step(0.1);
+        finalize();
+      } else {
+        arm();
+      }
     };
     const onVisibility = () => {
-      if (!active || !sim || sim.state !== "grow" || isMotionStopped()) return;
+      if (!active || !sim || isMotionStopped()) return;
       if (document.hidden) {
         stopLoop();
         return;
       }
       arm();
+    };
+    const onScroll = () => {
+      if (!active || !sim || isMotionStopped()) return;
+      wake();
     };
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
@@ -290,6 +352,10 @@ export default function AoGrowEngine() {
     const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", layoutCheck);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointermove", wake, { passive: true });
+    document.addEventListener("pointerdown", wake, { passive: true });
+    document.addEventListener("keydown", wake);
     sync();
 
     return () => {
@@ -299,6 +365,10 @@ export default function AoGrowEngine() {
       unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", layoutCheck);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointermove", wake);
+      document.removeEventListener("pointerdown", wake);
+      document.removeEventListener("keydown", wake);
       destroy();
     };
   }, []);

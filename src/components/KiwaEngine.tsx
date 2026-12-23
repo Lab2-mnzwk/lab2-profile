@@ -3,28 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { isMotionStopped, subscribeMotion } from "@/lib/motion";
-import {
-  FOCUS_AMOUNT,
-  FOCUS_POS,
-  KIWA_DEFAULTS,
-  PAD,
-  SEED_STRIDE,
-} from "@/lib/kiwa/constants";
-import type { KiwaPalette } from "@/lib/kiwa/color";
-import type { KiwaDrawOpts, KiwaTargetParams } from "@/lib/kiwa/draw";
-import { drawStrand, targetParams, updateVisibility } from "@/lib/kiwa/draw";
-import type { KiwaKind, KiwaRect } from "@/lib/kiwa/outline";
-import { outline } from "@/lib/kiwa/outline";
-
-const DRAW_OPTS: KiwaDrawOpts = {
-  amp: KIWA_DEFAULTS.amp,
-  fade: KIWA_DEFAULTS.fade,
-  vanish: KIWA_DEFAULTS.vanish,
-  tint: KIWA_DEFAULTS.tint,
-  rhythm: KIWA_DEFAULTS.rhythm,
-  base: KIWA_DEFAULTS.base,
-  ink: KIWA_DEFAULTS.ink,
-};
+import { buildColors, LAYER_NAMES, type KiwaColors, type LayerName } from "@/lib/kiwa/color";
+import { FOCUS_AMOUNT, FOCUS_POS, HUE_STEP, LAYERS, PAD, REACH, SEED_STRIDE, SPEED } from "@/lib/kiwa/constants";
+import { drawBokashi, groundClip, targetParams, updateVisibility, type KiwaTargetParams } from "@/lib/kiwa/draw";
+import { outline, type KiwaKind, type KiwaRect } from "@/lib/kiwa/outline";
 
 const SCROLL_FOCUS_SECONDS = 2.4;
 const SCROLL_FOCUS_STRENGTH = 0.8;
@@ -33,10 +15,8 @@ const FRAME_MS = 30;
 const OFFSCREEN = 80;
 
 type Layer = {
-  soft: HTMLCanvasElement;
-  sharp: HTMLCanvasElement;
-  softCtx: CanvasRenderingContext2D;
-  sharpCtx: CanvasRenderingContext2D;
+  wrap: HTMLDivElement;
+  ctx: Record<LayerName, CanvasRenderingContext2D>;
   sx: number;
   sy: number;
   dl: number;
@@ -44,14 +24,14 @@ type Layer = {
   w: number;
   h: number;
   dpr: number;
-  clear: boolean;
-  filter: string | null;
+  clip: string;
 };
 
 type Target = {
   el: HTMLElement;
   kind: KiwaKind;
   seed: number;
+  hue: number;
   params: KiwaTargetParams;
   rv: Float32Array | null;
   layer: Layer | null;
@@ -89,36 +69,25 @@ function readChannel(name: string): [number, number, number] | null {
   return [parts[0], parts[1], parts[2]];
 }
 
-function readPalette(): KiwaPalette | null {
-  const line = readChannel("--c-line");
-  const subtle = readChannel("--c-ink-subtle");
-  const muted = readChannel("--c-ink-muted");
-  const body = readChannel("--c-ink-body");
-  if (!line || !subtle || !muted || !body) return null;
-  return { line, "ink-subtle": subtle, "ink-muted": muted, "ink-body": body };
-}
-
 function makeLayer(parent: HTMLElement): Layer | null {
-  const soft = document.createElement("canvas");
-  const sharp = document.createElement("canvas");
-  soft.style.position = "absolute";
-  sharp.style.position = "absolute";
-  soft.style.pointerEvents = "none";
-  sharp.style.pointerEvents = "none";
-  const softCtx = soft.getContext("2d");
-  const sharpCtx = sharp.getContext("2d");
-  if (!softCtx || !sharpCtx) {
-    soft.remove();
-    sharp.remove();
-    return null;
+  const wrap = document.createElement("div");
+  wrap.style.position = "absolute";
+  const ctx: Partial<Record<LayerName, CanvasRenderingContext2D>> = {};
+  for (const name of LAYER_NAMES) {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    canvas.style.position = "absolute";
+    canvas.style.left = "0";
+    canvas.style.top = "0";
+    if (LAYERS[name].blur > 0) canvas.style.filter = `blur(${LAYERS[name].blur}px)`;
+    wrap.appendChild(canvas);
+    ctx[name] = context;
   }
-  parent.appendChild(soft);
-  parent.appendChild(sharp);
+  parent.appendChild(wrap);
   return {
-    soft,
-    sharp,
-    softCtx,
-    sharpCtx,
+    wrap,
+    ctx: ctx as Record<LayerName, CanvasRenderingContext2D>,
     sx: 0,
     sy: 0,
     dl: -1e9,
@@ -126,14 +95,12 @@ function makeLayer(parent: HTMLElement): Layer | null {
     w: 0,
     h: 0,
     dpr: 0,
-    clear: true,
-    filter: null,
+    clip: "",
   };
 }
 
-function dropLayer(layer: Layer) {
-  layer.soft.remove();
-  layer.sharp.remove();
+function layerScale(name: LayerName, dpr: number): number {
+  return Math.min(dpr, LAYERS[name].res);
 }
 
 function placeLayer(layer: Layer, rect: DOMRect, originLeft: number, originTop: number, dpr: number): KiwaRect {
@@ -141,32 +108,28 @@ function placeLayer(layer: Layer, rect: DOMRect, originLeft: number, originTop: 
   const dt = rect.top - originTop;
   const w = Math.ceil(rect.width) + 2 * PAD + 2;
   const h = Math.ceil(rect.height) + 2 * PAD + 2;
-  const dprChanged = layer.dpr !== dpr;
-  if (Math.abs(dl - layer.dl) > 0.5 || Math.abs(dt - layer.dt) > 0.5 || w !== layer.w || h !== layer.h || dprChanged) {
+  if (Math.abs(dl - layer.dl) > 0.5 || Math.abs(dt - layer.dt) > 0.5) {
     layer.dl = dl;
     layer.dt = dt;
     layer.sx = Math.floor(dl) - PAD;
     layer.sy = Math.floor(dt) - PAD;
+    layer.wrap.style.left = `${layer.sx}px`;
+    layer.wrap.style.top = `${layer.sy}px`;
+  }
+  if (w !== layer.w || h !== layer.h || dpr !== layer.dpr) {
+    layer.w = w;
+    layer.h = h;
     layer.dpr = dpr;
-    if (w !== layer.w || h !== layer.h || dprChanged || layer.soft.width === 0) {
-      layer.w = w;
-      layer.h = h;
-      const bitmapW = Math.round(w * dpr);
-      const bitmapH = Math.round(h * dpr);
-      layer.soft.width = bitmapW;
-      layer.soft.height = bitmapH;
-      layer.sharp.width = bitmapW;
-      layer.sharp.height = bitmapH;
-      layer.soft.style.width = `${w}px`;
-      layer.soft.style.height = `${h}px`;
-      layer.sharp.style.width = `${w}px`;
-      layer.sharp.style.height = `${h}px`;
-      layer.clear = true;
+    layer.wrap.style.width = `${w}px`;
+    layer.wrap.style.height = `${h}px`;
+    for (const name of LAYER_NAMES) {
+      const canvas = layer.ctx[name].canvas;
+      const scale = layerScale(name, dpr);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
     }
-    layer.soft.style.left = `${layer.sx}px`;
-    layer.soft.style.top = `${layer.sy}px`;
-    layer.sharp.style.left = `${layer.sx}px`;
-    layer.sharp.style.top = `${layer.sy}px`;
   }
   const left = layer.dl - layer.sx;
   const top = layer.dt - layer.sy;
@@ -180,22 +143,16 @@ function placeLayer(layer: Layer, rect: DOMRect, originLeft: number, originTop: 
   };
 }
 
-function clearLayer(layer: Layer) {
-  if (layer.clear) return;
-  layer.softCtx.setTransform(layer.dpr, 0, 0, layer.dpr, 0, 0);
-  layer.softCtx.clearRect(0, 0, layer.w, layer.h);
-  layer.sharpCtx.setTransform(layer.dpr, 0, 0, layer.dpr, 0, 0);
-  layer.sharpCtx.clearRect(0, 0, layer.w, layer.h);
-  layer.clear = true;
-}
-
-function beginLayer(layer: Layer) {
-  clearLayer(layer);
-  layer.clear = false;
-  const filter = KIWA_DEFAULTS.blur > 0 ? `blur(${KIWA_DEFAULTS.blur}px)` : "none";
-  if (layer.filter !== filter) {
-    layer.soft.style.filter = filter;
-    layer.filter = filter;
+function beginLayer(layer: Layer, clip: string) {
+  if (clip !== layer.clip) {
+    layer.clip = clip;
+    layer.wrap.style.clipPath = clip;
+  }
+  for (const name of LAYER_NAMES) {
+    const ctx = layer.ctx[name];
+    const scale = layerScale(name, layer.dpr);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, layer.w, layer.h);
   }
 }
 
@@ -216,7 +173,8 @@ export default function KiwaEngine() {
     let active = false;
     let raf = 0;
     let seed = Math.floor(Math.random() * 100000);
-    let palette: KiwaPalette | null = null;
+    let colors: KiwaColors | null = null;
+    let hue = 0;
     let lastTs = 0;
     let lastDraw = 0;
     let clock = 0;
@@ -239,8 +197,8 @@ export default function KiwaEngine() {
     }
 
     function readColors() {
-      const next = readPalette();
-      if (next) palette = next;
+      const ink = readChannel("--c-ink-subtle");
+      if (ink) colors = buildColors(ink, isDark());
     }
 
     function stopLoop() {
@@ -250,7 +208,7 @@ export default function KiwaEngine() {
 
     function destroyTargets() {
       for (const target of targets) {
-        if (target.layer) dropLayer(target.layer);
+        target.layer?.wrap.remove();
       }
       targets.length = 0;
     }
@@ -270,20 +228,23 @@ export default function KiwaEngine() {
       if (!active) return;
       const nodes = document.querySelectorAll<HTMLElement>("[data-kiwa]");
       let index = 0;
+      // 作り直した層が空のまま見えないよう、次のフレームで必ず描く
+      lastDraw = 0;
       nodes.forEach((el) => {
         const kind = el.dataset.kiwa;
         if (kind !== "top" && kind !== "bottom" && kind !== "box") return;
         const itemSeed = seed + index * SEED_STRIDE;
-        index += 1;
         targets.push({
           el,
           kind,
           seed: itemSeed,
-          params: targetParams(itemSeed, KIWA_DEFAULTS.rhythm, KIWA_DEFAULTS.strands),
+          hue: hue + index * HUE_STEP,
+          params: targetParams(itemSeed),
           rv: null,
           layer: null,
           pinned: pinned(el),
         });
+        index += 1;
       });
     }
 
@@ -303,6 +264,8 @@ export default function KiwaEngine() {
       active = true;
       document.documentElement.dataset.kiwa = "on";
       seed = Math.floor(Math.random() * 100000);
+      // 色相の始まりは開くたびに変わる。並びの中では少しずつずれる
+      hue = Math.random() * 360;
       lastTs = 0;
       lastDraw = 0;
       fa = 0;
@@ -317,7 +280,10 @@ export default function KiwaEngine() {
         return;
       }
       if (!active) begin();
-      else readColors();
+      else {
+        readColors();
+        arm();
+      }
     }
 
     function focusPoint(ts: number): [number, number, number] | null {
@@ -328,8 +294,7 @@ export default function KiwaEngine() {
     }
 
     function drawFrame(nowMs: number): boolean {
-      if (!palette) return false;
-      const colors = palette;
+      if (!colors) return false;
       const ts = nowMs / 1000;
       if (pointerHoldUntil >= 0 && ts >= pointerHoldUntil) {
         pointerHoldUntil = -1;
@@ -337,7 +302,8 @@ export default function KiwaEngine() {
       }
       const dt = lastTs ? Math.max(0, Math.min(0.12, ts - lastTs)) : 0.033;
       lastTs = ts;
-      clock = ts;
+      // 止まっていた時間は進めない。再開したときに、むらが飛ばない
+      clock += dt;
       const focus = focusPoint(ts);
       if (focus) {
         if (fa < 0.02) {
@@ -368,7 +334,8 @@ export default function KiwaEngine() {
         }
         const origin = originFor(target.pinned);
         const local = placeLayer(target.layer, rect, origin.left, origin.top, dpr);
-        const path = outline(target.kind, local, target.kind === "box" ? radiusOf(target.el) : 0);
+        const radius = target.kind === "box" ? radiusOf(target.el) : 0;
+        const path = outline(target.kind, local, radius);
         const visibility = updateVisibility(
           path.pts,
           target.rv,
@@ -376,38 +343,23 @@ export default function KiwaEngine() {
           fy - origin.top - target.layer.sy,
           fa,
           dt,
-          KIWA_DEFAULTS.R,
-          target.params.fade,
-          false,
-          target.params.rise,
+          REACH,
+          target.params,
         );
         target.rv = visibility.values;
         if (visibility.active) anyVisible = true;
-        if (!visibility.active && KIWA_DEFAULTS.base === 0) {
-          clearLayer(target.layer);
-          continue;
-        }
-        beginLayer(target.layer);
-        target.layer.softCtx.setTransform(target.layer.dpr, 0, 0, target.layer.dpr, 0, 0);
-        target.layer.sharpCtx.setTransform(target.layer.dpr, 0, 0, target.layer.dpr, 0, 0);
-        const count = Math.min(Math.round(KIWA_DEFAULTS.strands), target.params.kStrands);
-        const time = clock * KIWA_DEFAULTS.speed;
-        for (let strand = 0; strand < count; strand++) {
-          drawStrand(
-            target.layer.softCtx,
-            target.layer.sharpCtx,
-            path,
-            target.rv,
-            time,
-            strand,
-            count,
-            target.seed,
-            target.params,
-            DRAW_OPTS,
-            colors,
-            dark,
-          );
-        }
+        beginLayer(target.layer, groundClip(target.kind, local, radius, target.layer.w, target.layer.h));
+        drawBokashi(
+          target.layer.ctx,
+          target.kind,
+          path,
+          target.rv,
+          clock * SPEED,
+          target.seed,
+          target.hue,
+          colors,
+          dark,
+        );
       }
 
       const watching = px >= 0 || kx >= 0 || ts < scrollUntil || fa > 0.002;
@@ -511,7 +463,9 @@ export default function KiwaEngine() {
     function onScheme() {
       const mode = document.documentElement.dataset.mode;
       if (mode === "light" || mode === "dark") return;
-      if (active) readColors();
+      if (!active) return;
+      readColors();
+      arm();
     }
 
     document.addEventListener("pointermove", onPointerMove, { passive: true });

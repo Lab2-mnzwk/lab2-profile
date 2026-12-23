@@ -9,6 +9,7 @@ import { clearMuraCache, drawDrop, paintFlood } from "@/lib/enji-dye/draw";
 import { createDyeSim, type DyeSim } from "@/lib/enji-dye/sim";
 
 const PIXEL_CAP = 2.4e6;
+const CLICK_IGNORE = "a, button, input, textarea, select, label, #theme-menu-panel";
 
 function isDark(): boolean {
   const mode = document.documentElement.dataset.mode;
@@ -59,8 +60,8 @@ export default function EnjiDyeEngine() {
     let last = 0;
     const bake = document.createElement("canvas");
 
-    function contextOf(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
-      return canvas.getContext("2d");
+    function contextOf(target: HTMLCanvasElement): CanvasRenderingContext2D | null {
+      return target.getContext("2d");
     }
 
     function measure(): void {
@@ -93,9 +94,9 @@ export default function EnjiDyeEngine() {
     }
 
     function drawSettled(ctx: CanvasRenderingContext2D, dropIndex: number): void {
-      if (!colors) return;
+      if (!colors || !sim) return;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      drawDrop(ctx, sim!.drops[dropIndex], Infinity, colors, DYE_DEFAULTS, scale, width, height);
+      drawDrop(ctx, sim.drops[dropIndex], Infinity, colors, DYE_DEFAULTS, scale, width, height);
     }
 
     function render(): void {
@@ -103,7 +104,10 @@ export default function EnjiDyeEngine() {
       const viewCtx = contextOf(canvas);
       const bakeCtx = contextOf(bake);
       if (!viewCtx || !bakeCtx) return;
-      while (bakedIdx < sim.drops.length && (sim.simT - sim.drops[bakedIdx].t0 > sim.drops[bakedIdx].done || sim.state === "done")) {
+      while (
+        bakedIdx < sim.drops.length &&
+        (sim.simT - sim.drops[bakedIdx].t0 > sim.drops[bakedIdx].done || sim.state === "done")
+      ) {
         drawSettled(bakeCtx, bakedIdx);
         sim.drops[bakedIdx].baked = true;
         bakedIdx += 1;
@@ -114,16 +118,27 @@ export default function EnjiDyeEngine() {
       viewCtx.setTransform(scale, 0, 0, scale, 0, 0);
       for (let i = bakedIdx; i < sim.drops.length; i++) {
         const drop = sim.drops[i];
-        if (!drop.baked) drawDrop(viewCtx, drop, sim.state === "done" ? Infinity : sim.simT - drop.t0, colors, DYE_DEFAULTS, scale, width, height);
+        if (!drop.baked) {
+          drawDrop(
+            viewCtx,
+            drop,
+            sim.state === "done" ? Infinity : sim.simT - drop.t0,
+            colors,
+            DYE_DEFAULTS,
+            scale,
+            width,
+            height,
+          );
+        }
       }
+      // 全面下地と染めむらは viewCtx に毎回合成し、後から落とした一滴にも自然になじませる
       if (sim.floodQ > 0) paintFlood(viewCtx, colors.wet, sim.floodQ, DYE_DEFAULTS.mura, width, height, seed);
     }
 
     function rebakeAll(): void {
       if (!sim || !colors) return;
       const bakeCtx = contextOf(bake);
-      const viewCtx = contextOf(canvas);
-      if (!bakeCtx || !viewCtx) return;
+      if (!bakeCtx) return;
       bakeCtx.setTransform(1, 0, 0, 1, 0, 0);
       bakeCtx.clearRect(0, 0, bake.width, bake.height);
       const count = sim.state === "done" ? sim.drops.length : bakedIdx;
@@ -132,13 +147,6 @@ export default function EnjiDyeEngine() {
         sim.drops[i].baked = true;
       }
       bakedIdx = count;
-      if (sim.state === "done") {
-        if (sim.floodQ > 0) paintFlood(bakeCtx, colors.wet, sim.floodQ, DYE_DEFAULTS.mura, width, height, seed);
-        viewCtx.setTransform(1, 0, 0, 1, 0, 0);
-        viewCtx.clearRect(0, 0, canvas.width, canvas.height);
-        viewCtx.drawImage(bake, 0, 0);
-        return;
-      }
       render();
     }
 
@@ -170,6 +178,7 @@ export default function EnjiDyeEngine() {
 
     function arm(): void {
       if (raf || !sim || sim.state !== "rain" || document.hidden || isMotionStopped()) return;
+      last = performance.now();
       raf = requestAnimationFrame(frame);
     }
 
@@ -240,6 +249,18 @@ export default function EnjiDyeEngine() {
       refreshColors();
     }
 
+    function onPointerDown(event: PointerEvent): void {
+      if (!active || !sim || isMotionStopped()) return;
+      if (event.button !== 0) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest(CLICK_IGNORE)) return;
+      if (width <= 0 || height <= 0) return;
+      const nx = event.pageX / width;
+      const ny = event.pageY / height;
+      sim.addDropAt(nx, ny);
+      arm();
+    }
+
     onPathname.current = () => {
       layoutCheck();
     };
@@ -273,10 +294,13 @@ export default function EnjiDyeEngine() {
     scheme.addEventListener("change", onScheme);
     const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("resize", onResize);
-    if (document.fonts?.ready) void document.fonts.ready.then(() => {
-      if (alive) layoutCheck();
-    });
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (alive) layoutCheck();
+      });
+    }
     sync();
 
     return () => {
@@ -287,6 +311,7 @@ export default function EnjiDyeEngine() {
       scheme.removeEventListener("change", onScheme);
       unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
       destroy();
     };

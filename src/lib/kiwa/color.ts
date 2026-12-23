@@ -1,38 +1,36 @@
-import { LINE_CHROMA_DARK, LINE_CHROMA_FALLOFF } from "./constants";
-import { clamp, lerp } from "./noise";
+import { oklchToRgb, rgbToOklch, type RgbTuple } from "@/lib/oklch";
+import { CHROMA, LAYERS } from "./constants";
 
-export type Rgb = [number, number, number];
+export type LayerName = keyof typeof LAYERS;
 
-export type KiwaPalette = {
-  line: Rgb;
-  "ink-subtle": Rgb;
-  "ink-muted": Rgb;
-  "ink-body": Rgb;
-};
+export const LAYER_NAMES: readonly LayerName[] = ["wide", "mid", "edge"];
 
-/** 強い線は、ダークでは ink-muted、ライトでは ink-body。弱い線は ink-subtle。 */
-export function lineRGB(
-  palette: KiwaPalette,
-  dark: boolean,
-  k: number,
-  hue: number,
-  chroma: number,
-  strong: boolean,
-): Rgb {
-  const base = palette.line;
-  const far = strong ? (dark ? palette["ink-muted"] : palette["ink-body"]) : palette["ink-subtle"];
-  const mixed: Rgb = [lerp(base[0], far[0], k), lerp(base[1], far[1], k), lerp(base[2], far[2], k)];
-  const y = 0.299 * mixed[0] + 0.587 * mixed[1] + 0.114 * mixed[2];
-  const ch = chroma * 255 * (1 - LINE_CHROMA_FALLOFF * k) * (dark ? LINE_CHROMA_DARK : 1);
-  const i = ch * Math.cos(hue);
-  const q = ch * Math.sin(hue);
-  return [
-    clamp(Math.round(y + 0.956 * i + 0.621 * q), 0, 255),
-    clamp(Math.round(y - 0.272 * i - 0.647 * q), 0, 255),
-    clamp(Math.round(y - 1.106 * i + 1.703 * q), 0, 255),
-  ];
+const STEPS = 48;
+
+/** 層ごとの、色相を一周する色の表。 */
+export type KiwaColors = Record<LayerName, RgbTuple[]>;
+
+/**
+ * 明度は ink-subtle に揃え、色相だけを変える。どの色が出ても濃さは同じに見える。
+ * 黄〜黄緑は淡いと汚れに見えるので、彩度を抑える。
+ */
+export function buildColors(ink: RgbTuple, dark: boolean): KiwaColors {
+  const L = rgbToOklch(ink)[0];
+  const chroma = dark ? CHROMA.dark : CHROMA.light;
+  const table = (C: number): RgbTuple[] =>
+    Array.from({ length: STEPS }, (_, i) => {
+      const hue = (i / STEPS) * 360;
+      const d = hue - 100;
+      return oklchToRgb(L, C * (1 - 0.5 * Math.exp(-(d * d) / (2 * 28 * 28))), hue);
+    });
+  return { wide: table(chroma.wide), mid: table(chroma.mid), edge: table(chroma.edge) };
 }
 
-export function rgbaStr(color: Rgb, alpha: number): string {
-  return `rgba(${color[0]},${color[1]},${color[2]},${clamp(alpha, 0, 1).toFixed(3)})`;
+export function colorAt(table: readonly RgbTuple[], hue: number): RgbTuple {
+  const turn = (((hue / 360) % 1) + 1) % 1;
+  return table[Math.floor(turn * STEPS) % STEPS];
+}
+
+export function rgbaStr(color: RgbTuple, alpha: number): string {
+  return `rgba(${color[0]},${color[1]},${color[2]},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
 }

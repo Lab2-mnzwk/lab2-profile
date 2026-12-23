@@ -66,6 +66,10 @@ function clearFx(): void {
     el.style.removeProperty("--pd");
     el.style.removeProperty("animation-delay");
   });
+  document.querySelectorAll<HTMLElement>("[data-pareidolia-scope]").forEach((el) => {
+    el.removeAttribute("data-pareidolia-scope");
+    el.classList.remove("is-gazed");
+  });
 }
 
 function clearVars(): void {
@@ -114,17 +118,35 @@ function collectTargets(): HTMLElement[] {
   return list.filter((el) => !list.some((other) => other !== el && other.contains(el)));
 }
 
+function resolveScope(el: HTMLElement, main: HTMLElement): HTMLElement {
+  const card = el.closest<HTMLElement>("article, [data-kiwa='box'], #hero");
+  if (card && main.contains(card)) return card;
+  const parent = el.parentElement;
+  if (parent && parent !== main && parent.tagName === "DIV" && parent.children.length <= 3) {
+    return parent;
+  }
+  return el;
+}
+
 function applyFx(): void {
   clearFx();
+  const main = document.querySelector("main");
+  if (!main) return;
+  const scopes = new Set<HTMLElement>();
   for (const el of collectTargets()) {
     el.setAttribute("data-fx", "");
     el.style.setProperty("--pd", (Math.random() * DISSOLVE_JITTER_SEC).toFixed(3));
     el.style.animationDelay = `${(-Math.random() * DRIFT_PERIOD_SEC).toFixed(1)}s`;
+    scopes.add(resolveScope(el, main));
   }
+  scopes.forEach((scope) => {
+    scope.setAttribute("data-pareidolia-scope", "");
+  });
 }
 
 export default function PareidoliaEngine() {
   const pathname = usePathname();
+  const veilRef = useRef<HTMLDivElement>(null);
   const onPathname = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -137,6 +159,13 @@ export default function PareidoliaEngine() {
     let holdUntilMasked = false;
     const masks: Partial<Record<ModeKey, Mask>> = {};
     const pending: Partial<Record<ModeKey, boolean>> = {};
+
+    function setVeilReady(ready: boolean): void {
+      const veil = veilRef.current;
+      if (!veil) return;
+      if (ready) veil.dataset.ready = "true";
+      else delete veil.dataset.ready;
+    }
 
     function colorSeconds(now = performance.now()): number {
       return Math.max(0, (now - colorBase) / 1000);
@@ -173,6 +202,7 @@ export default function PareidoliaEngine() {
       mask.urls.forEach((url, index) => root.style.setProperty(`--pm${index + 1}`, `url("${url}")`));
       mask.sizes.forEach((size, index) => root.style.setProperty(`--ps${index + 1}`, `${size}px`));
       root.style.setProperty("--pdur", `${DRIFT_PERIOD_SEC}s`);
+      setVeilReady(true);
       const scan = holdUntilMasked || document.querySelector("[data-fx]") == null;
       if (holdUntilMasked) {
         if (dissolveSeconds() >= HOLD_SEC) dissolveBase = performance.now();
@@ -191,6 +221,7 @@ export default function PareidoliaEngine() {
       if (pending[key]) return;
       pending[key] = true;
       clearFx();
+      setVeilReady(false);
       const run = () => {
         pending[key] = false;
         if (!active || isMotionStopped()) return;
@@ -254,6 +285,7 @@ export default function PareidoliaEngine() {
       disarm();
       clearVars();
       clearFx();
+      setVeilReady(false);
       holdUntilMasked = false;
     }
 
@@ -277,6 +309,7 @@ export default function PareidoliaEngine() {
         disarm();
         clearVars();
         clearFx();
+        setVeilReady(false);
         holdUntilMasked = false;
         return;
       }
@@ -290,6 +323,18 @@ export default function PareidoliaEngine() {
       writePalette(phases, colorSeconds());
       arm();
       ensureMask(modeKey());
+    }
+
+    function onClick(event: MouseEvent): void {
+      if (!active || isMotionStopped()) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("a, button, input, textarea, select, label, #theme-menu-panel")) return;
+      const scope = target.closest<HTMLElement>("[data-pareidolia-scope]");
+      document.querySelectorAll<HTMLElement>("[data-pareidolia-scope].is-gazed").forEach((el) => {
+        if (el !== scope) el.classList.remove("is-gazed");
+      });
+      if (scope) scope.classList.toggle("is-gazed");
     }
 
     onPathname.current = () => {
@@ -323,6 +368,7 @@ export default function PareidoliaEngine() {
     scheme.addEventListener("change", onScheme);
     const unsubscribeMotion = subscribeMotion(onMotion);
     document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("click", onClick);
     sync();
 
     return () => {
@@ -331,6 +377,7 @@ export default function PareidoliaEngine() {
       scheme.removeEventListener("change", onScheme);
       unsubscribeMotion();
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("click", onClick);
       stop();
     };
   }, []);
@@ -339,5 +386,5 @@ export default function PareidoliaEngine() {
     onPathname.current?.();
   }, [pathname]);
 
-  return null;
+  return <div id="pareidolia-bg-veil" ref={veilRef} aria-hidden="true" />;
 }

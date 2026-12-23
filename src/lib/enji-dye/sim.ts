@@ -21,6 +21,7 @@ export type Drop = {
   done: number;
   hs: number;
   hk: number;
+  userClick?: boolean;
 };
 
 export type DyeSimOpts = {
@@ -29,18 +30,18 @@ export type DyeSimOpts = {
   size: number;
   vary: number;
   wob: number;
-  hue: number;
   acc: number;
   single: number;
   grow: number;
-  negK: number;
-  posK: number;
+  hueNeg: number;
+  huePos: number;
 };
 
 export type DyeState = "rain" | "done";
 
 export type DyeSim = {
   step(dt: number): void;
+  addDropAt(nx: number, ny: number): Drop;
   drops: Drop[];
   simT: number;
   state: DyeState;
@@ -86,38 +87,40 @@ export function createDyeSim(seed: number, width: number, height: number, opts: 
   const cellAt = (nx: number, ny: number): number =>
     Math.min(gw - 1, Math.floor((nx * width) / CELL)) + Math.min(gh - 1, Math.floor((ny * height) / CELL)) * gw;
 
-  const newDrop = (nx: number, ny: number, t0: number, boost: number): Drop => {
+  const newDrop = (nx: number, ny: number, t0: number, boost: number, userClick = false): Drop => {
     const V = opts.vary;
     const TAU = 6.2832;
-    const base = 90 * opts.size * boost;
-    // 基準より小さい染みは作らない。ばらつきは、基準以上の大きさだけに出す。
-    const R = clamp(base * Math.exp((rand() + rand() + rand() - 1.5) * 0.9 * V), base, R_MAX);
+    const base = (userClick ? 78 : 90) * opts.size * boost;
+    const minR = userClick ? base * 0.65 : base;
+    const R = clamp(base * Math.exp((rand() + rand() + rand() - 1.5) * 0.9 * V), minR, R_MAX);
     const drop: Drop = {
       nx,
       ny,
       t0,
       R,
-      wob: (0.03 + 0.17 * rand()) * opts.wob,
+      wob: (0.04 + 0.17 * rand()) * opts.wob,
       am: [0.5 + rand(), 0.4 + rand(), 0.3 + rand()],
       ph: [rand() * TAU, rand() * TAU, rand() * TAU],
       asp: 1 + 0.32 * V * rand(),
       rot: rand() * 3.1416,
       softK: 0.05 + 0.2 * rand(),
-      rimK: 0.4 + 0.6 * rand(),
-      dur: opts.grow * (0.7 + 0.6 * V * 0.5 + 0.3 * rand()),
+      rimK: 0.5 + 0.5 * rand(),
+      dur: opts.grow * (userClick ? 0.85 : 0.7 + 0.6 * V * 0.5 + 0.3 * rand()),
       sats: [],
       baked: false,
       s: 0,
       done: 0,
       hs: 0,
       hk: 1,
+      userClick,
     };
-    drop.s = clamp(opts.single * (1 + (rand() - 0.5) * 0.9 * Math.min(1, V)), 0.15, 1);
-    drop.done = drop.dur + 0.3;
+    const baseS = userClick ? 0.62 : opts.single;
+    drop.s = clamp(baseS * (1 + (rand() - 0.5) * 0.9 * Math.min(1, V)), 0.18, 0.95);
+    drop.done = drop.dur + 0.35;
     const accent = rand() < opts.acc ? ACC[Math.floor(rand() * ACC.length)] : null;
     const hv = rand() + rand() - 1;
-    drop.hs = accent ? accent[0] : (hv < 0 ? hv * opts.negK : hv * opts.posK) * opts.hue;
-    drop.hk = accent ? accent[1] : 1;
+    drop.hs = accent ? accent[0] : hv < 0 ? hv * opts.hueNeg : hv * opts.huePos;
+    drop.hk = accent ? accent[1] : 0.9 + 0.2 * rand();
     const ns = rand() < 0.55 ? 1 + Math.floor(rand() * 5 * Math.min(1, V + 0.2)) : 0;
     for (let i = 0; i < ns; i++) {
       drop.sats.push({ a: rand() * TAU, d: 1.18 + rand() * 0.85, r: 0.05 + 0.1 * rand() });
@@ -196,6 +199,15 @@ export function createDyeSim(seed: number, width: number, height: number, opts: 
     coveredFraction(): number {
       return covered / total;
     },
+    addDropAt(nx: number, ny: number): Drop {
+      const drop = newDrop(clamp(nx, 0.01, 0.99), clamp(ny, 0.01, 0.99), simT, 1, true);
+      drops.push(drop);
+      if (state === "done") {
+        state = "rain";
+        sim.state = "rain";
+      }
+      return drop;
+    },
     step(dt: number): void {
       simT += dt;
       if (!finishing) {
@@ -214,7 +226,8 @@ export function createDyeSim(seed: number, width: number, height: number, opts: 
         const settle = finishT + opts.grow * 1.0 + 0.8;
         if (opts.target >= 0.99 && simT > settle) floodQ = clamp((simT - settle) / 2.2, 0, 1);
         const endAt = settle + (opts.target >= 0.99 ? 2.2 : 0);
-        if (simT >= endAt) state = "done";
+        const allUserDone = drops.every((d) => !d.userClick || simT - d.t0 > d.done);
+        if (simT >= endAt && allUserDone) state = "done";
       }
       sim.simT = simT;
       sim.state = state;

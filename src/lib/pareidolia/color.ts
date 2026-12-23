@@ -121,13 +121,19 @@ export function createPhases(rand: () => number = Math.random): Phases {
 export function paramsAt(phases: Phases, t: number): ColorParams {
   const wave = (period: number, phase: number): number => Math.sin((2 * Math.PI * t) / period + phase);
   const h = (((phases.h0 + 100 * wave(150, phases.p[0]) + 50 * wave(53, phases.p[1])) % 360) + 360) % 360;
+  // 黄土色帯（h ≈ 65°〜115°）を通過するときだけ背景彩度を穏やかに抑えて亜麻色・生成りに整える
+  const mudDist = Math.abs((((h - 90) + 540) % 360) - 180);
+  const mudGuard = 1 - 0.45 * Math.exp(-(mudDist * mudDist) / (2 * 26 * 26));
+  const cb = (0.038 + 0.02 * wave(71, phases.p[2])) * mudGuard;
+  // 正反対の補色衝突（+180°）を避け、分裂補色（+148° ± 24°）で絵画的な調和を保つ
+  const ah = (((h + 148 + 24 * wave(61, phases.p[5])) % 360) + 360) % 360;
   return {
     h,
-    cb: 0.044 + 0.026 * wave(71, phases.p[2]),
-    dh: 35 * wave(97, phases.p[3]),
-    ct: 0.048 + 0.022 * wave(83, phases.p[4]),
-    ah: (((h + 180 + 40 * wave(61, phases.p[5])) % 360) + 360) % 360,
-    ca: 0.135 + 0.035 * wave(67, phases.p[6]),
+    cb,
+    dh: 24 * wave(97, phases.p[3]),
+    ct: 0.044 + 0.02 * wave(83, phases.p[4]),
+    ah,
+    ca: 0.12 + 0.028 * wave(67, phases.p[6]),
     j: 0.5 + 0.5 * wave(113, phases.p[7]),
   };
 }

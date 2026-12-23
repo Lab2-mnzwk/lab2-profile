@@ -10,12 +10,14 @@ export type Blade = {
   curl: number;
   fr: number;
   ph: number;
-  hs: number;
+  /** OKLCH 色相（度）。奥は藍〜蒼、手前は常磐・苔・若葉。 */
+  hue: number;
   u: number;
   a: number;
   dur: number;
   back: boolean;
   done: number;
+  swayPhase: number;
 };
 
 export type AoSimOpts = {
@@ -27,8 +29,6 @@ export type AoSimOpts = {
   leaf: number;
   bend: number;
   vary: number;
-  hue: number;
-  blue: number;
   depth: number;
   grow: number;
 };
@@ -37,6 +37,7 @@ export type AoState = "grow" | "done";
 
 export type AoSim = {
   blades: Blade[];
+  swayBlades: Blade[];
   step(dt: number): void;
   simT: number;
   state: AoState;
@@ -67,13 +68,43 @@ function ease(x: number): number {
   return 1 - (1 - x) * (1 - x);
 }
 
+function createSwayBlades(seed: number, opts: AoSimOpts): Blade[] {
+  const rand = mulberry(seed ^ 0x9931);
+  const list: Blade[] = [];
+  for (let i = 0; i < 28; i++) {
+    const leaf = rand() < 0.45;
+    const dur = opts.grow * (0.85 + 0.4 * rand());
+    list.push({
+      nx: rand(),
+      t0: 2 + rand() * Math.min(opts.T * 0.55, 16),
+      L: 0.26 + rand() * 0.62,
+      leaf,
+      w: (leaf ? 22 : 11) * (0.7 + rand() * 0.8),
+      bend: (rand() - 0.5) * 0.48,
+      curl: (rand() - 0.5) * 0.14,
+      fr: 2.2 + rand() * 2.5,
+      ph: rand() * 6.2832,
+      hue: rand() < 0.35 ? 140 + rand() * 12 : 160 + rand() * 42,
+      u: 0.72 + rand() * 0.26,
+      a: 0.32 + rand() * 0.32,
+      dur,
+      back: false,
+      done: dur + 0.1,
+      swayPhase: rand() * 6.2832,
+    });
+  }
+  return list;
+}
+
 export function createAoSim(seed: number, width: number, height: number, opts: AoSimOpts): AoSim {
+  void height;
   const rand = mulberry(seed);
   const tufts: number[] = [];
   const tuftCount = 9 + Math.floor(rand() * 8);
   for (let i = 0; i < tuftCount; i++) tufts.push(rand());
 
   const blades: Blade[] = [];
+  const swayBlades = createSwayBlades(seed, opts);
   let simT = 0;
   let acc = 0;
   let endAt = 0;
@@ -102,6 +133,8 @@ export function createAoSim(seed: number, width: number, height: number, opts: A
       1.05,
     );
     const w0 = leaf ? 14 + 12 * rand() : 4 + 7 * Math.pow(rand(), 1.4);
+    const depth = opts.depth;
+    const back = depth > 0 && rand() < 0.45;
     const blade: Blade = {
       nx: x01,
       t0,
@@ -112,29 +145,19 @@ export function createAoSim(seed: number, width: number, height: number, opts: A
       curl: (rand() - 0.5) * 0.18 * opts.bend,
       fr: 2 + rand() * 3,
       ph: rand() * TAU,
-      hs: 0,
-      u: 0,
-      a: 0,
-      dur: 0,
-      back: false,
+      hue: back ? 198 + rand() * 24 : rand() < 0.22 ? 140 + rand() * 10 : 154 + rand() * 24,
+      u: clamp(1 - V * 0.5 * rand() * 0.9, 0.38, 1),
+      a: clamp((0.55 + 0.3 * rand()) * (1 + (rand() - 0.5) * 0.3 * V), 0.32, 0.9),
+      dur: opts.grow * (0.7 + 0.6 * rand()) * (0.6 + 0.8 * L),
+      back,
       done: 0,
+      swayPhase: rand() * TAU,
     };
-    const hv = rand() + rand() - 1;
-    const base = -opts.blue * 12;
-    const blueSpan = opts.hue * 0.7;
-    const yellowSpan = opts.hue * (1 - 0.8 * opts.blue);
-    blade.hs = base + (hv > 0 ? hv * yellowSpan : hv * blueSpan);
-    blade.u = clamp(1 - V * 0.5 * rand() * 0.9, 0.35, 1);
-    blade.a = clamp((0.55 + 0.3 * rand()) * (1 + (rand() - 0.5) * 0.3 * V), 0.3, 0.9);
-    blade.dur = opts.grow * (0.7 + 0.6 * rand()) * (0.6 + 0.8 * L);
-    const depth = opts.depth;
-    blade.back = depth > 0 && rand() < 0.45;
     if (blade.back) {
-      blade.w *= 1 - 0.45 * depth;
-      blade.a *= 1 - 0.4 * depth;
-      blade.hs += -14 * depth;
-      blade.L *= 1 - 0.12 * depth;
-      blade.u = Math.min(blade.u, 1) * (1 - 0.15 * depth);
+      blade.w *= 1 - 0.42 * depth;
+      blade.a *= 1 - 0.35 * depth;
+      blade.L *= 1 - 0.1 * depth;
+      blade.u = Math.min(blade.u, 1) * (1 - 0.16 * depth);
     } else {
       blade.w *= 1 + 0.15 * depth;
     }
@@ -144,6 +167,7 @@ export function createAoSim(seed: number, width: number, height: number, opts: A
 
   const sim: AoSim = {
     blades,
+    swayBlades,
     simT: 0,
     state: "grow",
     step(dt: number): void {
@@ -171,20 +195,27 @@ export function createAoSim(seed: number, width: number, height: number, opts: A
   return sim;
 }
 
-/** 左辺を根元から先端、右辺を先端から根元。g は伸びた割合（0〜1）。 */
-export function bladeOutline(blade: Blade, width: number, height: number, g: number): Array<[number, number]> {
+/** 左辺を根元から先端、右辺を先端から根元。g は伸びた割合（0〜1）。wind は微風による傾き。 */
+export function bladeOutline(
+  blade: Blade,
+  width: number,
+  height: number,
+  g: number,
+  wind = 0,
+): Array<[number, number]> {
   const N = 9;
   const px = blade.nx * width;
   const base = height + 6;
   const Lpx = blade.L * height;
+  const bendEff = blade.bend + wind;
   const left: Array<[number, number]> = [];
   const right: Array<[number, number]> = [];
   for (let i = 0; i <= N; i++) {
     const t = (i / N) * g;
-    const cx = px + blade.bend * Lpx * Math.pow(t, 1.7) + blade.curl * Lpx * Math.sin(t * blade.fr + blade.ph) * t;
+    const cx = px + bendEff * Lpx * Math.pow(t, 1.7) + blade.curl * Lpx * Math.sin(t * blade.fr + blade.ph) * t;
     const cy = base - Lpx * t;
     const t2 = Math.min(1, t + 0.01);
-    const dx = blade.bend * Lpx * (Math.pow(t2, 1.7) - Math.pow(t, 1.7));
+    const dx = bendEff * Lpx * (Math.pow(t2, 1.7) - Math.pow(t, 1.7));
     const dy = -Lpx * (t2 - t);
     const n = Math.sqrt(dx * dx + dy * dy) || 1;
     const nx = -dy / n;
