@@ -81,28 +81,14 @@ export const works: Work[] = [
     ],
   },
   {
-    slug: "party-compare",
-    name: "政党比較",
+    slug: "hirosaki-pop-map",
+    name: "弘前市 町名別人口推移マップ",
     tier: "sites",
     group: "public-data",
     description:
-      "日本の国政政党について、理念・政策（安全保障、原発、憲法など）、組織、政治とお金に関する立場や記録を共通の項目で整理し、根拠とした資料へのリンクとともに一覧にしているサイトです。優劣や特定の評価軸による政党の位置づけ、立場による色分けなどはしない方針です。",
+      "弘前市の509の町丁について、2007年から2026年までの人口・世帯数の推移と年齢構成を地図でたどれる非公式サイトです。弘前市のオープンデータ（住民基本台帳ベースの町名別人口・年齢階層別人口）と国勢調査の町丁境界などをもとに作成し、町どうしの比較や、基準年を変えた増減の表示、町ごとの人口ピラミッドを見ることができます。世界・日本・青森県までの範囲の切り替えや、弘前市の友好都市（斜里町・太田市・台南市）の人口推移にも対応しています。",
     status: "公開中",
-    url: "https://party-compare.lab-2.jp",
-  },
-  {
-    slug: "aomori-municipality-compare",
-    name: "青森県 自治体比較",
-    tier: "sites",
-    group: "public-data",
-    description:
-      "青森県の全40市町村について、人口・世帯、財政、子育て支援、教育・文化、医療・福祉、仕事・産業など47項目の公表データを共通の基準で整理し、任意の市町村・項目を選んで比較やCSV出力ができるサイトです。すべての値に国や県の一次資料と該当箇所（シート・セルやPDFページ）へのリンクを併記しています。優劣や順位、値の大小による色分けはしない方針です。",
-    status: "公開中",
-    url: "https://aomori-municipality-compare.lab-2.jp",
-    links: [
-      { label: "比較表をひらく", url: "https://aomori-municipality-compare.lab-2.jp/compare" },
-      { label: "掲載基準・出典一覧", url: "https://aomori-municipality-compare.lab-2.jp/about" },
-    ],
+    url: "https://hirosaki-pop-map.lab-2.jp",
   },
   {
     slug: "hirosaki-gikai-index",
@@ -113,16 +99,6 @@ export const works: Work[] = [
       "弘前市議会の本会議で行われた一般質問と市の最初の答弁の要点を、テーマやキーワード、議員名から探せる非公式サイトです。公式会議録をもとにAIで整理し、すべての項目に該当箇所へのリンクを併記しています。特定の評価や立場に偏らない、中立的な情報整理のあり方を方針としています。",
     status: "公開中",
     url: "https://hirosaki-gikai-index.lab-2.jp",
-  },
-  {
-    slug: "hirosaki-pop-map",
-    name: "弘前市 町名別人口推移マップ",
-    tier: "sites",
-    group: "public-data",
-    description:
-      "弘前市の509の町丁について、2007年から2026年までの人口・世帯数の推移と年齢構成を地図でたどれる非公式サイトです。弘前市のオープンデータ（住民基本台帳ベースの町名別人口・年齢階層別人口）と国勢調査の町丁境界などをもとに作成し、町どうしの比較や、基準年を変えた増減の表示、町ごとの人口ピラミッドを見ることができます。世界・日本・青森県までの範囲の切り替えや、弘前市の友好都市（斜里町・太田市・台南市）の人口推移にも対応しています。",
-    status: "公開中",
-    url: "https://hirosaki-pop-map.lab-2.jp",
   },
   {
     slug: "hirosaki-facilities",
@@ -143,6 +119,30 @@ export const works: Work[] = [
       "青森県選挙管理委員会が公開している令和7年分政治資金収支報告書（現存4区分・全748団体）について、公式Excelの数値をそのまま整理し、団体名や区分・地域などから探せる非公式サイトです。すべての団体に元の公式PDFと県選管ページへのリンクを併記し、訂正があった報告書には訂正日を明記しています。整理にあたっては、独自の解釈や評価を加えないよう心がけています。",
     status: "公開中",
     url: "https://aomori-polifunds-index.lab-2.jp",
+  },
+  {
+    slug: "aomori-municipality-compare",
+    name: "青森県 自治体比較",
+    tier: "sites",
+    group: "public-data",
+    description:
+      "青森県の全40市町村について、人口・世帯、財政、子育て支援、教育・文化、医療・福祉、仕事・産業など47項目の公表データを共通の基準で整理し、任意の市町村・項目を選んで比較やCSV出力ができるサイトです。すべての値に国や県の一次資料と該当箇所（シート・セルやPDFページ）へのリンクを併記しています。優劣や順位、値の大小による色分けはしない方針です。",
+    status: "公開中",
+    url: "https://aomori-municipality-compare.lab-2.jp",
+    links: [
+      { label: "比較表をひらく", url: "https://aomori-municipality-compare.lab-2.jp/compare" },
+      { label: "掲載基準・出典一覧", url: "https://aomori-municipality-compare.lab-2.jp/about" },
+    ],
+  },
+  {
+    slug: "party-compare",
+    name: "政党比較",
+    tier: "sites",
+    group: "public-data",
+    description:
+      "日本の国政政党について、理念・政策（安全保障、原発、憲法など）、組織、政治とお金に関する立場や記録を共通の項目で整理し、根拠とした資料へのリンクとともに一覧にしているサイトです。優劣や特定の評価軸による政党の位置づけ、立場による色分けなどはしない方針です。",
+    status: "公開中",
+    url: "https://party-compare.lab-2.jp",
   },
   {
     slug: "page-text-editor",
